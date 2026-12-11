@@ -286,3 +286,13 @@ Il monogramma **P/v** è un SVG originale: P gotica e /v geometrico monospace, s
 Le formule `latexFormula` delle Leggi culinarie sono renderizzate con [KaTeX](https://katex.org/docs/api), in Lista (aprendo Formula), Random e sorpresa. Sono accettati TeX puro e delimitatori `$…$`, `$$…$$`, `\(…\)`, `\[…\]`. CSS e font sono inclusi nella build; le formule larghe scorrono orizzontalmente su mobile. Una formula non valida resta leggibile come sorgente senza bloccare la pagina.
 
 I testi e le descrizioni NHexCafe (pillole tech e others) supportano Markdown con Marked anche in Random e sorpresa: codice tra backtick, grassetto, corsivo, link, elenchi e blocchi di codice. Angular sanitizza l’HTML renderizzato. I dati restano caricati via fetch da GitHub.
+
+### Modificare gli stili
+
+I CSS sorgente sono formattati con indentazione a due spazi, una proprietà per riga e sezioni commentate:
+
+- `src/styles.css`: stili comuni, header, home, card, menu, raccolte, progetti, hobby, formule e Markdown NHexCafe. Cercare il titolo della sezione o la classe da modificare (per esempio `.card-middle-dot` per il pallino delle card).
+- `src/blog.css`: titoli, tipografia, codice e card degli articoli.
+- `public/themes/*.css`: colori dei singoli temi; `themes.css` ne elenca le importazioni.
+
+Gli adattamenti mobile e tablet si trovano nei blocchi `@media`, indentati come le altre regole. L’ordine delle regole influisce sulla cascata: verificare eventuali regole successive per la stessa classe. La build production comprime automaticamente i CSS, quindi mantenere leggibili i sorgenti non appesantisce il sito pubblicato.

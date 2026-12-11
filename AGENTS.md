@@ -6,3 +6,4 @@
 5. Al termine di ogni operazione proporre i comandi `git add` con percorsi espliciti e un messaggio di commit; non eseguirli. Se Git non esiste ancora, precisare che la proposta è per quando l'utente lo inizializzerà.
 6. Non modificare progetti esterni al workspace. Non pubblicare né inviare messaggi senza richiesta.
 7. Mantenere il sito statico, responsive e accessibile; temi tramite token CSS, contenuti separati dall'app. Validare con build e controlli pertinenti.
+8. Mantenere i CSS sorgente leggibili e modificabili a mano: indentazione a due spazi, una dichiarazione per riga, righe vuote tra regole e sezioni commentate. Non minificare i sorgenti; la compressione spetta alla build.
