@@ -1,0 +1,22 @@
+import { MONOGRAM_P, MONOGRAM_SLASH, MONOGRAM_V, MONOGRAM_VIEWBOX } from '../src/app/brand/monogram.ts';
+import { validateCatalogs } from '../src/app/i18n/catalog-loader.ts';
+import { translate } from '../src/app/i18n/translate.ts';
+import { readFile, writeFile } from 'node:fs/promises';
+import { buildBlog } from './blog.mjs';
+import { fileURLToPath } from 'node:url';
+const [it,en]=await Promise.all(['it_IT','en_GB'].map(async locale=>JSON.parse(await readFile(new URL('../public/i18n/'+locale+'.json',import.meta.url),'utf8'))));
+const catalogs=validateCatalogs(it,en,[]);
+await writeFile(new URL('../src/app/i18n/translation-keys.ts',import.meta.url),'// GENERATO da public/i18n/it_IT.json durante start/build. Non contiene testi.\nexport const TRANSLATION_KEYS = '+JSON.stringify(Object.keys(it),null,2)+' as const;\nexport type TranslationKey = typeof TRANSLATION_KEYS[number];\n');
+const posts=await buildBlog(fileURLToPath(new URL('../content/blog/articles/',import.meta.url)),fileURLToPath(new URL('../public/blog/',import.meta.url)));
+console.log('Blog: '+posts.length+' articoli pubblicati');
+
+// Metadata e fallback senza JavaScript condividono il catalogo UI.
+const escapeHtml=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const shell=await readFile(new URL('../src/index.template.html',import.meta.url),'utf8');
+const index=shell.replace(/\[\[(it_IT|en_GB):([a-zA-Z0-9.-]+)\]\]/g,(_,language,key)=>escapeHtml(translate(catalogs[language],key,{title:translate(catalogs[language],'meta.home')})));
+await writeFile(new URL('../src/index.html',import.meta.url),index);
+
+// Asset standalone e favicon dalla stessa geometria dei componenti Angular.
+const monogram=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MONOGRAM_VIEWBOX}" role="img" aria-label="P/v"><style>.p{fill:#15151b}@media(prefers-color-scheme:dark){.p{fill:#eceff4}}</style><path class="p" d="${MONOGRAM_P}" fill-rule="evenodd"/><g fill="#a000f5"><path d="${MONOGRAM_SLASH}"/><path d="${MONOGRAM_V}"/></g></svg>\n`;
+await writeFile(new URL('../public/monogram.svg',import.meta.url),monogram);
+await writeFile(new URL('../public/favicon.svg',import.meta.url),monogram);

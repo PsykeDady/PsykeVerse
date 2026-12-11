@@ -1,0 +1,20 @@
+<a class="skip-link" href="#main" (click)="$event.preventDefault(); main.focus()">{{'nav.skip' | t}}</a>
+<header class="site-header">
+ <div class="header-inner">
+  <a routerLink="/" class="brand" [attr.aria-label]="'header.homeLabel' | t"><span class="brand-mark"><app-monogram /></span><span>Psyke<span class="accent">Verse</span><small>{{'header.by' | t}}</small></span></a>
+  <div class="header-actions"><span class="header-note">{{'header.note' | t}}</span><button class="language-button" [attr.aria-label]="'language.switch' | t" [title]="'language.switch' | t" (click)="i18n.toggle()">{{'language.targetCode' | t}}</button>@if(!home()){<button class="menu-button" [attr.aria-label]="'nav.open' | t" aria-haspopup="dialog" aria-controls="navigation" (click)="openMenu()"><span class="hamburger" aria-hidden="true">☰</span><span>{{'nav.explore' | t}}</span></button>}@else{<details class="home-theme"><summary>{{'theme.button' | t}} <span class="theme-swatch" aria-hidden="true"></span></summary><div class="home-theme-panel"><app-theme-settings selectId="home-theme-select" /></div></details>}</div>
+ </div>
+</header>
+<main #main id="main" tabindex="-1"><router-outlet /></main>
+<footer class="site-footer"><a routerLink="/" class="footer-brand">PsykeVerse<span class="accent">.</span></a><span>{{'footer.note' | t}}</span><a href="https://github.com/PsykeDady" target="_blank" rel="noopener noreferrer">GitHub · PsykeDady <span class="sr-only">{{'common.newTab' | t}}</span></a></footer>
+<dialog #drawer id="navigation" class="drawer" aria-labelledby="menu-title" (click)="backdrop($event)">
+ <div class="drawer-inner">
+  <div class="drawer-heading"><h2 id="menu-title">{{'nav.title' | t}}<span class="accent">.</span></h2><button class="icon-button" [attr.aria-label]="'nav.close' | t" (click)="closeMenu()">×</button></div>
+  <nav [attr.aria-label]="'nav.label' | t"><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()"><i class="ti ti-dashboard" aria-hidden="true"></i>{{'nav.dashboard' | t}}</a>
+  @for(section of sections; track section.id){
+   @if(section.path){<a [routerLink]="section.path" routerLinkActive="active" (click)="closeMenu()"><i [class]="'ti ti-'+section.icon" aria-hidden="true"></i>{{section.titleKey | t}}</a>}
+   @else{<a [href]="section.url" target="_blank" rel="noopener noreferrer" (click)="closeMenu()"><i [class]="'ti ti-'+section.icon" aria-hidden="true"></i>{{section.titleKey | t}}<small>{{'common.external' | t}}</small><span class="sr-only">{{'common.newTab' | t}}</span></a>}
+  }</nav>
+  <app-theme-settings />
+ </div>
+</dialog>

@@ -1,0 +1,15 @@
+:root[data-theme="polar-night"] {
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --surface-hover: #434c5e;
+  --border: #4c566a;
+  --text: #eceff4;
+  --muted: #d8dee9;
+  --accent: #88c0d0;
+  --purple: #b48ead;
+  --yellow: #ebcb8b;
+  --green: #a3be8c;
+  --orange: #d08770;
+  --inset: #242933;
+  color-scheme: dark;
+}

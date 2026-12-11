@@ -1,0 +1,15 @@
+:root[data-theme="snow-storm"] {
+  --bg: #eceff4;
+  --surface: #e5e9f0;
+  --surface-hover: #d8dee9;
+  --border: #9ba7ba;
+  --text: #2e3440;
+  --muted: #4c566a;
+  --accent: #345e87;
+  --purple: #795783;
+  --yellow: #84651d;
+  --green: #456132;
+  --orange: #9b4e34;
+  --inset: #d2dae6;
+  color-scheme: light;
+}

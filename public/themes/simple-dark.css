@@ -1,0 +1,15 @@
+:root[data-theme="simple-dark"] {
+  --bg: #15181e;
+  --surface: #1f242d;
+  --surface-hover: #2b323e;
+  --border: #465365;
+  --text: #f2f5fa;
+  --muted: #b6c1d1;
+  --accent: #8ab7fa;
+  --purple: #c4a4ed;
+  --yellow: #e6ce91;
+  --green: #a1cfac;
+  --orange: #edb294;
+  --inset: #101318;
+  color-scheme: dark;
+}

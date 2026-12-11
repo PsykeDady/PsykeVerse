@@ -1,0 +1,15 @@
+:root[data-theme="high-darkstrast"] {
+  --bg: #000000;
+  --surface: #080808;
+  --surface-hover: #202020;
+  --border: #ffffff;
+  --text: #ffffff;
+  --muted: #ededed;
+  --accent: #83eaff;
+  --purple: #e9afff;
+  --yellow: #ffff73;
+  --green: #aaff9c;
+  --orange: #ffbe95;
+  --inset: #151515;
+  color-scheme: dark;
+}

@@ -1,0 +1,15 @@
+:root[data-theme="dracula"] {
+  --bg: #282a36;
+  --surface: #303341;
+  --surface-hover: #44475a;
+  --border: #626782;
+  --text: #f8f8f2;
+  --muted: #d5d3e2;
+  --accent: #8be9fd;
+  --purple: #bd93f9;
+  --yellow: #f1fa8c;
+  --green: #50fa7b;
+  --orange: #ffb86c;
+  --inset: #20222d;
+  color-scheme: dark;
+}

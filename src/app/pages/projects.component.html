@@ -1,0 +1,34 @@
+<div class="page projects-page"><a class="breadcrumb" routerLink="/">PsykeVerse / {{section.titleKey | t}}</a>
+ <header class="page-heading"><p class="eyebrow">{{'projects.eyebrow' | t}}</p><h1>{{section.titleKey | t}}</h1><p>{{section.descriptionKey | t}}</p><a href="https://github.com/PsykeDady" target="_blank" rel="noopener noreferrer">{{'projects.profile' | t}} <span class="sr-only">{{'common.newTab' | t}}</span></a></header>
+ @if(mode()===null){
+  <section class="collection-choice" aria-labelledby="projects-choice-title">
+   <h2 id="projects-choice-title">{{'collection.chooseTitle' | t}}</h2><p>{{'projects.chooseDescription' | t}}</p>
+   <div class="mode-choice-links">
+    <a class="mode-choice" [routerLink]="[]" [queryParams]="{mode:'random'}"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i><strong>{{'collection.random' | t}}</strong><span>{{'projects.randomDescription' | t}}</span></a>
+    <a class="mode-choice" [routerLink]="[]" [queryParams]="{mode:'list'}"><i class="ti ti-list" aria-hidden="true"></i><strong>{{'collection.list' | t}}</strong><span>{{'projects.listDescription' | t}}</span></a>
+   </div>
+  </section>
+ }@else{
+  
+  @if(loading()){<p class="empty-state" role="status">{{'projects.loading' | t}}</p>}
+  @else if(error()){<div class="empty-state" role="alert"><p>{{'projects.error' | t}}</p><button class="primary-button" (click)="load()">{{'common.retry' | t}}</button></div>}
+  @else{
+   @if(mode()==='list'){
+    <label class="search-field"><i class="ti ti-search" aria-hidden="true"></i><span class="sr-only">{{'projects.searchLabel' | t}}</span><input type="search" [placeholder]="'projects.searchPlaceholder' | t" [value]="query()" (input)="search($any($event.target).value)"></label>
+    <p class="results-summary" aria-live="polite">{{'projects.total' | t:{count:filtered().length} }}</p>
+   }
+   <p class="project-hint small muted">{{'projects.descriptionHint' | t}}</p>
+   <div class="project-grid" [attr.aria-live]="mode()==='random'?'polite':null" [attr.aria-atomic]="mode()==='random'?'true':null" [class.project-random]="mode()==='random'" [attr.aria-label]="mode()==='random'?('projects.randomLabel' | t):null">
+    @for(name of visible();track name){
+     <article class="project-card" [class.project-expanded]="expanded()===name">
+      <button class="project-toggle" type="button" [attr.aria-label]="name" [attr.aria-expanded]="expanded()===name" [attr.aria-controls]="'project-description-'+name" (click)="toggle(name)"><span class="mono muted">PsykeDady /</span><span class="project-name">{{name}}</span><i class="ti ti-chevron-down" aria-hidden="true"></i></button>
+      <p class="project-description" [id]="'project-description-'+name" [hidden]="expanded()!==name">{{description(name)}}</p>
+      <a class="project-bottom" [href]="url(name)" target="_blank" rel="noopener noreferrer">{{'projects.explore' | t}} <i class="ti ti-brand-github" aria-hidden="true"></i><span class="sr-only">{{'common.newTab' | t}}</span></a>
+     </article>
+    }
+   </div>
+   @if(!visible().length){<p class="empty-state">{{'projects.empty' | t}}</p>}
+   @if(mode()==='random'){<div class="random-actions"><button class="primary-button" [disabled]="!projects().names.length" (click)="random()"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> {{'projects.another' | t}}</button><span class="small muted">{{'projects.total' | t:{count:projects().names.length} }}</span></div>}
+  }
+ }
+</div>

@@ -1,0 +1,15 @@
+:root[data-theme="simple-light"] {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-hover: #eef2f8;
+  --border: #ccd3df;
+  --text: #172235;
+  --muted: #526077;
+  --accent: #2459aa;
+  --purple: #8054a6;
+  --yellow: #856300;
+  --green: #386c42;
+  --orange: #a84b28;
+  --inset: #e9edf4;
+  color-scheme: light;
+}

@@ -1,0 +1,15 @@
+:root[data-theme="solarized"] {
+  --bg: #fdf6e3;
+  --surface: #eee8d5;
+  --surface-hover: #e7dfca;
+  --border: #93a1a1;
+  --text: #073642;
+  --muted: #586e75;
+  --accent: #006b8f;
+  --purple: #6c5799;
+  --yellow: #896400;
+  --green: #496d13;
+  --orange: #af3d12;
+  --inset: #e4dcc7;
+  color-scheme: light;
+}

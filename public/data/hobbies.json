@@ -1,0 +1,171 @@
+{
+  "categories": [
+    {
+      "id": "gaming",
+      "titleKey": "hobby.gaming.title",
+      "descriptionKey": "hobby.gaming.description",
+      "icon": "device-gamepad",
+      "accent": "yellow",
+      "items": [
+        {
+          "id": "steam-deck",
+          "kind": "platform",
+          "title": "Steam Deck",
+          "icon": "brand-steam"
+        },
+        {
+          "id": "nintendo-switch",
+          "kind": "platform",
+          "title": "Nintendo Switch",
+          "icon": "device-nintendo"
+        },
+        {
+          "id": "pc-gaming",
+          "kind": "platform",
+          "title": "PC gaming",
+          "icon": "device-desktop"
+        },
+        {
+          "id": "zelda-oot",
+          "kind": "game",
+          "title": "The Legend of Zelda: Ocarina of Time",
+          "platforms": [
+            "Nintendo 64"
+          ]
+        },
+        {
+          "id": "zelda-botw",
+          "kind": "game",
+          "title": "The Legend of Zelda: Breath of the Wild",
+          "platforms": [
+            "Nintendo Switch",
+            "Wii U"
+          ]
+        },
+        {
+          "id": "zelda-totk",
+          "kind": "game",
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "platforms": [
+            "Nintendo Switch"
+          ]
+        },
+        {
+          "id": "zelda-majoras-mask",
+          "kind": "game",
+          "title": "The Legend of Zelda: Majora’s Mask",
+          "platforms": [
+            "Nintendo 64"
+          ]
+        },
+        {
+          "id": "zelda-twilight-princess",
+          "kind": "game",
+          "title": "The Legend of Zelda: Twilight Princess",
+          "platforms": [
+            "Wii",
+            "Nintendo GameCube"
+          ]
+        },
+        {
+          "id": "zelda-skyward-sword",
+          "kind": "game",
+          "title": "The Legend of Zelda: Skyward Sword",
+          "platforms": [
+            "Wii"
+          ]
+        },
+        {
+          "id": "expedition-33",
+          "kind": "game",
+          "title": "Clair Obscur: Expedition 33",
+          "platforms": [
+            "PC · Steam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anime",
+      "titleKey": "hobby.anime.title",
+      "descriptionKey": "hobby.anime.description",
+      "icon": "torii",
+      "accent": "purple",
+      "items": [
+        {
+          "id": "1",
+          "kind": "favourite",
+          "title": "Beastars"
+        },
+        {
+          "id": "2",
+          "kind": "favourite",
+          "title": "Vita da Slime"
+        },
+        {
+          "id": "3",
+          "kind": "favourite",
+          "title": "Bleach"
+        },
+        {
+          "id": "4",
+          "kind": "favourite",
+          "title": "One Piece"
+        }
+      ]
+    },
+    {
+      "id": "tv",
+      "titleKey": "hobby.tv.title",
+      "descriptionKey": "hobby.tv.description",
+      "icon": "movie",
+      "accent": "cyan",
+      "items": [
+        {
+          "id": "1",
+          "kind": "favourite",
+          "title": "Game of Thrones"
+        },
+        {
+          "id": "2",
+          "kind": "favourite",
+          "title": "Black Sails"
+        },
+        {
+          "id": "3",
+          "kind": "favourite",
+          "title": "The Office US"
+        },
+        {
+          "id": "4",
+          "kind": "favourite",
+          "title": "Brooklyn Nine-Nine"
+        },
+        {
+          "id": "5",
+          "kind": "favourite",
+          "title": "The Boys"
+        },
+        {
+          "id": "6",
+          "kind": "favourite",
+          "title": "The Umbrella Academy"
+        }
+      ]
+    },
+    {
+      "id": "cocktail-friends",
+      "titleKey": "hobby.cocktail-friends.title",
+      "descriptionKey": "hobby.cocktail-friends.description",
+      "icon": "glass-cocktail",
+      "accent": "orange"
+    },
+    {
+      "id": "coding",
+      "titleKey": "hobby.coding.title",
+      "descriptionKey": "hobby.coding.description",
+      "icon": "code",
+      "accent": "green"
+    }
+  ]
+}

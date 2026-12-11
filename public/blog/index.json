@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "programmato-articolo",
+    "title": "Deresponsabilità del vibe coding",
+    "summary": "Programmo un articolo",
+    "date": "2026-12-11T19:00:00+01:00",
+    "language": "it_IT",
+    "coverLabel": "schedule,\ncron",
+    "coverCaption": "programmato"
+  },
+  {
+    "slug": "hello-world",
+    "title": "Hello world",
+    "summary": "Un piccolo punto di partenza, in un universo di idee.",
+    "date": "2026-12-11T09:00:00+01:00",
+    "language": "it_IT",
+    "coverLabel": "hello,\nworld_",
+    "coverCaption": "Un nuovo inizio"
+  },
+  {
+    "slug": "hello-world-en",
+    "title": "Hello world",
+    "summary": "A small starting point in a universe of ideas.",
+    "date": "2026-12-11T09:00:00+01:00",
+    "language": "en_GB",
+    "coverLabel": "hello,\nworld_",
+    "coverCaption": "A new beginning"
+  },
+  {
+    "slug": "deresponsabilita-vibe-coding",
+    "title": "Deresponsabilità del vibe coding",
+    "summary": "È così sbagliato il vibe coding?",
+    "date": "2026-12-10T19:00:00+01:00",
+    "language": "it_IT",
+    "coverLabel": "vibe>\n<coding",
+    "coverCaption": "peccare di ingordigia"
+  }
+]

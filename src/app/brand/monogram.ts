@@ -1,0 +1,6 @@
+// Geometria unica del marchio: SVG senza dipendenze da font.
+export const MONOGRAM_VIEWBOX = '0 0 174 160';
+export const MONOGRAM_P = 'M24 24 L67 24 Q77 24 83 11 L93 17 L119 54 Q125 65 116 75 L95 92 L79 91 L79 126 L86 131 L58 146 L42 155 Q57 140 57 128 L57 95 Q44 88 34 100 Q33 88 45 83 L57 78 L57 43 L40 43 Q22 43 21 59 Q21 70 31 69 Q40 67 38 55 Q53 64 43 76 Q31 88 20 76 Q6 60 24 24 Z M79 32 L79 75 Q92 83 103 75 L103 67 Z';
+export const MONOGRAM_SLASH = 'M127 88 H135 L98 145 H90 Z';
+// v dessinata su una cella monospace: aste uniformi, terminali orizzontali.
+export const MONOGRAM_V = 'M124 108 H132 L141 136 L153 108 H161 L145 145 H137 Z';
