@@ -1,3 +1,4 @@
+import { FormulaComponent } from '../math/formula.component';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
@@ -8,7 +9,7 @@ import { ContentService, Entry } from '../data/content.service';
 import { SECTIONS } from '../data/sections';
 import { SOURCES } from '../data/sources';
 import { ReadingMode, resolveReadingMode, pickRandom } from '../data/reading-mode';
-@Component({standalone:true,imports:[TranslatePipe,RouterLink],templateUrl:'./collection.component.html'})
+@Component({standalone:true,imports:[TranslatePipe,RouterLink,FormulaComponent],templateUrl:'./collection.component.html'})
 export class CollectionComponent {
  readonly i18n=inject(I18nService);
  private content=inject(ContentService);private abort?:AbortController;
