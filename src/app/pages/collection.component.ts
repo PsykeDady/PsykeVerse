@@ -1,3 +1,4 @@
+import { CollectionMarkdownPipe } from '../markdown/collection-markdown.pipe';
 import { FormulaComponent } from '../math/formula.component';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
@@ -9,7 +10,7 @@ import { ContentService, Entry } from '../data/content.service';
 import { SECTIONS } from '../data/sections';
 import { SOURCES } from '../data/sources';
 import { ReadingMode, resolveReadingMode, pickRandom } from '../data/reading-mode';
-@Component({standalone:true,imports:[TranslatePipe,RouterLink,FormulaComponent],templateUrl:'./collection.component.html'})
+@Component({standalone:true,imports:[TranslatePipe,RouterLink,FormulaComponent,CollectionMarkdownPipe],templateUrl:'./collection.component.html'})
 export class CollectionComponent {
  readonly i18n=inject(I18nService);
  private content=inject(ContentService);private abort?:AbortController;
@@ -17,6 +18,7 @@ export class CollectionComponent {
  id='';readonly section=signal(SECTIONS[0] as typeof SECTIONS[number]|undefined);readonly sourceUrl=signal('');
  readonly entries=signal<Entry[]>([]);readonly loading=signal(true);readonly error=signal(false);readonly query=signal('');readonly tag=signal('');readonly page=signal(1);readonly surprise=signal<Entry|null>(null);
  readonly pageSize=20;
+ readonly hasMarkdown=computed(()=>['tech','others'].includes(this.section()?.id??''));
  readonly tags=computed(()=>[...new Set(this.entries().flatMap(e=>e.tags))].sort((a,b)=>a.localeCompare(b,'it')));
  readonly filtered=computed(()=>{const q=this.query().trim().toLocaleLowerCase('it');return this.entries().filter(e=>(!this.tag()||e.tags.includes(this.tag()))&&(!q||[e.title,e.text,e.description,...e.tags].join(' ').toLocaleLowerCase('it').includes(q)))});
  readonly pages=computed(()=>Math.max(1,Math.ceil(this.filtered().length/this.pageSize)));

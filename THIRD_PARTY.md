@@ -8,7 +8,7 @@ PsykeVerse usa i seguenti progetti. Le licenze originali dei pacchetti distribui
 | [RxJS](https://github.com/ReactiveX/rxjs) | Eventi di navigazione e flussi reattivi | Apache-2.0 |
 | [Tabler Icons](https://tabler.io/icons) · [`@tabler/icons-webfont`](https://github.com/tabler/tabler-icons/tree/main/packages/icons-webfont) | Icone outline in menu, card e controlli Random/Lista | [MIT](https://github.com/tabler/tabler-icons/blob/main/LICENSE) |
 | [KaTeX](https://katex.org/) | Rendering LaTeX delle Leggi culinarie, con CSS e font locali | MIT |
-| [Marked](https://github.com/markedjs/marked) | Generazione HTML dagli articoli Markdown durante la build | MIT |
+| [Marked](https://github.com/markedjs/marked) | Generazione HTML dagli articoli Markdown durante la build e rendering runtime dei testi NHexCafe | MIT |
 | [Highlight.js](https://github.com/highlightjs/highlight.js) | Evidenziazione dei blocchi Markdown per linguaggio, solo durante la build | BSD-3-Clause |
 | [yaml](https://github.com/eemeli/yaml) | Parsing e validazione del front matter degli articoli, solo build | ISC |
 | [TypeScript](https://github.com/microsoft/TypeScript) | Compilazione e controllo tipi | Apache-2.0 |

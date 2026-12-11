@@ -284,3 +284,5 @@ Tabler 3.56.0 è installato e incluso nella build verificata. Su un nuovo checko
 Il monogramma **P/v** è un SVG originale: P gotica e /v geometrico monospace, senza font esterni. La geometria si modifica soltanto in `src/app/brand/monogram.ts`; header e home usano lo stesso componente, `npm start`/`npm run build` rigenerano `public/monogram.svg` e `public/favicon.svg`. Nel sito segue i colori del tema; gli asset standalone adattano la P al tema del sistema.
 
 Le formule `latexFormula` delle Leggi culinarie sono renderizzate con [KaTeX](https://katex.org/docs/api), in Lista (aprendo Formula), Random e sorpresa. Sono accettati TeX puro e delimitatori `$…$`, `$$…$$`, `\(…\)`, `\[…\]`. CSS e font sono inclusi nella build; le formule larghe scorrono orizzontalmente su mobile. Una formula non valida resta leggibile come sorgente senza bloccare la pagina.
+
+I testi e le descrizioni NHexCafe (pillole tech e others) supportano Markdown con Marked anche in Random e sorpresa: codice tra backtick, grassetto, corsivo, link, elenchi e blocchi di codice. Angular sanitizza l’HTML renderizzato. I dati restano caricati via fetch da GitHub.

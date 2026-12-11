@@ -82,6 +82,30 @@
           "platforms": [
             "PC · Steam"
           ]
+        },
+        {
+          "id": "might-and-magic-vi",
+          "kind": "game",
+          "title": "Might and Magic VI",
+          "platforms": [
+            "PC"
+          ]
+        },
+        {
+          "id": "might-and-magic-vii",
+          "kind": "game",
+          "title": "Might and Magic VII",
+          "platforms": [
+            "PC"
+          ]
+        },
+        {
+          "id": "might-and-magic-viii",
+          "kind": "game",
+          "title": "Might and Magic VIII",
+          "platforms": [
+            "PC"
+          ]
         }
       ]
     },

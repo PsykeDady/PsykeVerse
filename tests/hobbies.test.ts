@@ -10,7 +10,7 @@ test('hobby configurati: tre categorie navigabili, due statiche, piattaforme pri
  assert.deepEqual(hobbies.filter(hobby=>hobby.items!==undefined).map(hobby=>hobby.id),['gaming','anime','tv']);
  const gaming=hobbies.find(hobby=>hobby.id==='gaming')!.items!;
  assert.deepEqual(gaming.slice(0,3).map(item=>[item.kind,item.title]),[['platform','Steam Deck'],['platform','Nintendo Switch'],['platform','PC gaming']]);
- assert.equal(gaming.filter(item=>item.kind==='game').length,7);
+ assert.equal(gaming.filter(item=>item.kind==='game').length,10);
  for(const item of gaming.filter(item=>item.kind==='game'))assert.ok(item.platforms.length);
  for(const category of hobbies.filter(hobby=>['anime','tv'].includes(hobby.id))){
   for(const item of category.items!){assert.equal(item.kind,'favourite');assert.equal(item.platforms,undefined)}

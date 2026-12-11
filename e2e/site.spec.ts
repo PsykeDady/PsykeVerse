@@ -241,10 +241,10 @@ test('hobby: categorie, piattaforme e preferiti senza collegamenti',async({page}
  await expect(page.locator('article.hobby-category')).toHaveCount(2);
  await expect(page.locator('.hobby-category .ti')).toHaveCount(8);
  await page.locator('a.hobby-category').filter({hasText:TRANSLATIONS.it['hobby.gaming.title']}).click();
- await expect(page.locator('.hobby-item')).toHaveCount(10);
+ await expect(page.locator('.hobby-item')).toHaveCount(13);
  await expect(page.locator('.hobby-platform')).toHaveCount(3);
  await expect(page.locator('.hobby-game')).toHaveCount(7);
- await expect(page.locator('.hobby-gaming .hobby-card .card-icon')).toHaveCount(10);
+ await expect(page.locator('.hobby-gaming .hobby-card .card-icon')).toHaveCount(13);
  await expect(page.locator('.hobby-gaming .hobby-pill')).toHaveCount(0);
  await expect(page.locator('.hobby-item h2').nth(0)).toHaveText('Steam Deck');
  await expect(page.locator('.hobby-item h2').nth(1)).toHaveText('Nintendo Switch');
