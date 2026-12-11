@@ -52,5 +52,4 @@ const blog=JSON.parse(await read('public/blog/index.json'));
 
 assert.equal(new Set(blog.map(p=>p.slug)).size,blog.length);
 for(const p of blog){assert.match(p.slug,/^[a-z0-9-]+$/);assert.ok(await read('public/blog/'+p.slug+'.html'));assert.ok(!Number.isNaN(Date.parse(p.date)));assert.ok(['it_IT','en_GB'].includes(p.language))}
-for(const f of ['AGENTS.md','MEMORY.md','PROMPTS.md'])await access(new URL(f,root));
 console.log(`OK: ${projects.names.length} progetti, ${ids.length} temi, ${blog.length} articoli, ${iconNames.size} icone Tabler; sorgenti remote senza copie locali.`);
