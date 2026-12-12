@@ -1,312 +1,487 @@
 import { test, expect } from '@playwright/test';
 import { SECTIONS, getSection } from '../src/app/data/sections';
 import { readFileSync } from 'node:fs';
-const TRANSLATIONS={it:JSON.parse(readFileSync(new URL('../public/i18n/it_IT.json',import.meta.url),'utf8')),en:JSON.parse(readFileSync(new URL('../public/i18n/en_GB.json',import.meta.url),'utf8'))};
-const raw='https://raw.githubusercontent.com/PsykeDady/';
-const fixtures:Record<string,unknown>={
- 'techPills.json':{techPills:Array.from({length:25},(_,i)=>({text:`Pillola ${i} su ${i===0?'Angular':'Linux'}`,tags:[i===0?'angular':'linux']}))},
- 'otherPills.json':{facts:[{text:'Una curiosità sul mare',tags:['mare']}]},
- 'battute.json':{jokes:['Una risata di prova'],itProverbs:['Mai fare deploy il venerdì']},
- 'funnyLaws.json':{foodLaws:[{title:'La legge della pasta',short:'La pasta non basta',description:'Un corollario di prova',tag:['pasta'],latexFormula:'P < F'}]}
+const TRANSLATIONS = {
+  it: JSON.parse(readFileSync(new URL('../public/i18n/it_IT.json', import.meta.url), 'utf8')),
+  en: JSON.parse(readFileSync(new URL('../public/i18n/en_GB.json', import.meta.url), 'utf8')),
 };
-test.beforeEach(async({page})=>{
- await page.route(raw+'**',route=>route.fulfill({json:fixtures[route.request().url().split('/').pop()!]??{}}));
+const raw = 'https://raw.githubusercontent.com/PsykeDady/';
+const fixtures: Record<string, unknown> = {
+  'techPills.json': {
+    techPills: Array.from({ length: 25 }, (_, i) => ({
+      text: `Pillola ${i} su ${i === 0 ? 'Angular' : 'Linux'}`,
+      tags: [i === 0 ? 'angular' : 'linux'],
+    })),
+  },
+  'otherPills.json': { facts: [{ text: 'Una curiosità sul mare', tags: ['mare'] }] },
+  'battute.json': { jokes: ['Una risata di prova'], itProverbs: ['Mai fare deploy il venerdì'] },
+  'funnyLaws.json': {
+    foodLaws: [
+      {
+        title: 'La legge della pasta',
+        short: 'La pasta non basta',
+        description: 'Un corollario di prova',
+        tag: ['pasta'],
+        latexFormula: 'P < F',
+      },
+    ],
+  },
+};
+test.beforeEach(async ({ page }) => {
+  await page.route(raw + '**', (route) =>
+    route.fulfill({ json: fixtures[route.request().url().split('/').pop()!] ?? {} }),
+  );
 });
-test('dashboard, ricerca, tag, paginazione e cambio raccolta',async({page})=>{
- await page.goto('/');
- await expect(page.locator('.dashboard-card')).toHaveCount(SECTIONS.length);
- await page.getByRole('link',{name:TRANSLATIONS.it[getSection('tech').titleKey],exact:true}).click();
- await expect(page.locator('.entry')).toHaveCount(20);
- await page.getByRole('button',{name:TRANSLATIONS.it['collection.next']}).click();
- await expect(page.locator('.entry')).toHaveCount(5);
- await page.getByRole('searchbox').fill('Angular');
- await expect(page.locator('.entry')).toHaveCount(1);
- await page.getByRole('button',{name:TRANSLATIONS.it['collection.reset']}).click();
- await page.getByRole('combobox',{name:TRANSLATIONS.it['collection.tagLabel']}).selectOption('angular');
- await expect(page.locator('.entry')).toHaveCount(1);
- await page.getByRole('button',{name:TRANSLATIONS.it['collection.surprise']}).click();
- await expect(page.locator('.surprise')).toContainText('Angular');
- await page.getByRole('button',{name:TRANSLATIONS.it['nav.open']}).click();
- await page.getByRole('navigation',{name:TRANSLATIONS.it['nav.label']}).getByRole('link',{name:TRANSLATIONS.it[getSection('proverbi').titleKey]}).click();
- await page.locator('.mode-choice').filter({hasText:TRANSLATIONS.it['collection.list']}).click();
- await expect(page.locator('.entry')).toContainText('Mai fare deploy');
- await expect(page.getByRole('dialog')).not.toBeVisible();
+test('dashboard, ricerca, tag, paginazione e cambio raccolta', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.dashboard-card')).toHaveCount(SECTIONS.length);
+  await page
+    .getByRole('link', { name: TRANSLATIONS.it[getSection('tech').titleKey], exact: true })
+    .click();
+  await expect(page.locator('.entry')).toHaveCount(20);
+  await page.getByRole('button', { name: TRANSLATIONS.it['collection.next'] }).click();
+  await expect(page.locator('.entry')).toHaveCount(5);
+  await page.getByRole('searchbox').fill('Angular');
+  await expect(page.locator('.entry')).toHaveCount(1);
+  await page.getByRole('button', { name: TRANSLATIONS.it['collection.reset'] }).click();
+  await page
+    .getByRole('combobox', { name: TRANSLATIONS.it['collection.tagLabel'] })
+    .selectOption('angular');
+  await expect(page.locator('.entry')).toHaveCount(1);
+  await page.getByRole('button', { name: TRANSLATIONS.it['collection.surprise'] }).click();
+  await expect(page.locator('.surprise')).toContainText('Angular');
+  await page.getByRole('button', { name: TRANSLATIONS.it['nav.open'] }).click();
+  await page
+    .getByRole('navigation', { name: TRANSLATIONS.it['nav.label'] })
+    .getByRole('link', { name: TRANSLATIONS.it[getSection('proverbi').titleKey] })
+    .click();
+  await page
+    .locator('.mode-choice')
+    .filter({ hasText: TRANSLATIONS.it['collection.list'] })
+    .click();
+  await expect(page.locator('.entry')).toContainText('Mai fare deploy');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
 });
-test('errore remoto e riprova',async({page})=>{
- let calls=0;
- await page.route(raw+'**/battute.json',route=>++calls===1?route.fulfill({status:503,body:'Unavailable'}):route.fulfill({json:fixtures['battute.json']}));
- await page.goto('/#/raccolte/battute?mode=list');
- await expect(page.getByRole('alert')).toContainText(TRANSLATIONS.it['collection.error']);
- await page.getByRole('button',{name:TRANSLATIONS.it['common.retry']}).click();
- await expect(page.locator('.entry')).toContainText('Una risata di prova');
+test('errore remoto e riprova', async ({ page }) => {
+  let calls = 0;
+  await page.route(raw + '**/battute.json', (route) =>
+    ++calls === 1
+      ? route.fulfill({ status: 503, body: 'Unavailable' })
+      : route.fulfill({ json: fixtures['battute.json'] }),
+  );
+  await page.goto('/#/raccolte/battute?mode=list');
+  await expect(page.getByRole('alert')).toContainText(TRANSLATIONS.it['collection.error']);
+  await page.getByRole('button', { name: TRANSLATIONS.it['common.retry'] }).click();
+  await expect(page.locator('.entry')).toContainText('Una risata di prova');
 });
-test('temi automatici, tutte le palette, persistenza e menu accessibile',async({page})=>{
- await page.emulateMedia({colorScheme:'dark'});await page.goto('/');
- await expect(page.locator('html')).toHaveAttribute('data-theme','polar-night');
- await page.emulateMedia({colorScheme:'light'});
- await expect(page.locator('html')).toHaveAttribute('data-theme','solarized');
- await page.goto('/#/blog');
- await page.getByRole('button',{name:TRANSLATIONS.it['nav.open']}).click();
- for(const theme of ['snow-storm','simple-light','high-contrast','dracula','simple-dark','high-darkstrast','polar-night','solarized']){
-  await page.getByLabel(TRANSLATIONS.it['theme.select']).selectOption(theme);
-  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
- }
- await page.getByLabel(TRANSLATIONS.it['theme.select']).selectOption('dracula');
- await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();
- await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dracula');
- await page.getByRole('button',{name:TRANSLATIONS.it['nav.open']}).click();
- await page.getByRole('button',{name:TRANSLATIONS.it['theme.useSystem']}).click();
- await expect(page.locator('html')).toHaveAttribute('data-theme','solarized');
- await page.getByRole('switch',{name:TRANSLATIONS.it['theme.darkSwitch']}).click();
- await expect(page.locator('html')).toHaveAttribute('data-theme','polar-night');
+test('temi automatici, tutte le palette, persistenza e menu accessibile', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'polar-night');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'solarized');
+  await page.goto('/#/blog');
+  await page.getByRole('button', { name: TRANSLATIONS.it['nav.open'] }).click();
+  for (const theme of [
+    'snow-storm',
+    'simple-light',
+    'high-contrast',
+    'dracula',
+    'simple-dark',
+    'high-darkstrast',
+    'polar-night',
+    'solarized',
+  ]) {
+    await page.getByLabel(TRANSLATIONS.it['theme.select']).selectOption(theme);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  }
+  await page.getByLabel(TRANSLATIONS.it['theme.select']).selectOption('dracula');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dracula');
+  await page.getByRole('button', { name: TRANSLATIONS.it['nav.open'] }).click();
+  await page.getByRole('button', { name: TRANSLATIONS.it['theme.useSystem'] }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'solarized');
+  await page.getByRole('switch', { name: TRANSLATIONS.it['theme.darkSwitch'] }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'polar-night');
 });
-test('blog, progetti, Food Laws e nessuno scroll orizzontale',async({page})=>{
- await page.goto('/#/blog');
- await expect(page.getByRole('heading',{level:1})).toContainText(TRANSLATIONS.it[getSection('blog').titleKey]);
- await expect(page).toHaveTitle(TRANSLATIONS.it[getSection('blog').titleKey]+' · PsykeVerse');
- await page.goto('/#/blog/hello-world');
- await expect(page.locator('.prose')).toContainText('Ciao, universo!');
- await expect(page.locator('.prose strong').filter({hasText:'CIAO'})).toHaveText('CIAO');
- await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
- await expect(page.locator('.prose .hljs-keyword')).toContainText('const');
- await expect(page.locator('.article-heading time')).toHaveAttribute('datetime','2026-12-11T09:00:00+01:00');
- await expect(page.locator('.prose details')).toHaveCount(1);
- await expect(page).toHaveTitle('Hello world · PsykeVerse');
- await page.goto('/#/github?mode=list');
- await expect(page.getByRole('heading',{level:1})).toHaveText(TRANSLATIONS.it[getSection('github').titleKey]);
- await expect(page).toHaveTitle(TRANSLATIONS.it[getSection('github').titleKey]+' · PsykeVerse');
- await expect(page.locator('.project-card')).toHaveCount(12);
- await expect(page.locator('.project-card').filter({hasText:'NHexCafe'}).getByRole('link')).toHaveAttribute('href','https://github.com/PsykeDady/NHexCafe');
- await page.goto('/#/raccolte/food?mode=list');
- await expect(page.locator('.entry h2')).toHaveText('La legge della pasta');
- await page.getByText(TRANSLATIONS.it['collection.formula']).click();
- await expect(page.locator('.entry pre')).toContainText('P < F');
- for(const url of ['/','/#/github','/#/blog','/#/raccolte/food']){
-  await page.goto(url);await page.locator('h1').waitFor();
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- }
-});
-
-test('home senza hamburger, tema dedicato e scelta prima del fetch',async({page})=>{
- const requests:string[]=[];
- page.on('request',request=>{if(request.url().startsWith(raw))requests.push(request.url())});
- await page.goto('/');
- await expect(page.getByRole('button',{name:TRANSLATIONS.it['nav.open']})).toHaveCount(0);
- const languageBox=await page.locator('.language-button').boundingBox();
- const themeBox=await page.locator('.home-theme summary').boundingBox();
- expect(languageBox).not.toBeNull();expect(themeBox).not.toBeNull();
- expect(Math.abs(languageBox!.y-themeBox!.y)).toBeLessThanOrEqual(1);
- await page.locator('.home-theme summary').click();
- await page.locator('.home-theme-panel').getByLabel(TRANSLATIONS.it['theme.select']).selectOption('dracula');
- await expect(page.locator('html')).toHaveAttribute('data-theme','dracula');
- await page.goto('/#/raccolte/tech');
- await expect(page.getByRole('heading',{name:TRANSLATIONS.it['collection.chooseTitle']})).toBeVisible();
- expect(requests).toHaveLength(0);
- await page.locator('.mode-choice').filter({hasText:TRANSLATIONS.it['collection.random']}).click();
- await expect(page.locator('.random-entry')).toHaveCount(1);
- await expect(page.getByRole('searchbox')).toHaveCount(0);
- const first=await page.locator('.random-entry .entry-text').textContent();
- await page.getByRole('button',{name:TRANSLATIONS.it['collection.another']}).click();
- await expect(page.locator('.random-entry .entry-text')).not.toHaveText(first!);
- await expect(page.locator('.reading-modes')).toHaveCount(0);
- await page.evaluate(()=>location.hash='/raccolte/tech?mode=list');
- await expect(page.locator('.entry')).toHaveCount(20);
- await page.getByRole('button',{name:TRANSLATIONS.it['nav.open']}).click();
- await expect(page.getByRole('heading',{name:TRANSLATIONS.it['nav.title']+'.'})).toBeVisible();
- const icons=[...new Set(['dashboard',...SECTIONS.map(section=>section.icon)])];
- for(const icon of icons)await expect(page.locator('.drawer nav .ti-'+icon).first()).toBeVisible();
- await page.getByRole('navigation',{name:TRANSLATIONS.it['nav.label']}).getByRole('link',{name:TRANSLATIONS.it['nav.dashboard']}).click();
- await expect(page.getByRole('button',{name:TRANSLATIONS.it['nav.open']})).toHaveCount(0);
-});
-
-test('IT/EN: UI e titoli reattivi, persistenza e dati conservati',async({page})=>{
- let calls=0;
- page.on('request',request=>{if(request.url().startsWith(raw))calls++});
- await page.goto('/');
- await expect(page.locator('html')).toHaveAttribute('lang','it-IT');
- await page.getByRole('button',{name:TRANSLATIONS.it['language.switch']}).click();
- await expect(page.locator('html')).toHaveAttribute('lang','en-GB');
- await expect(page.locator('.dashboard-card h3').filter({hasText:TRANSLATIONS.en['section.others.title']})).toBeVisible();
- await page.getByRole('link',{name:TRANSLATIONS.en['section.proverbi.title'],exact:true}).click();
- await expect(page.locator('.entry')).toContainText('Mai fare deploy');
- await expect(page).toHaveTitle(TRANSLATIONS.en['section.proverbi.title']+' · PsykeVerse');
- const count=calls;const url=page.url();
- await page.getByRole('button',{name:TRANSLATIONS.en['language.switch']}).click();
- await expect(page.getByRole('heading',{level:1})).toContainText(TRANSLATIONS.it['section.proverbi.title']);
- await expect(page).toHaveTitle(TRANSLATIONS.it['section.proverbi.title']+' · PsykeVerse');
- expect(page.url()).toBe(url);expect(calls).toBe(count);
- await page.getByRole('button',{name:TRANSLATIONS.it['language.switch']}).click();
- await page.reload();
- await expect(page.locator('html')).toHaveAttribute('lang','en-GB');
- await expect(page.getByRole('searchbox',{name:TRANSLATIONS.en['collection.searchLabel']})).toBeVisible();
- await page.goto('/#/blog');
- await expect(page).toHaveTitle(TRANSLATIONS.en['section.blog.title']+' · PsykeVerse');
- await expect(page.getByRole('heading',{level:1})).toContainText(TRANSLATIONS.en['section.blog.title']);
-});
-
-test('traduzioni via fetch: errore iniziale, riprova e valori realmente letti dai JSON',async({page})=>{
- let fail=true;
- await page.route('**/i18n/en_GB.json',route=>fail?route.fulfill({status:503,body:'Unavailable'}):route.fulfill({json:{...TRANSLATIONS.en,'section.blog.title':'A title from JSON'}}));
- await page.goto('/');
- await expect(page.locator('#translation-error')).toBeVisible();
- await expect(page.locator('#translation-error')).toContainText(TRANSLATIONS.it['i18n.loadError']);
- await expect(page.locator('.dashboard-card')).toHaveCount(0);
- fail=false;
- await page.locator('#translation-retry').click();
- await expect(page.locator('.dashboard-card')).toHaveCount(SECTIONS.length);
- await page.getByRole('button',{name:TRANSLATIONS.it['language.switch']}).click();
- await expect(page.locator('.dashboard-card h3').filter({hasText:'A title from JSON'})).toBeVisible();
+test('blog, progetti, Food Laws e nessuno scroll orizzontale', async ({ page }) => {
+  await page.goto('/#/blog');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    TRANSLATIONS.it[getSection('blog').titleKey],
+  );
+  await expect(page).toHaveTitle(TRANSLATIONS.it[getSection('blog').titleKey] + ' · PsykeVerse');
+  await page.goto('/#/blog/hello-world');
+  await expect(page.locator('.prose')).toContainText('Ciao, universo!');
+  await expect(page.locator('.prose strong').filter({ hasText: 'CIAO' })).toHaveText('CIAO');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.locator('.prose .hljs-keyword')).toContainText('const');
+  await expect(page.locator('.article-heading time')).toHaveAttribute(
+    'datetime',
+    '2026-12-11T09:00:00+01:00',
+  );
+  await expect(page.locator('.prose details')).toHaveCount(1);
+  await expect(page).toHaveTitle('Hello world · PsykeVerse');
+  await page.goto('/#/github?mode=list');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    TRANSLATIONS.it[getSection('github').titleKey],
+  );
+  await expect(page).toHaveTitle(TRANSLATIONS.it[getSection('github').titleKey] + ' · PsykeVerse');
+  await expect(page.locator('.project-card')).toHaveCount(12);
+  await expect(
+    page.locator('.project-card').filter({ hasText: 'NHexCafe' }).getByRole('link'),
+  ).toHaveAttribute('href', 'https://github.com/PsykeDady/NHexCafe');
+  await page.goto('/#/raccolte/food?mode=list');
+  await expect(page.locator('.entry h2')).toHaveText('La legge della pasta');
+  await page.getByText(TRANSLATIONS.it['collection.formula']).click();
+  await expect(page.locator('.entry pre')).toContainText('P < F');
+  for (const url of ['/', '/#/github', '/#/blog', '/#/raccolte/food']) {
+    await page.goto(url);
+    await page.locator('h1').waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
 });
 
-
-test('progetti: scelta prima della fetch, descrizioni al click e random senza ripetizioni',async({page})=>{
- let requests=0;
- page.on('request',request=>{if(request.url().includes('/data/projects.json'))requests++});
- await page.goto('/#/github');
- await expect(page.locator('.mode-choice')).toHaveCount(2);
- expect(requests).toBe(0);
- await page.locator('.mode-choice').filter({hasText:TRANSLATIONS.it['collection.list']}).click();
- await expect(page.locator('.project-card')).toHaveCount(12);
- const project=page.locator('.project-card').filter({hasText:'NHexCafe'});
- await expect(project.locator('.project-description')).toBeHidden();
- await project.click({position:{x:8,y:8}});
- await expect(project.locator('.project-description')).toHaveText(TRANSLATIONS.it['projects.description.NHexCafe']);
- const second=page.locator('.project-card').filter({hasText:'Battute.json'});
- await second.click({position:{x:8,y:8}});
- await expect(second.locator('.project-description')).toBeVisible();
- await expect(project.locator('.project-description')).toBeHidden();
- await expect(second.getByRole('button')).toHaveAttribute('aria-expanded','true');
- await expect(second.locator('.project-bottom .ti-brand-github')).toBeVisible();
- await second.getByRole('button').focus();
- await page.keyboard.press('Enter');
- await expect(second.locator('.project-description')).toBeHidden();
- await page.getByRole('searchbox').fill('SongRec');
- await expect(page.locator('.project-card')).toHaveCount(1);
- await expect(page.locator('.project-name')).toHaveText('Bautoven');
- await expect(page.locator('.reading-modes')).toHaveCount(0);
- await page.evaluate(()=>location.hash='/github?mode=random');
- await expect(page.locator('.project-card')).toHaveCount(1);
- const first=await page.locator('.project-name').textContent();
- await page.getByRole('button',{name:TRANSLATIONS.it['projects.another']}).click();
- await expect(page.locator('.project-name')).not.toHaveText(first!);
- expect(requests).toBe(1);
+test('home senza hamburger, tema dedicato e scelta prima del fetch', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().startsWith(raw)) requests.push(request.url());
+  });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: TRANSLATIONS.it['nav.open'] })).toHaveCount(0);
+  const languageBox = await page.locator('.language-button').boundingBox();
+  const themeBox = await page.locator('.home-theme summary').boundingBox();
+  expect(languageBox).not.toBeNull();
+  expect(themeBox).not.toBeNull();
+  expect(Math.abs(languageBox!.y - themeBox!.y)).toBeLessThanOrEqual(1);
+  await page.locator('.home-theme summary').click();
+  await page
+    .locator('.home-theme-panel')
+    .getByLabel(TRANSLATIONS.it['theme.select'])
+    .selectOption('dracula');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dracula');
+  await page.goto('/#/raccolte/tech');
+  await expect(
+    page.getByRole('heading', { name: TRANSLATIONS.it['collection.chooseTitle'] }),
+  ).toBeVisible();
+  expect(requests).toHaveLength(0);
+  await page
+    .locator('.mode-choice')
+    .filter({ hasText: TRANSLATIONS.it['collection.random'] })
+    .click();
+  await expect(page.locator('.random-entry')).toHaveCount(1);
+  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  const first = await page.locator('.random-entry .entry-text').textContent();
+  await page.getByRole('button', { name: TRANSLATIONS.it['collection.another'] }).click();
+  await expect(page.locator('.random-entry .entry-text')).not.toHaveText(first!);
+  await expect(page.locator('.reading-modes')).toHaveCount(0);
+  await page.evaluate(() => (location.hash = '/raccolte/tech?mode=list'));
+  await expect(page.locator('.entry')).toHaveCount(20);
+  await page.getByRole('button', { name: TRANSLATIONS.it['nav.open'] }).click();
+  await expect(
+    page.getByRole('heading', { name: TRANSLATIONS.it['nav.title'] + '.' }),
+  ).toBeVisible();
+  const icons = [...new Set(['dashboard', ...SECTIONS.map((section) => section.icon)])];
+  for (const icon of icons)
+    await expect(page.locator('.drawer nav .ti-' + icon).first()).toBeVisible();
+  await page
+    .getByRole('navigation', { name: TRANSLATIONS.it['nav.label'] })
+    .getByRole('link', { name: TRANSLATIONS.it['nav.dashboard'] })
+    .click();
+  await expect(page.getByRole('button', { name: TRANSLATIONS.it['nav.open'] })).toHaveCount(0);
 });
 
-
-test('home: card apre la lista e mantiene solo il collegamento Random',async({page})=>{
- await page.goto('/');
- for(const section of SECTIONS.filter(section=>section.chooseMode)){
-  const card=page.locator('.dashboard-card').filter({has:page.locator('#'+section.id+'-title')});
-  await expect(card.locator('.card-main-link')).toHaveAttribute('href',new RegExp(section.path+'\\?mode=list$'));
-  await expect(card.locator('.mode-actions a')).toHaveCount(1);
-  await expect(card.locator('.mode-actions a')).toHaveAttribute('href',new RegExp(section.path+'\\?mode=random$'));
- }
- await page.locator('.dashboard-card').filter({has:page.locator('#github-title')}).getByRole('link',{name:TRANSLATIONS.it['section.github.title'],exact:true}).click();
- await expect(page.locator('.project-card')).toHaveCount(12);
+test('IT/EN: UI e titoli reattivi, persistenza e dati conservati', async ({ page }) => {
+  let calls = 0;
+  page.on('request', (request) => {
+    if (request.url().startsWith(raw)) calls++;
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it-IT');
+  await page.getByRole('button', { name: TRANSLATIONS.it['language.switch'] }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
+  await expect(
+    page.locator('.dashboard-card h3').filter({ hasText: TRANSLATIONS.en['section.others.title'] }),
+  ).toBeVisible();
+  await page
+    .getByRole('link', { name: TRANSLATIONS.en['section.proverbi.title'], exact: true })
+    .click();
+  await expect(page.locator('.entry')).toContainText('Mai fare deploy');
+  await expect(page).toHaveTitle(TRANSLATIONS.en['section.proverbi.title'] + ' · PsykeVerse');
+  const count = calls;
+  const url = page.url();
+  await page.getByRole('button', { name: TRANSLATIONS.en['language.switch'] }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    TRANSLATIONS.it['section.proverbi.title'],
+  );
+  await expect(page).toHaveTitle(TRANSLATIONS.it['section.proverbi.title'] + ' · PsykeVerse');
+  expect(page.url()).toBe(url);
+  expect(calls).toBe(count);
+  await page.getByRole('button', { name: TRANSLATIONS.it['language.switch'] }).click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
+  await expect(
+    page.getByRole('searchbox', { name: TRANSLATIONS.en['collection.searchLabel'] }),
+  ).toBeVisible();
+  await page.goto('/#/blog');
+  await expect(page).toHaveTitle(TRANSLATIONS.en['section.blog.title'] + ' · PsykeVerse');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    TRANSLATIONS.en['section.blog.title'],
+  );
 });
 
-
-test('blog: scelta prima della fetch, random completo e casi zero/uno/più articoli',async({page})=>{
- let count=0;
- let rows:Array<{slug:string;title:string;summary:string;date:string}>=[];
- await page.route('**/blog/index.json',route=>{count++;return route.fulfill({json:rows})});
- await page.route('**/blog/*.html',route=>route.fulfill({contentType:'text/html',body:'<p>Corpo completo di prova</p>'}));
- await page.goto('/#/blog');
- await expect(page.locator('.mode-choice')).toHaveCount(2);
- expect(count).toBe(0);
- await page.locator('.mode-choice').filter({hasText:TRANSLATIONS.it['collection.random']}).click();
- await expect(page.locator('.empty-state')).toHaveText(TRANSLATIONS.it['blog.empty']);
- rows=[{slug:'primo',title:'Primo articolo',summary:'Una lettura',date:'2026-01-01T10:00:00+01:00'}];
- await page.reload();
- await expect(page.locator('.prose')).toHaveText('Corpo completo di prova');
- await expect(page.getByRole('button',{name:TRANSLATIONS.it['blog.another']})).toBeDisabled();
- await expect(page.locator('.blog-permalink')).toHaveAttribute('href',/#\/blog\/primo$/);
- rows.push({slug:'secondo',title:'Secondo articolo',summary:'Un altro pensiero',date:'2026-01-02T10:00:00+01:00'});
- await page.reload();
- await expect(page.getByRole('button',{name:TRANSLATIONS.it['blog.another']})).toBeEnabled();
- const first=await page.locator('.article-heading h1').textContent();
- await page.getByRole('button',{name:TRANSLATIONS.it['blog.another']}).click();
- await expect(page.locator('.article-heading h1')).not.toHaveText(first!);
- await expect(page.locator('.prose')).toHaveText('Corpo completo di prova');
- await expect(page.locator('.reading-modes')).toHaveCount(0);
- await page.getByRole('link',{name:TRANSLATIONS.it['blog.all']}).click();
- await expect(page.locator('.blog-card')).toHaveCount(2);
+test('traduzioni via fetch: errore iniziale, riprova e valori realmente letti dai JSON', async ({
+  page,
+}) => {
+  let fail = true;
+  await page.route('**/i18n/en_GB.json', (route) =>
+    fail
+      ? route.fulfill({ status: 503, body: 'Unavailable' })
+      : route.fulfill({ json: { ...TRANSLATIONS.en, 'section.blog.title': 'A title from JSON' } }),
+  );
+  await page.goto('/');
+  await expect(page.locator('#translation-error')).toBeVisible();
+  await expect(page.locator('#translation-error')).toContainText(TRANSLATIONS.it['i18n.loadError']);
+  await expect(page.locator('.dashboard-card')).toHaveCount(0);
+  fail = false;
+  await page.locator('#translation-retry').click();
+  await expect(page.locator('.dashboard-card')).toHaveCount(SECTIONS.length);
+  await page.getByRole('button', { name: TRANSLATIONS.it['language.switch'] }).click();
+  await expect(
+    page.locator('.dashboard-card h3').filter({ hasText: 'A title from JSON' }),
+  ).toBeVisible();
 });
 
-
-test('hobby: categorie, piattaforme e preferiti senza collegamenti',async({page})=>{
- await page.goto('/#/hobby');
- await expect(page.locator('.hobby-category')).toHaveCount(5);
- await expect(page.locator('a.hobby-category')).toHaveCount(3);
- await expect(page.locator('article.hobby-category')).toHaveCount(2);
- await expect(page.locator('.hobby-category .ti')).toHaveCount(8);
- await page.locator('a.hobby-category').filter({hasText:TRANSLATIONS.it['hobby.gaming.title']}).click();
- await expect(page.locator('.hobby-item')).toHaveCount(13);
- await expect(page.locator('.hobby-platform')).toHaveCount(3);
- await expect(page.locator('.hobby-game')).toHaveCount(7);
- await expect(page.locator('.hobby-gaming .hobby-card .card-icon')).toHaveCount(13);
- await expect(page.locator('.hobby-gaming .hobby-pill')).toHaveCount(0);
- await expect(page.locator('.hobby-item h2').nth(0)).toHaveText('Steam Deck');
- await expect(page.locator('.hobby-item h2').nth(1)).toHaveText('Nintendo Switch');
- await expect(page.locator('.hobby-item h2').nth(2)).toHaveText('PC gaming');
- await expect(page.locator('.hobby-game').filter({hasText:'Expedition 33'}).locator('.hobby-platforms')).toContainText('Steam');
- await expect(page.locator('.hobby-item a,.hobby-item button')).toHaveCount(0);
- await page.goto('/#/hobby/anime');
- await expect(page.locator('.hobby-item')).toHaveCount(4);
- await expect(page.locator('.hobby-platforms')).toHaveCount(0);
- await expect(page.locator('.hobby-items')).toContainText('Beastars');
- await expect(page.locator('.hobby-items .ti,.hobby-items .hobby-kind')).toHaveCount(0);
- await expect(page.locator('.hobby-pill')).toHaveCount(4);
- await page.goto('/#/hobby/tv');
- await expect(page.locator('.hobby-item')).toHaveCount(6);
- await expect(page.locator('.hobby-items .ti,.hobby-items .hobby-kind')).toHaveCount(0);
- await expect(page.locator('.hobby-platforms')).toHaveCount(0);
- await page.goto('/#/hobby/non-esiste');
- await expect(page.locator('.empty-state')).toHaveText(TRANSLATIONS.it['hobby.notFound']);
+test('progetti: scelta prima della fetch, descrizioni al click e random senza ripetizioni', async ({
+  page,
+}) => {
+  let requests = 0;
+  page.on('request', (request) => {
+    if (request.url().includes('/data/projects.json')) requests++;
+  });
+  await page.goto('/#/github');
+  await expect(page.locator('.mode-choice')).toHaveCount(2);
+  expect(requests).toBe(0);
+  await page
+    .locator('.mode-choice')
+    .filter({ hasText: TRANSLATIONS.it['collection.list'] })
+    .click();
+  await expect(page.locator('.project-card')).toHaveCount(12);
+  const project = page.locator('.project-card').filter({ hasText: 'NHexCafe' });
+  await expect(project.locator('.project-description')).toBeHidden();
+  await project.click({ position: { x: 8, y: 8 } });
+  await expect(project.locator('.project-description')).toHaveText(
+    TRANSLATIONS.it['projects.description.NHexCafe'],
+  );
+  const second = page.locator('.project-card').filter({ hasText: 'Battute.json' });
+  await second.click({ position: { x: 8, y: 8 } });
+  await expect(second.locator('.project-description')).toBeVisible();
+  await expect(project.locator('.project-description')).toBeHidden();
+  await expect(second.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
+  await expect(second.locator('.project-bottom .ti-brand-github')).toBeVisible();
+  await second.getByRole('button').focus();
+  await page.keyboard.press('Enter');
+  await expect(second.locator('.project-description')).toBeHidden();
+  await page.getByRole('searchbox').fill('SongRec');
+  await expect(page.locator('.project-card')).toHaveCount(1);
+  await expect(page.locator('.project-name')).toHaveText('Bautoven');
+  await expect(page.locator('.reading-modes')).toHaveCount(0);
+  await page.evaluate(() => (location.hash = '/github?mode=random'));
+  await expect(page.locator('.project-card')).toHaveCount(1);
+  const first = await page.locator('.project-name').textContent();
+  await page.getByRole('button', { name: TRANSLATIONS.it['projects.another'] }).click();
+  await expect(page.locator('.project-name')).not.toHaveText(first!);
+  expect(requests).toBe(1);
 });
 
-test('blog: liste IT/EN indipendenti e comparsa alla scadenza senza reload',async({page})=>{
- await page.clock.install({time:new Date('2026-01-01T10:00:00Z')});
- let indexCalls=0;
- const rows=[
-  {slug:'italiano',title:'Un pensiero italiano',summary:'Primo testo',language:'it_IT',date:'2025-01-01T00:00:00Z',coverLabel:'code_',coverCaption:'La mia copertina'},
-  {slug:'english-only',title:'An unrelated English thought',summary:'A different article',language:'en_GB',date:'2025-01-01T00:00:00Z'},
-  {slug:'programmato',title:'Articolo programmato',summary:'In arrivo',language:'it_IT',date:'2026-01-01T11:00:02+01:00'}
- ];
- await page.route('**/blog/index.json',route=>{indexCalls++;return route.fulfill({json:rows})});
- await page.goto('/#/blog?mode=list');
- await expect(page.locator('.blog-card')).toHaveCount(1);
- await expect(page.locator('.blog-card')).toContainText('Un pensiero italiano');
- await expect(page.getByText('An unrelated English thought',{exact:true})).toHaveCount(0);
- await expect(page.locator('.blog-illustration')).toContainText('code_');
- await expect(page.locator('.blog-illustration')).toContainText('La mia copertina');
- await expect(page.getByText('Articolo programmato',{exact:true})).toHaveCount(0);
- await page.clock.fastForward(2500);
- await expect(page.locator('.blog-card')).toHaveCount(2);
- await page.getByRole('button',{name:TRANSLATIONS.it['language.switch']}).click();
- await expect(page.locator('.blog-card')).toHaveCount(1);
- await expect(page.locator('.blog-card')).toContainText('An unrelated English thought');
- await expect(page.getByText('Un pensiero italiano',{exact:true})).toHaveCount(0);
- expect(indexCalls).toBe(1);
+test('home: card apre la lista e mantiene solo il collegamento Random', async ({ page }) => {
+  await page.goto('/');
+  for (const section of SECTIONS.filter((section) => section.chooseMode)) {
+    const card = page
+      .locator('.dashboard-card')
+      .filter({ has: page.locator('#' + section.id + '-title') });
+    await expect(card.locator('.card-main-link')).toHaveAttribute(
+      'href',
+      new RegExp(section.path + '\\?mode=list$'),
+    );
+    await expect(card.locator('.mode-actions a')).toHaveCount(1);
+    await expect(card.locator('.mode-actions a')).toHaveAttribute(
+      'href',
+      new RegExp(section.path + '\\?mode=random$'),
+    );
+  }
+  await page
+    .locator('.dashboard-card')
+    .filter({ has: page.locator('#github-title') })
+    .getByRole('link', { name: TRANSLATIONS.it['section.github.title'], exact: true })
+    .click();
+  await expect(page.locator('.project-card')).toHaveCount(12);
 });
 
-test('blog: link diretto e Random attendono l’orario di pubblicazione',async({page})=>{
- const start=new Date('2026-01-01T10:00:00Z');
- await page.clock.install({time:start});
- const rows=[{slug:'futuro',title:'Solo alla scadenza',summary:'Un articolo futuro',language:'it_IT',date:'2026-01-01T10:00:02Z'}];
- let htmlCalls=0;
- await page.route('**/blog/index.json',route=>route.fulfill({json:rows}));
- await page.route('**/blog/futuro.html',route=>{htmlCalls++;return route.fulfill({contentType:'text/html',body:'<p>Contenuto programmato</p>'})});
- await page.goto('/#/blog/futuro');
- await expect(page.getByRole('status')).toContainText(TRANSLATIONS.it['blog.scheduled']);
- expect(htmlCalls).toBe(0);
- await page.clock.fastForward(2500);
- await expect(page.locator('.prose')).toHaveText('Contenuto programmato');
- expect(htmlCalls).toBe(1);
- await page.clock.setSystemTime(start);
- await page.goto('/#/blog?mode=random');
- await expect(page.locator('.empty-state')).toHaveText(TRANSLATIONS.it['blog.empty']);
- await page.clock.fastForward(2500);
- await expect(page.locator('.prose')).toHaveText('Contenuto programmato');
- expect(htmlCalls).toBe(2);
+test('blog: scelta prima della fetch, random completo e casi zero/uno/più articoli', async ({
+  page,
+}) => {
+  let count = 0;
+  let rows: Array<{ slug: string; title: string; summary: string; date: string }> = [];
+  await page.route('**/blog/index.json', (route) => {
+    count++;
+    return route.fulfill({ json: rows });
+  });
+  await page.route('**/blog/*.html', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<p>Corpo completo di prova</p>' }),
+  );
+  await page.goto('/#/blog');
+  await expect(page.locator('.mode-choice')).toHaveCount(2);
+  expect(count).toBe(0);
+  await page
+    .locator('.mode-choice')
+    .filter({ hasText: TRANSLATIONS.it['collection.random'] })
+    .click();
+  await expect(page.locator('.empty-state')).toHaveText(TRANSLATIONS.it['blog.empty']);
+  rows = [
+    {
+      slug: 'primo',
+      title: 'Primo articolo',
+      summary: 'Una lettura',
+      date: '2026-01-01T10:00:00+01:00',
+    },
+  ];
+  await page.reload();
+  await expect(page.locator('.prose')).toHaveText('Corpo completo di prova');
+  await expect(page.getByRole('button', { name: TRANSLATIONS.it['blog.another'] })).toBeDisabled();
+  await expect(page.locator('.blog-permalink')).toHaveAttribute('href', /#\/blog\/primo$/);
+  rows.push({
+    slug: 'secondo',
+    title: 'Secondo articolo',
+    summary: 'Un altro pensiero',
+    date: '2026-01-02T10:00:00+01:00',
+  });
+  await page.reload();
+  await expect(page.getByRole('button', { name: TRANSLATIONS.it['blog.another'] })).toBeEnabled();
+  const first = await page.locator('.article-heading h1').textContent();
+  await page.getByRole('button', { name: TRANSLATIONS.it['blog.another'] }).click();
+  await expect(page.locator('.article-heading h1')).not.toHaveText(first!);
+  await expect(page.locator('.prose')).toHaveText('Corpo completo di prova');
+  await expect(page.locator('.reading-modes')).toHaveCount(0);
+  await page.getByRole('link', { name: TRANSLATIONS.it['blog.all'] }).click();
+  await expect(page.locator('.blog-card')).toHaveCount(2);
+});
+
+test('hobby: categorie, piattaforme e preferiti senza collegamenti', async ({ page }) => {
+  await page.goto('/#/hobby');
+  await expect(page.locator('.hobby-category')).toHaveCount(5);
+  await expect(page.locator('a.hobby-category')).toHaveCount(3);
+  await expect(page.locator('article.hobby-category')).toHaveCount(2);
+  await expect(page.locator('.hobby-category .ti')).toHaveCount(8);
+  await page
+    .locator('a.hobby-category')
+    .filter({ hasText: TRANSLATIONS.it['hobby.gaming.title'] })
+    .click();
+  await expect(page.locator('.hobby-item')).toHaveCount(13);
+  await expect(page.locator('.hobby-platform')).toHaveCount(3);
+  await expect(page.locator('.hobby-game')).toHaveCount(7);
+  await expect(page.locator('.hobby-gaming .hobby-card .card-icon')).toHaveCount(13);
+  await expect(page.locator('.hobby-gaming .hobby-pill')).toHaveCount(0);
+  await expect(page.locator('.hobby-item h2').nth(0)).toHaveText('Steam Deck');
+  await expect(page.locator('.hobby-item h2').nth(1)).toHaveText('Nintendo Switch');
+  await expect(page.locator('.hobby-item h2').nth(2)).toHaveText('PC gaming');
+  await expect(
+    page.locator('.hobby-game').filter({ hasText: 'Expedition 33' }).locator('.hobby-platforms'),
+  ).toContainText('Steam');
+  await expect(page.locator('.hobby-item a,.hobby-item button')).toHaveCount(0);
+  await page.goto('/#/hobby/anime');
+  await expect(page.locator('.hobby-item')).toHaveCount(4);
+  await expect(page.locator('.hobby-platforms')).toHaveCount(0);
+  await expect(page.locator('.hobby-items')).toContainText('Beastars');
+  await expect(page.locator('.hobby-items .ti,.hobby-items .hobby-kind')).toHaveCount(0);
+  await expect(page.locator('.hobby-pill')).toHaveCount(4);
+  await page.goto('/#/hobby/tv');
+  await expect(page.locator('.hobby-item')).toHaveCount(6);
+  await expect(page.locator('.hobby-items .ti,.hobby-items .hobby-kind')).toHaveCount(0);
+  await expect(page.locator('.hobby-platforms')).toHaveCount(0);
+  await page.goto('/#/hobby/non-esiste');
+  await expect(page.locator('.empty-state')).toHaveText(TRANSLATIONS.it['hobby.notFound']);
+});
+
+test('blog: liste IT/EN indipendenti e comparsa alla scadenza senza reload', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-01T10:00:00Z') });
+  let indexCalls = 0;
+  const rows = [
+    {
+      slug: 'italiano',
+      title: 'Un pensiero italiano',
+      summary: 'Primo testo',
+      language: 'it_IT',
+      date: '2025-01-01T00:00:00Z',
+      coverLabel: 'code_',
+      coverCaption: 'La mia copertina',
+    },
+    {
+      slug: 'english-only',
+      title: 'An unrelated English thought',
+      summary: 'A different article',
+      language: 'en_GB',
+      date: '2025-01-01T00:00:00Z',
+    },
+    {
+      slug: 'programmato',
+      title: 'Articolo programmato',
+      summary: 'In arrivo',
+      language: 'it_IT',
+      date: '2026-01-01T11:00:02+01:00',
+    },
+  ];
+  await page.route('**/blog/index.json', (route) => {
+    indexCalls++;
+    return route.fulfill({ json: rows });
+  });
+  await page.goto('/#/blog?mode=list');
+  await expect(page.locator('.blog-card')).toHaveCount(1);
+  await expect(page.locator('.blog-card')).toContainText('Un pensiero italiano');
+  await expect(page.getByText('An unrelated English thought', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.blog-illustration')).toContainText('code_');
+  await expect(page.locator('.blog-illustration')).toContainText('La mia copertina');
+  await expect(page.getByText('Articolo programmato', { exact: true })).toHaveCount(0);
+  await page.clock.fastForward(2500);
+  await expect(page.locator('.blog-card')).toHaveCount(2);
+  await page.getByRole('button', { name: TRANSLATIONS.it['language.switch'] }).click();
+  await expect(page.locator('.blog-card')).toHaveCount(1);
+  await expect(page.locator('.blog-card')).toContainText('An unrelated English thought');
+  await expect(page.getByText('Un pensiero italiano', { exact: true })).toHaveCount(0);
+  expect(indexCalls).toBe(1);
+});
+
+test('blog: link diretto e Random attendono l’orario di pubblicazione', async ({ page }) => {
+  const start = new Date('2026-01-01T10:00:00Z');
+  await page.clock.install({ time: start });
+  const rows = [
+    {
+      slug: 'futuro',
+      title: 'Solo alla scadenza',
+      summary: 'Un articolo futuro',
+      language: 'it_IT',
+      date: '2026-01-01T10:00:02Z',
+    },
+  ];
+  let htmlCalls = 0;
+  await page.route('**/blog/index.json', (route) => route.fulfill({ json: rows }));
+  await page.route('**/blog/futuro.html', (route) => {
+    htmlCalls++;
+    return route.fulfill({ contentType: 'text/html', body: '<p>Contenuto programmato</p>' });
+  });
+  await page.goto('/#/blog/futuro');
+  await expect(page.getByRole('status')).toContainText(TRANSLATIONS.it['blog.scheduled']);
+  expect(htmlCalls).toBe(0);
+  await page.clock.fastForward(2500);
+  await expect(page.locator('.prose')).toHaveText('Contenuto programmato');
+  expect(htmlCalls).toBe(1);
+  await page.clock.setSystemTime(start);
+  await page.goto('/#/blog?mode=random');
+  await expect(page.locator('.empty-state')).toHaveText(TRANSLATIONS.it['blog.empty']);
+  await page.clock.fastForward(2500);
+  await expect(page.locator('.prose')).toHaveText('Contenuto programmato');
+  expect(htmlCalls).toBe(2);
 });

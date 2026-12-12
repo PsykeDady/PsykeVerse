@@ -1,35 +1,85 @@
 <div class="page hobby-page">
- <a class="breadcrumb" routerLink="/">PsykeVerse</a><span class="breadcrumb" aria-hidden="true"> / </span><a class="breadcrumb" routerLink="/hobby">{{section.titleKey | t}}</a>
- @if(category();as current){<span class="breadcrumb" aria-hidden="true"> / </span><span class="breadcrumb">{{current.titleKey | t}}</span>}
- <header class="page-heading"><p class="eyebrow">{{section.categoryKey | t}}</p><h1>{{(category()?.titleKey ?? section.titleKey) | t}}<span class="accent">.</span></h1><p>{{(category()?.descriptionKey ?? section.descriptionKey) | t}}</p></header>
- @if(loading()){<p class="empty-state" role="status">{{'hobby.loading' | t}}</p>}
- @else if(error()){<div class="empty-state" role="alert"><p>{{'hobby.error' | t}}</p><button class="primary-button" (click)="load()">{{'common.retry' | t}}</button></div>}
- @else if(id()){
-  @if(category();as current){
-   <div class="hobby-grid hobby-items" [class.hobby-gaming]="current.id==='gaming'">
-    @for(item of current.items;track item.id){
-     @if(current.id==='gaming'){
-      <article class="hobby-card hobby-item" [class.hobby-platform]="item.kind==='platform'" [class.hobby-game]="item.kind==='game'">
-       <div class="hobby-card-top"><span class="card-icon" aria-hidden="true"><i [class]="'ti ti-'+(item.icon ?? current.icon)"></i></span><span class="hobby-kind">{{(item.kind==='platform'?'hobby.kind.platform':'hobby.kind.game') | t}}</span></div>
-       <h2>{{item.title}}</h2>
-       @if(item.kind==='game'){<p class="hobby-platforms">{{item.platforms.join(' · ')}}</p>}
-      </article>
-     }@else{
-      <article class="hobby-item hobby-pill"><h2>{{item.title}}</h2></article>
-     }
-    }@empty{<p class="empty-state">{{'hobby.empty' | t}}</p>}
-   </div>
-  }@else{<p class="empty-state">{{'hobby.notFound' | t}}</p>}
-  <a class="text-link hobby-back" routerLink="/hobby">← {{'hobby.back' | t}}</a>
- }@else{
-  <div class="hobby-grid hobby-categories">
-   @for(hobby of categories();track hobby.id){
-    @if(hobby.items!==undefined){
-     <a [class]="'hobby-card hobby-category '+hobby.accent" [routerLink]="['/hobby',hobby.id]"><span class="card-icon" aria-hidden="true"><i [class]="'ti ti-'+hobby.icon"></i></span><h2>{{hobby.titleKey | t}}</h2><p>{{hobby.descriptionKey | t}}</p><span class="hobby-open">{{'hobby.open' | t}} <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a>
-    }@else{
-     <article [class]="'hobby-card hobby-category '+hobby.accent"><span class="card-icon" aria-hidden="true"><i [class]="'ti ti-'+hobby.icon"></i></span><h2>{{hobby.titleKey | t}}</h2><p>{{hobby.descriptionKey | t}}</p></article>
+  <a class="breadcrumb" routerLink="/">PsykeVerse</a>
+  <span class="breadcrumb" aria-hidden="true"> / </span>
+  <a class="breadcrumb" routerLink="/hobby">{{ section.titleKey | t }}</a>
+  @if (category(); as current) {
+    <span class="breadcrumb" aria-hidden="true"> / </span>
+    <span class="breadcrumb">{{ current.titleKey | t }}</span>
+  }
+  <header class="page-heading">
+    <p class="eyebrow">{{ section.categoryKey | t }}</p>
+    <h1>{{ category()?.titleKey ?? section.titleKey | t }}<span class="accent">.</span>
+    </h1>
+    <p>{{ category()?.descriptionKey ?? section.descriptionKey | t }}</p>
+  </header>
+  @if (loading()) {
+    <p class="empty-state" role="status">{{ 'hobby.loading' | t }}</p>
+  } @else if (error()) {
+    <div class="empty-state" role="alert">
+      <p>{{ 'hobby.error' | t }}</p>
+      <button class="primary-button" (click)="load()">{{ 'common.retry' | t }}</button>
+    </div>
+  } @else if (id()) {
+    @if (category(); as current) {
+      <div class="hobby-grid hobby-items" [class.hobby-gaming]="current.id === 'gaming'">
+        @for (item of current.items; track item.id) {
+          @if (current.id === 'gaming') {
+            <article
+              class="hobby-card hobby-item"
+              [class.hobby-platform]="item.kind === 'platform'"
+              [class.hobby-game]="item.kind === 'game'"
+            >
+              <div class="hobby-card-top">
+                <span class="card-icon" aria-hidden="true">
+                  <i [class]="'ti ti-' + (item.icon ?? current.icon)"></i>
+                </span>
+                <span class="hobby-kind">{{ (item.kind === 'platform' ? 'hobby.kind.platform' : 'hobby.kind.game') | t }}</span>
+              </div>
+              <h2>{{ item.title }}</h2>
+              @if (item.kind === 'game') {
+                <p class="hobby-platforms">{{ item.platforms.join(' · ') }}</p>
+              }
+            </article>
+          } @else {
+            <article class="hobby-item hobby-pill">
+              <h2>{{ item.title }}</h2>
+            </article>
+          }
+        } @empty {
+          <p class="empty-state">{{ 'hobby.empty' | t }}</p>
+        }
+      </div>
+    } @else {
+      <p class="empty-state">{{ 'hobby.notFound' | t }}</p>
     }
-   }
-  </div>
- }
+    <a class="text-link hobby-back" routerLink="/hobby">← {{ 'hobby.back' | t }}</a>
+  } @else {
+    <div class="hobby-grid hobby-categories">
+      @for (hobby of categories(); track hobby.id) {
+        @if (hobby.items !== undefined) {
+          <a
+            [class]="'hobby-card hobby-category ' + hobby.accent"
+            [routerLink]="['/hobby', hobby.id]"
+          >
+            <span class="card-icon" aria-hidden="true">
+              <i [class]="'ti ti-' + hobby.icon"></i>
+            </span>
+            <h2>{{ hobby.titleKey | t }}</h2>
+            <p>{{ hobby.descriptionKey | t }}</p>
+            <span class="hobby-open">{{ 'hobby.open' | t }}
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </span>
+          </a>
+        } @else {
+          <article [class]="'hobby-card hobby-category ' + hobby.accent">
+            <span class="card-icon" aria-hidden="true">
+              <i [class]="'ti ti-' + hobby.icon"></i>
+            </span>
+            <h2>{{ hobby.titleKey | t }}</h2>
+            <p>{{ hobby.descriptionKey | t }}</p>
+          </article>
+        }
+      }
+    </div>
+  }
 </div>

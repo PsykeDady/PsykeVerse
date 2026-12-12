@@ -143,6 +143,11 @@ p {
   color: var(--muted);
 }
 
+.mono-enphasis {
+  color: var(--purple);
+  font-family: monospace, monospace;
+}
+
 .small {
   font-size: .875rem;
 }

@@ -5,53 +5,144 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, auditTime } from 'rxjs';
 import { ContentService, Post } from '../data/content.service';
-import { availablePosts, isPostVisible, nextPublicationDelay, ScheduledPostError } from '../data/publication';
+import {
+  availablePosts,
+  isPostVisible,
+  nextPublicationDelay,
+  ScheduledPostError,
+} from '../data/publication';
 import { getSection } from '../data/sections';
 import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/reading-mode';
-@Component({standalone:true,imports:[TranslatePipe,RouterLink],templateUrl:'./blog.component.html'})
+@Component({
+  standalone: true,
+  imports: [TranslatePipe, RouterLink],
+  templateUrl: './blog.component.html',
+})
 export class BlogComponent {
- readonly i18n=inject(I18nService);
- readonly section=getSection('blog');
- private content=inject(ContentService);private abort?:AbortController;private indexLoaded=false;private publicationTimer?:ReturnType<typeof setTimeout>;
- private readonly now=signal(Date.now());private readonly allPosts=signal<Post[]>([]);
- readonly scheduledDate=signal<string|null>(null);
- slug='';readonly mode=signal<ReadingMode|null>(null);
- readonly posts=computed(()=>availablePosts(this.allPosts(),this.now(),this.i18n.language()));readonly post=signal<Post|null>(null);readonly loading=signal(true);readonly error=signal(false);
- constructor(){
-  let previousLanguage=this.i18n.language();
-  effect(()=>{const language=this.i18n.language();if(language!==previousLanguage){previousLanguage=language;untracked(()=>{if(this.mode()==='random' && this.indexLoaded)void this.load('', 'random')})}});
-  const listeners=new AbortController();
-  document.addEventListener('visibilitychange',()=>this.refreshClock(),{signal:listeners.signal});
-  window.addEventListener('focus',()=>this.refreshClock(),{signal:listeners.signal});
-  inject(DestroyRef).onDestroy(()=>{this.abort?.abort();listeners.abort();clearTimeout(this.publicationTimer)});
-  const route=inject(ActivatedRoute);
-  combineLatest([route.paramMap,route.queryParamMap]).pipe(auditTime(0),takeUntilDestroyed()).subscribe(([params,query])=>void this.load(params.get('slug')??'',query.get('mode')));
- }
- async load(slug=this.slug,requestedMode:string|null=this.mode()){
-  const previous=this.post()?.slug;
-  this.abort?.abort();const abort=new AbortController();this.abort=abort;this.slug=slug;
-  this.mode.set(slug?'list':resolveReadingMode(!!this.section.chooseMode,requestedMode));
-  this.post.set(null);this.scheduledDate.set(null);this.now.set(Date.now());this.error.set(false);this.i18n.setTitle(this.section.titleKey);
-  if(this.mode()===null){this.loading.set(false);return}
-  this.loading.set(true);
-  try{
-   if(!slug && !this.indexLoaded){const posts=await this.content.posts(abort.signal);if(abort.signal.aborted)return;this.allPosts.set(posts);this.now.set(Date.now());this.indexLoaded=true}
-   const chosen=slug || (this.mode()==='random'?pickRandom(this.posts(),this.posts().find(post=>post.slug===previous)??null)?.slug:'');
-   if(chosen){const article=await this.content.post(chosen,abort.signal);if(!abort.signal.aborted){this.post.set(article);this.i18n.setArticleTitle(article.title)}}
-  }catch(error){if(!abort.signal.aborted){if(error instanceof ScheduledPostError)this.scheduledDate.set(error.date);else this.error.set(true)}}finally{if(!abort.signal.aborted){this.loading.set(false);this.scheduleClock()}}
- }
- coverLines(article:Post){return (article.coverLabel || article.title.slice(0,1)).split('\n')}
- private refreshClock(){
-  this.now.set(Date.now());
-  const date=this.scheduledDate();
-  if(!this.loading() && ((date && isPostVisible({date},this.now())) || (!this.slug && this.mode()==='random' && !this.post() && !this.error() && this.posts().length))){void this.load();return}
-  this.scheduleClock();
- }
- private scheduleClock(){
-  clearTimeout(this.publicationTimer);
-  const pending=this.scheduledDate();
-  const delay=nextPublicationDelay(pending?[...this.allPosts(),{date:pending}]:this.allPosts());
-  if(delay!==null)this.publicationTimer=setTimeout(()=>this.refreshClock(),delay);
- }
+  readonly i18n = inject(I18nService);
+  readonly section = getSection('blog');
+  private content = inject(ContentService);
+  private abort?: AbortController;
+  private indexLoaded = false;
+  private publicationTimer?: ReturnType<typeof setTimeout>;
+  private readonly now = signal(Date.now());
+  private readonly allPosts = signal<Post[]>([]);
+  readonly scheduledDate = signal<string | null>(null);
+  slug = '';
+  readonly mode = signal<ReadingMode | null>(null);
+  readonly posts = computed(() =>
+    availablePosts(this.allPosts(), this.now(), this.i18n.language()),
+  );
+  readonly post = signal<Post | null>(null);
+  readonly loading = signal(true);
+  readonly error = signal(false);
 
+  constructor() {
+    let previousLanguage = this.i18n.language();
+    effect(() => {
+      const language = this.i18n.language();
+      if (language !== previousLanguage) {
+        previousLanguage = language;
+        untracked(() => {
+          if (this.mode() === 'random' && this.indexLoaded) void this.load('', 'random');
+        });
+      }
+    });
+    const listeners = new AbortController();
+    document.addEventListener('visibilitychange', () => this.refreshClock(), {
+      signal: listeners.signal,
+    });
+    window.addEventListener('focus', () => this.refreshClock(), { signal: listeners.signal });
+    inject(DestroyRef).onDestroy(() => {
+      this.abort?.abort();
+      listeners.abort();
+      clearTimeout(this.publicationTimer);
+    });
+    const route = inject(ActivatedRoute);
+    combineLatest([route.paramMap, route.queryParamMap])
+      .pipe(auditTime(0), takeUntilDestroyed())
+      .subscribe(([params, query]) => void this.load(params.get('slug') ?? '', query.get('mode')));
+  }
+
+  async load(slug = this.slug, requestedMode: string | null = this.mode()) {
+    const previous = this.post()?.slug;
+    this.abort?.abort();
+    const abort = new AbortController();
+    this.abort = abort;
+    this.slug = slug;
+    this.mode.set(slug ? 'list' : resolveReadingMode(!!this.section.chooseMode, requestedMode));
+    this.post.set(null);
+    this.scheduledDate.set(null);
+    this.now.set(Date.now());
+    this.error.set(false);
+    this.i18n.setTitle(this.section.titleKey);
+    if (this.mode() === null) {
+      this.loading.set(false);
+      return;
+    }
+    this.loading.set(true);
+    try {
+      if (!slug && !this.indexLoaded) {
+        const posts = await this.content.posts(abort.signal);
+        if (abort.signal.aborted) return;
+        this.allPosts.set(posts);
+        this.now.set(Date.now());
+        this.indexLoaded = true;
+      }
+      const chosen =
+        slug ||
+        (this.mode() === 'random'
+          ? pickRandom(this.posts(), this.posts().find((post) => post.slug === previous) ?? null)
+              ?.slug
+          : '');
+      if (chosen) {
+        const article = await this.content.post(chosen, abort.signal);
+        if (!abort.signal.aborted) {
+          this.post.set(article);
+          this.i18n.setArticleTitle(article.title);
+        }
+      }
+    } catch (error) {
+      if (!abort.signal.aborted) {
+        if (error instanceof ScheduledPostError) this.scheduledDate.set(error.date);
+        else this.error.set(true);
+      }
+    } finally {
+      if (!abort.signal.aborted) {
+        this.loading.set(false);
+        this.scheduleClock();
+      }
+    }
+  }
+
+  coverLines(article: Post) {
+    return (article.coverLabel || article.title.slice(0, 1)).split('\n');
+  }
+
+  private refreshClock() {
+    this.now.set(Date.now());
+    const date = this.scheduledDate();
+    if (
+      !this.loading() &&
+      ((date && isPostVisible({ date }, this.now())) ||
+        (!this.slug &&
+          this.mode() === 'random' &&
+          !this.post() &&
+          !this.error() &&
+          this.posts().length))
+    ) {
+      void this.load();
+      return;
+    }
+    this.scheduleClock();
+  }
+
+  private scheduleClock() {
+    clearTimeout(this.publicationTimer);
+    const pending = this.scheduledDate();
+    const delay = nextPublicationDelay(
+      pending ? [...this.allPosts(), { date: pending }] : this.allPosts(),
+    );
+    if (delay !== null) this.publicationTimer = setTimeout(() => this.refreshClock(), delay);
+  }
 }

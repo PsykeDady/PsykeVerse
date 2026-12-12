@@ -1,37 +1,112 @@
-<div class="page blog-page"><a class="breadcrumb" [routerLink]="slug || post()?'/blog':'/'" [queryParams]="slug || post()?{mode:'list'}:null">PsykeVerse / {{section.titleKey | t}}</a>
- @if(!slug && !post()){
-  <header class="page-heading"><p class="eyebrow">{{'blog.eyebrow' | t}}</p><h1>{{section.titleKey | t}}<span class="accent">.</span></h1><p>{{section.descriptionKey | t}}</p></header>
- }
- @if(mode()===null){
-  <section class="collection-choice" aria-labelledby="blog-choice-title"><h2 id="blog-choice-title">{{'collection.chooseTitle' | t}}</h2><p>{{'blog.chooseDescription' | t}}</p><div class="mode-choice-links">
-   <a class="mode-choice" routerLink="/blog" [queryParams]="{mode:'random'}"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i><strong>{{'collection.random' | t}}</strong><span>{{'blog.randomDescription' | t}}</span></a>
-   <a class="mode-choice" routerLink="/blog" [queryParams]="{mode:'list'}"><i class="ti ti-list" aria-hidden="true"></i><strong>{{'collection.list' | t}}</strong><span>{{'blog.listDescription' | t}}</span></a>
-  </div></section>
- }@else{
-  
-  @if(loading()){<p class="empty-state" role="status">{{'blog.loading' | t}}</p>}
-  @else if(error()){<div class="empty-state" role="alert"><h1>{{'blog.errorTitle' | t}}</h1><p>{{'blog.error' | t}}</p><button class="primary-button" (click)="load()">{{'common.retry' | t}}</button> <a routerLink="/blog" [queryParams]="{mode:'list'}">{{'blog.back' | t}}</a></div>}
-  @else if(scheduledDate();as date){<div class="empty-state" role="status"><h1>{{section.titleKey | t}}</h1><p>{{'blog.scheduled' | t}}</p><time [attr.datetime]="date">{{i18n.formatDate(date,true)}}</time></div>}
-  @else if(post();as article){
-   <header class="page-heading article-heading"><p class="eyebrow">{{section.titleKey | t}} · <time [attr.datetime]="article.date">{{i18n.formatDate(article.date,true)}}</time></p><h1>{{article.title}}</h1><p>{{article.summary}}</p></header>
-   <article class="prose" [attr.lang]="article.language==='en_GB'?'en-GB':'it'" [innerHTML]="article.html"></article>
-   @if(mode()==='random'){
-    <div class="random-actions"><button class="primary-button" [disabled]="posts().length<2" (click)="load('', 'random')"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> {{'blog.another' | t}}</button><span class="small muted">{{'blog.total' | t:{count:posts().length} }}</span></div>
-    <a class="text-link blog-permalink" [routerLink]="['/blog',article.slug]">{{'blog.permalink' | t}}</a>
-   }
-   <a class="text-link blog-all" routerLink="/blog" [queryParams]="{mode:'list'}">{{'blog.all' | t}}</a>
-  }@else if(mode()==='random'){
-   <p class="empty-state">{{'blog.empty' | t}}</p>
-  }@else{
-   <div class="blog-list">
-    @for(article of posts();track article.slug){
-     <a class="blog-card" [routerLink]="['/blog',article.slug]">
-      <div class="blog-illustration" aria-hidden="true"><span>@for(line of coverLines(article);track $index){@if($index){<br><em>{{line}}</em>}@else{ {{line}} }}</span>@if(article.coverCaption){<small>{{article.coverCaption}}</small>}</div>
-      <div class="blog-card-body"><span class="eyebrow"><time [attr.datetime]="article.date">{{i18n.formatDate(article.date,true)}}</time> · PSYKEDADY</span><h2>{{article.title}}</h2><p>{{article.summary}}</p><span class="text-link">{{'blog.read' | t}}</span></div>
-     </a>
-    }@empty{<p class="empty-state">{{'blog.emptyLanguage' | t}}</p>}
-   </div>
-   <p class="data-note">{{'blog.note' | t}}</p>
+<div class="page blog-page">
+  <a
+    class="breadcrumb"
+    [routerLink]="slug || post() ? '/blog' : '/'"
+    [queryParams]="slug || post() ? { mode: 'list' } : null"
+  >PsykeVerse / {{ section.titleKey | t }}</a>
+  @if (!slug && !post()) {
+    <header class="page-heading">
+      <p class="eyebrow">{{ 'blog.eyebrow' | t }}</p>
+      <h1>{{ section.titleKey | t }}<span class="accent">.</span>
+      </h1>
+      <p>{{ section.descriptionKey | t }}</p>
+    </header>
   }
- }
+  @if (mode() === null) {
+    <section class="collection-choice" aria-labelledby="blog-choice-title">
+      <h2 id="blog-choice-title">{{ 'collection.chooseTitle' | t }}</h2>
+      <p>{{ 'blog.chooseDescription' | t }}</p>
+      <div class="mode-choice-links">
+        <a class="mode-choice" routerLink="/blog" [queryParams]="{ mode: 'random' }">
+          <i class="ti ti-arrows-shuffle" aria-hidden="true"></i>
+          <strong>{{ 'collection.random' | t }}</strong>
+          <span>{{ 'blog.randomDescription' | t }}</span>
+        </a>
+        <a class="mode-choice" routerLink="/blog" [queryParams]="{ mode: 'list' }">
+          <i class="ti ti-list" aria-hidden="true"></i>
+          <strong>{{ 'collection.list' | t }}</strong>
+          <span>{{ 'blog.listDescription' | t }}</span>
+        </a>
+      </div>
+    </section>
+  } @else {
+    @if (loading()) {
+      <p class="empty-state" role="status">{{ 'blog.loading' | t }}</p>
+    } @else if (error()) {
+      <div class="empty-state" role="alert">
+        <h1>{{ 'blog.errorTitle' | t }}</h1>
+        <p>{{ 'blog.error' | t }}</p>
+        <button class="primary-button" (click)="load()">{{ 'common.retry' | t }}</button>
+        <a routerLink="/blog" [queryParams]="{ mode: 'list' }">{{ 'blog.back' | t }}</a>
+      </div>
+    } @else if (scheduledDate(); as date) {
+      <div class="empty-state" role="status">
+        <h1>{{ section.titleKey | t }}</h1>
+        <p>{{ 'blog.scheduled' | t }}</p>
+        <time [attr.datetime]="date">{{ i18n.formatDate(date, true) }}</time>
+      </div>
+    } @else if (post(); as article) {
+      <header class="page-heading article-heading">
+        <p class="eyebrow">{{ section.titleKey | t }} ·
+          <time [attr.datetime]="article.date">{{ i18n.formatDate(article.date, true) }}</time>
+        </p>
+        <h1>{{ article.title }}</h1>
+        <p>{{ article.summary }}</p>
+      </header>
+      <article
+        class="prose"
+        [attr.lang]="article.language === 'en_GB' ? 'en-GB' : 'it'"
+        [innerHTML]="article.html"
+      ></article>
+      @if (mode() === 'random') {
+        <div class="random-actions">
+          <button
+            class="primary-button"
+            [disabled]="posts().length < 2"
+            (click)="load('', 'random')"
+          >
+            <i class="ti ti-arrows-shuffle" aria-hidden="true"></i>
+            {{ 'blog.another' | t }}</button>
+          <span class="small muted">{{ 'blog.total' | t: { count: posts().length } }}</span>
+        </div>
+        <a class="text-link blog-permalink" [routerLink]="['/blog', article.slug]">{{ 'blog.permalink' | t }}</a>
+      }
+      <a class="text-link blog-all" routerLink="/blog" [queryParams]="{ mode: 'list' }">{{ 'blog.all' | t }}</a>
+    } @else if (mode() === 'random') {
+      <p class="empty-state">{{ 'blog.empty' | t }}</p>
+    } @else {
+      <div class="blog-list">
+        @for (article of posts(); track article.slug) {
+          <a class="blog-card" [routerLink]="['/blog', article.slug]">
+            <div class="blog-illustration" aria-hidden="true">
+              <span>
+                @for (line of coverLines(article); track $index) {
+                  @if ($index) {
+                    <br />
+                    <em>{{ line }}</em>
+                  } @else {
+                    {{ line }}
+                  }
+                }
+              </span>
+              @if (article.coverCaption) {
+                <small>{{ article.coverCaption }}</small>
+              }
+            </div>
+            <div class="blog-card-body">
+              <span class="eyebrow">
+                <time [attr.datetime]="article.date">{{ i18n.formatDate(article.date, true) }}</time>
+                · PSYKEDADY</span>
+              <h2>{{ article.title }}</h2>
+              <p>{{ article.summary }}</p>
+              <span class="text-link">{{ 'blog.read' | t }}</span>
+            </div>
+          </a>
+        } @empty {
+          <p class="empty-state">{{ 'blog.emptyLanguage' | t }}</p>
+        }
+      </div>
+      <p class="data-note">{{ 'blog.note' | t }}</p>
+    }
+  }
 </div>
