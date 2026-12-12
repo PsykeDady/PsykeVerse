@@ -7,3 +7,4 @@
 6. Non modificare progetti esterni al workspace. Non pubblicare né inviare messaggi senza richiesta.
 7. Mantenere il sito statico, responsive e accessibile; temi tramite token CSS, contenuti separati dall'app. Validare con build e controlli pertinenti.
 8. Mantenere i CSS sorgente leggibili e modificabili a mano: indentazione a due spazi, una dichiarazione per riga, righe vuote tra regole e sezioni commentate. Non minificare i sorgenti; la compressione spetta alla build.
+9. Mantenere leggibili e modificabili a mano i sorgenti TypeScript e JavaScript e i template Angular, anche quelli inline nei file `.ts`. Usare due spazi di indentazione, distribuire istruzioni, elementi HTML e blocchi di controllo su più righe e separare metodi e blocchi logici con righe vuote. Durante la formattazione dei template, preservare gli spazi significativi per il testo visualizzato. La minificazione spetta alla build.
