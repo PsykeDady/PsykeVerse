@@ -23,7 +23,7 @@ Posso dire di aver preso parte alla *corsa all'oro* nel settore della programmaz
 
 E ne sono grato. Per farmi spazio non ho nemmeno completato i miei studi (la magistrale), ma se solo avessi tardato un altro po', probabilmente ne sarei rimasto fuori.
 
-L'intuizione è stata corretta, ma oggi non bisogna voltarsi indietro. Anche questo periodo va sfruttato il più possibile: per creare competenze, per reinventarsi nel mondo del lavoro, per finire tutti quei progetti rimasti lì, nella propria testa, per anni, accompagnati da promesse come *«Quando avrò tempo lo farò»*.
+L'intuizione è stata corretta, ma oggi non bisogna voltarsi indietro. Anche questo periodo va sfruttato il più possibile: per creare competenze, per reinventarsi nel mondo del lavoro, per finire tutti quei progetti rimasti lì, nella propria testa, per anni, accompagnati da promesse come *Quando avrò tempo lo farò*.
 
 Ma soprattutto per creare **strumenti che non dipendano dall'AI**.
 
@@ -46,7 +46,7 @@ Il primo metodo creerà un ecosistema che rimarrà tuo, a costo zero. Il secondo
 
 Quello che noto oggi, però, è una preoccupante tendenza a deresponsabilizzarsi, ricorrendo a frasi come *L'ha detto la mia AI* e spegnendo totalmente il proprio senso critico.
 
-Mi sono anche beccato un *boomer* da parte di un collega molto più grande di me, per aver semplicemente detto: *«Fai attenzione, che l'ultima volta hai scritto una marea di cose sbagliate con il tuo chatbot»*.
+Mi sono anche beccato un *boomer* da parte di un collega molto più grande di me, per aver semplicemente detto: *Fai attenzione, che l'ultima volta hai scritto una marea di cose sbagliate con il tuo chatbot*.
 
 Ricordo una riflessione di una mia professoressa al liceo, che paragonava il progresso tecnologico alla sostituzione delle nostre capacità fisiche:
 

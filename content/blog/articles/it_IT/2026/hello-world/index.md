@@ -11,6 +11,10 @@ Benvenuti su **PsykeVerse**, il mio piccolo universo digitale.
 
 Questo è il posto in cui raccolgo progetti, curiosità e pensieri sparsi. Un po’ di codice, qualche esperimento e la voglia di condividere quello che imparo.
 
+> **<u>P.S.</u>**:
+> 
+> Articolo di prova, giusto per testare un po le funzionalità del parser di articoli.
+
 ## Da dove si comincia?
 
 Da una pagina vuota e da una prima idea. Il resto arriverà, un articolo alla volta.

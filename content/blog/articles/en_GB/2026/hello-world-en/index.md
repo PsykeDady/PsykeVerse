@@ -11,6 +11,10 @@ Welcome to **PsykeVerse**, my little digital universe.
 
 This is where I collect projects, curiosities and scattered thoughts. A bit of code, a few experiments and the desire to share what I learn.
 
+> **<u>P.S.</u>**:
+> 
+> Test article, in order to try blog parser functionalities.
+
 ## Where do we start?
 
 With a blank page and a first idea. The rest will come, one article at a time.
