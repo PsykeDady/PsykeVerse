@@ -215,3 +215,9 @@ Formattati 51 sorgenti TS/JS/MJS/HTML, inclusi test, script, bootstrap del tema,
 
 ## 2026-12-12 — regola per sorgenti leggibili
 Aggiunta la regola 9 in AGENTS.md per TypeScript, JavaScript e template Angular (anche inline): due spazi, blocchi leggibili, righe vuote tra metodi e blocchi logici, preservare gli spazi significativi. Minificazione demandata alla build. Prompt registrato; sola documentazione, verifica git diff --check.
+
+## 2026-12-13 — lettura memoria
+Letto integralmente MEMORY.md su richiesta «leggi MEOMRY.md», interpretato come refuso. Contesto operativo acquisito, prompt registrato in PROMPTS.md locale. Nessuna modifica applicativa, comando Git o build.
+
+## 2026-12-13 — versionamento articoli generati
+Verificati .gitignore, package.json, workflow Surge e generatore blog: public/blog non è ignorato, ma npm start/build/content lo ricreano (mkdir recursive); CI build precede test/check/deploy. Consigliato versionare sorgenti content/blog/articles e ignorare /public/blog/, togliendo dal tracciamento i file già presenti con git rm --cached (solo proposta, richiede azione/autorizzazione utente; non cancella copie locali). Nessuna modifica a .gitignore o Git: richiesta interpretata come domanda, sola registrazione nei documenti operativi. Nessuna build necessaria.
