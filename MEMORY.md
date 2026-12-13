@@ -227,3 +227,6 @@ Implementata richiesta: titolo e sottotitolo centrati, subito sotto riga a destr
 PASS build production senza warning, 26/26 test Node (nuovo test markup/soglia/minimo), npm run check (3 articoli/25 icone), git diff --check. Browser non verificato. Tentativo tsc con tsconfig.e2e.json inesistente da correggere usando configurazione effettiva. Modifica editoriale utente a deresponsabilita-vibe-coding preservata ed esclusa da proposta stage. public/blog risulta ora non tracciato/ignorato dall’utente (nessuna modifica Git agente). CSS utente preesistente conservato. Nessuna pubblicazione o modifica Git.
 
 Rifinita specificità CSS della riga lettura rispetto a page-heading, sottotitolo centrato anche nel contenitore limitato. Build finale ripetuta; controllo e2e TypeScript dedicato non eseguito (nessun tsconfig.e2e.json nel progetto).
+
+## 2026-12-13 — allineamento catalogo inglese
+Confrontati integralmente IT/EN e diff italiano: unica modifica da allineare home.noteSecond. Tradotto in en_GB con “Maybe it’ll make you smile, or spark an idea.”; italiano preservato. Prompt registrato in ordine. PASS build production senza warning e npm run check (3 articoli/25 icone). Nessun cambiamento applicativo ulteriore, Git o deploy.
