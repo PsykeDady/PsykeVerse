@@ -191,5 +191,9 @@
   "hobby.kind.platform": "Piattaforma",
   "hobby.kind.game": "Gioco",
   "blog.scheduled": "Questo articolo sarà disponibile dalla data indicata.",
-  "blog.emptyLanguage": "Ancora nessun articolo disponibile in questa lingua."
+  "blog.emptyLanguage": "Ancora nessun articolo disponibile in questa lingua.",
+  "blog.readingTime": "Tempo di lettura: {minutes} minuti",
+  "blog.readingTimeOne": "Tempo di lettura: 1 minuto",
+  "blog.wordCount": "{count} parole",
+  "blog.wordCountOne": "1 parola"
 }

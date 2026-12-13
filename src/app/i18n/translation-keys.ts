@@ -192,6 +192,10 @@ export const TRANSLATION_KEYS = [
   "hobby.kind.platform",
   "hobby.kind.game",
   "blog.scheduled",
-  "blog.emptyLanguage"
+  "blog.emptyLanguage",
+  "blog.readingTime",
+  "blog.readingTimeOne",
+  "blog.wordCount",
+  "blog.wordCountOne"
 ] as const;
 export type TranslationKey = typeof TRANSLATION_KEYS[number];

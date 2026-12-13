@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, access, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildBlog, parseArticle } from '../scripts/blog.mjs';
+import { buildBlog, parseArticle, readingStats } from '../scripts/blog.mjs';
 
 const source = (fields = '', body = 'Testo') =>
   `---\ntitle: "Un titolo: con due punti"\nsummary: >\n  Un pensiero\n  su due righe.\ndate: 2026-12-11T10:30:00+01:00\npublished: true\n${fields}---\n${body}`;
@@ -107,4 +107,20 @@ test('pubblicazione ricorsiva, HTML/codice, esclusioni, ordine e ritiro senza re
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test('stima lettura dal testo HTML, soglia 200 parole e minimo un minuto', () => {
+  assert.deepEqual(readingStats(''), { wordCount: 0, readingMinutes: 1 });
+  assert.deepEqual(
+    readingStats('<p>Ciao <strong>mondo</strong> &amp; <a href="https://example.com">lettori</a></p><!-- nascosto -->'),
+    { wordCount: 3, readingMinutes: 1 },
+  );
+  assert.deepEqual(readingStats('<p>' + 'parola '.repeat(200) + '</p>'), {
+    wordCount: 200,
+    readingMinutes: 1,
+  });
+  assert.deepEqual(readingStats('<pre><code>' + 'word '.repeat(201) + '</code></pre>'), {
+    wordCount: 201,
+    readingMinutes: 2,
+  });
 });

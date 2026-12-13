@@ -19,6 +19,24 @@ const markdown = new Marked({
   },
 });
 
+// Conta il testo renderizzato: markup, URL e metadati non sono parole.
+export function readingStats(html) {
+  const text = html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(?:#39|apos|rsquo|lsquo);/gi, "'")
+    .replace(/&#(?:x([0-9a-f]+)|(\d+));/gi, (_, hex, decimal) => {
+      const code = Number.parseInt(hex ?? decimal, hex ? 16 : 10);
+      return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
+    })
+    .replace(/&[a-z][a-z0-9]+;/gi, ' ');
+  const segments = new Intl.Segmenter('it', { granularity: 'word' }).segment(text);
+  const wordCount = Array.from(segments).filter((segment) => segment.isWordLike).length;
+
+  return { wordCount, readingMinutes: Math.max(1, Math.ceil(wordCount / 200)) };
+}
+
 export function parseArticle(raw, file) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match) throw new Error(file + ': front matter YAML obbligatorio');
@@ -101,7 +119,7 @@ export async function buildBlog(source, destination) {
     const { published, body, ...meta } = article;
     // Markdown è sempre il motore principale, anche per sorgenti HTML legacy.
     const html = await markdown.parse(body);
-    posts.push({ ...meta, html });
+    posts.push({ ...meta, ...readingStats(html), html });
   }
   posts.sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug));
   // Validazione completa prima di aggiornare gli artefatti. Pulisce SOLO i file

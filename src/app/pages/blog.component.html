@@ -52,6 +52,11 @@
         </p>
         <h1>{{ article.title }}</h1>
         <p>{{ article.summary }}</p>
+        <p class="article-reading-time">
+          <i class="ti ti-coffee" aria-hidden="true"></i>
+          {{ (article.readingMinutes === 1 ? 'blog.readingTimeOne' : 'blog.readingTime') | t: { minutes: article.readingMinutes } }},
+          {{ (article.wordCount === 1 ? 'blog.wordCountOne' : 'blog.wordCount') | t: { count: article.wordCount } }}
+        </p>
       </header>
       <article
         class="prose"

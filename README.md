@@ -296,3 +296,5 @@ I CSS sorgente sono formattati con indentazione a due spazi, una proprietà per 
 - `public/themes/*.css`: colori dei singoli temi; `themes.css` ne elenca le importazioni.
 
 Gli adattamenti mobile e tablet si trovano nei blocchi `@media`, indentati come le altre regole. L’ordine delle regole influisce sulla cascata: verificare eventuali regole successive per la stessa classe. La build production comprime automaticamente i CSS, quindi mantenere leggibili i sorgenti non appesantisce il sito pubblicato.
+
+Il blog calcola automaticamente parole e tempo di lettura dal corpo renderizzato (200 parole/minuto, arrotondato per eccesso, minimo un minuto; codice incluso). La stima compare sotto il sottotitolo dell’articolo, allineata a destra con una tazza di caffè; etichette IT/EN.

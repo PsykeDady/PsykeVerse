@@ -10,6 +10,8 @@ export interface Post {
   title: string;
   date: string;
   summary: string;
+  wordCount: number;
+  readingMinutes: number;
   language?: ArticleLanguage;
   coverLabel?: string;
   coverCaption?: string;
