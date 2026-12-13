@@ -1,6 +1,6 @@
 ---
 title: Deresponsabilità del vibe coding
-date: 2026-12-10T19:00:00+01:00
+date: 2026-12-13T19:20:00+01:00
 coverLabel: "vibe>\n<coding"
 coverCaption: peccare di ingordigia
 published: true
@@ -19,34 +19,48 @@ Da sempre, l'automazione e il progresso tecnologico si accompagnano alla paura d
 
 ## Corsa all'oro?
 
-Posso dire di aver fatto parte alla "*corsa dell'oro*" nel settore della programmazione quando il lavoro non mancava, gli sviluppatori si sentivano *un po' dei re* nel mondo del lavoro, e la chiamata alle armi sembrava non finire mai. Se lasciavi il lavoro, in massimo una settimana trovavi la casella dell'email piena di altre succulente proposte.
+Posso dire di aver preso parte alla *corsa all'oro* nel settore della programmazione, quando il lavoro non mancava, gli sviluppatori si sentivano *un po' dei re* nel mondo del lavoro e la chiamata alle armi sembrava non finire mai. Se lasciavi il lavoro, nel giro di una settimana al massimo trovavi la casella di posta elettronica piena di altre succulente proposte.
 
-E ne son grato, per farmi spazio non ho nemmeno completato i miei studi (alla magistrale) ma se solo avessi tardato un altro po', probabilmente ne sarei rimasto fuori. L'intuizione è stata corretta, ma oggi non bisogna voltarsi indietro, e anche questo periodo va sfruttato il più possibile, per creare competenze, per reinventarsi nel mondo del lavoro, per finire tutti quei progetti rimasti li nella propria testa per anni con promesse come "*quando avrò tempo lo farò*", ma soprattutto per creare **strumenti**, che non dipendano dall'AI.
+E ne sono grato. Per farmi spazio non ho nemmeno completato i miei studi (la magistrale), ma se solo avessi tardato un altro po', probabilmente ne sarei rimasto fuori.
 
-## Costruire una futura indipendenza dall' AI
+L'intuizione è stata corretta, ma oggi non bisogna voltarsi indietro. Anche questo periodo va sfruttato il più possibile: per creare competenze, per reinventarsi nel mondo del lavoro, per finire tutti quei progetti rimasti lì, nella propria testa, per anni, accompagnati da promesse come *«Quando avrò tempo lo farò»*.
 
-Un errore che oggi vedo nelle aziende è quella di costruire strumenti "intorno all'AI" e non semplicemente con l'AI. Ignorando totalmente come oggi questi strumenti siano in una fase economica per il quale le aziende sono in "perdita" pur di pubblicizzarle.
+Ma soprattutto per creare **strumenti che non dipendano dall'AI**.
 
-Capisco la tentazione per ogni brand di crearsi il proprio chatbot che, per motivi di performance inevitabilmente andrà a poggiarsi su un motore di un altra azienda, ma qui la vera opportunità è quella di crearsi dei propri strumenti che saranno indipendenti dai chatbot, e potranno operare a pieno regime anche quando questi strumenti saranno limitati dagli elevati costi di riscatto che le aziende ovviamente pretenderanno a termine dei periodi di promozione. 
+## Costruire una futura indipendenza dall'AI
 
-Non costa nulla ad esempio sostituire oggi uno strumento per analizzare un pdf e prelevarne dei dati con un algoritmo di classificazione, piuttosto che creare una catena che lo manda in pasto ad un LLM. La differenza? il primo metodo creerà un ecosistema che rimarrà tuo, a costo zero, il secondo invece ti obbligherà ad introdurre un economia di scala e pesanti limitazioni sia all'aumentare nel numero di clienti che all'aumentare del costo dei token del motore che utilizzi.
+Un errore che oggi vedo nelle aziende è quello di costruire strumenti **intorno all'AI** e non semplicemente **con l'AI**, ignorando totalmente come questi strumenti si trovino oggi in una fase economica in cui le aziende sono disposte a operare in perdita pur di promuoverli.
+
+Capisco la tentazione, per ogni brand, di crearsi il proprio chatbot che, per motivi di performance, inevitabilmente andrà a poggiarsi sul motore di un'altra azienda.
+
+Ma qui la vera opportunità è quella di crearsi strumenti propri, che siano indipendenti dai chatbot e che possano operare a pieno regime anche quando l'utilizzo di questi ultimi sarà limitato dagli elevati costi che le aziende ovviamente pretenderanno al termine dei periodi di promozione.
+
+Non costa nulla, ad esempio, sviluppare oggi un algoritmo di classificazione per analizzare un PDF ed estrarne dei dati, piuttosto che creare una catena che lo dia in pasto a un LLM.
+
+**La differenza?**
+
+Il primo metodo creerà un ecosistema che rimarrà tuo, a costo zero. Il secondo, invece, ti obbligherà a fare i conti con la scalabilità dei costi e con pesanti limitazioni, sia all'aumentare del numero di clienti sia all'aumentare del costo dei token del motore che utilizzi.
+
 
 ## Un male deresponsabilizzarsi
 
-Quello che noto oggi però, è una preoccupante tendenza a deresponsabilizzarsi a favore di frasi come "l'ha detto la mia AI", spegnendo totalmente il progetto. 
-Mi son anche beccato un "boomer" da parte di un collega molto più grande di me per aver semplicemente detto *'fai attenzione, che l'ultima volta hai scritto una marea di cose sbagliate con il tuo chatbot l'ultima volta'*.
+Quello che noto oggi, però, è una preoccupante tendenza a deresponsabilizzarsi, ricorrendo a frasi come *L'ha detto la mia AI* e spegnendo totalmente il proprio senso critico.
 
-Ricordo una frase di una mia professoressa al liceo, di come paragonasse la tecnologia alla sostituzione di tutti i muscoli umani:
+Mi sono anche beccato un *boomer* da parte di un collega molto più grande di me, per aver semplicemente detto: *«Fai attenzione, che l'ultima volta hai scritto una marea di cose sbagliate con il tuo chatbot»*.
 
-- Le automobili alle gambe
-- Gli strumenti agricoli e dei cantieri alle mani
-- Perfino paragoni del cannocchiale al sostituirsi alla vista
+Ricordo una riflessione di una mia professoressa al liceo, che paragonava il progresso tecnologico alla sostituzione delle nostre capacità fisiche:
 
-Ad oggi, prendendo in prestito questi suoi paragoni, mi sentirei di dire che l'AI sta sostituendo il nostro cervello, e fa senso pensando come questo sia effettivamente stato addestrato da dati che provengono dalla nostra intelligenza.
+- Le automobili sostituiscono le gambe.
+- Gli strumenti agricoli e quelli da cantiere sostituiscono le mani.
+- Persino il cannocchiale, in un certo senso, si sostituisce alla vista.
 
-L'unica luce che noto "in fondo al tunnel" è che se penso a come abbiamo sostituito effettivamente gli altri muscoli, mi viene anche in mente a come oggi li rafforziamo contemporaneamente, tramite il concetto della "palestra".
+Oggi, prendendo in prestito questi suoi paragoni, mi sentirei di dire che **l'AI sta sostituendo il nostro cervello**. E fa un certo effetto pensare che questa sia stata effettivamente addestrata su dati che provengono dalla nostra intelligenza.
 
-Tuttavia ecco, tentiamo di non spegnere il cervello a lavoro, oggi il nostro compito è "supervisionare l'AI", come il padre di Charlie supervisionava le macchine che facevano dentifrici al suo posto.
+L'unica luce che intravedo *in fondo al tunnel* è che, se penso a come abbiamo effettivamente sostituito alcune delle nostre capacità fisiche, mi viene anche in mente come oggi cerchiamo, al contempo, di rafforzarle attraverso il concetto della **palestra**.
+
+Tuttavia, ecco, tentiamo di non spegnere il cervello al lavoro.
+
+Oggi il nostro compito è quello di **supervisionare l'AI**, proprio come il padre di Charlie supervisionava le macchine che producevano dentifricio al suo posto.
 
 
 > **<u>P.S.</u>**:
