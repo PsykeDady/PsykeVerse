@@ -268,11 +268,11 @@ Token e Account ID non vanno scritti nei file del progetto né condivisi nello s
 
 Wrangler è richiamato via `npx` con versione fissata nella workflow, senza aggiungere dipendenze al sito. Per cambiare progetto o destinazione modifica `CLOUDFLARE_PROJECT` nel file YAML e `SITE_URL` in `scripts/seo.mjs`. Gli articoli futuri già inclusi nell’output continuano a diventare visibili all’orario impostato senza deploy periodici.
 
-Equivalente manuale dalla radice del progetto, dopo aver creato il progetto e impostato le variabili `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`:
+Equivalente manuale dalla radice del progetto, dopo aver creato il progetto e impostato le variabili `CLOUDFLARE_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` (Wrangler legge il token da `CLOUDFLARE_API_TOKEN`, quindi la variabile va mappata al momento del comando):
 
 ```sh
 npm run build
-npx --yes wrangler@4.173.1 pages deploy dist/psykeverse/browser --project-name=psykeverse --branch=main
+CLOUDFLARE_API_TOKEN="$CLOUDFLARE_TOKEN" npx --yes wrangler@4.173.1 pages deploy dist/psykeverse/browser --project-name=psykeverse --branch=main
 ```
 
 La configurazione è predisposta localmente: il deploy effettivo richiede progetto Cloudflare, secret configurati e workflow presente su GitHub.
