@@ -246,6 +246,13 @@ npm run build -- --base-href ./
 
 Il sito non richiede backend o variabili segrete. La lettura delle raccolte richiede accesso del browser a GitHub Raw; se imposti una CSP, consenti `'self'` per i cataloghi locali e `https://raw.githubusercontent.com` in `connect-src` e lo script locale `theme-init.js`.
 
+### robots.txt e sitemap.xml
+
+`npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `scripts/seo.mjs` (`https://psykeverse.surge.sh`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
+
+> [!NOTE]
+> Il sito usa il routing hash (`/#/...`). I motori di ricerca in genere ignorano il frammento `#`: `robots.txt` e `sitemap.xml` sono validi, ma l’indicizzazione completa di sezioni e articoli richiede URL a percorso con fallback del server (per esempio `200.html` su Surge).
+
 ## Deploy automatico su Surge
 
 La workflow [Deploy su Surge](.github/workflows/deploy-surge.yml) parte ad ogni push su **`main`** oppure manualmente da **Actions → Deploy su Surge → Run workflow** (seleziona `main`). Usa la versione Node in `.nvmrc`, esegue `npm ci`, build, test e controlli, poi pubblica soltanto **`dist/psykeverse/browser/`** su **https://psykeverse.surge.sh**. Gli upload sul dominio vengono serializzati; un errore nei controlli interrompe il deploy. Nessuna pubblicazione da altri branch o pull request.

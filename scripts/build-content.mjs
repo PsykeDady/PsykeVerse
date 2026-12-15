@@ -6,8 +6,11 @@ import {
 } from '../src/app/brand/monogram.ts';
 import { validateCatalogs } from '../src/app/i18n/catalog-loader.ts';
 import { translate } from '../src/app/i18n/translate.ts';
+import { SECTIONS } from '../src/app/data/sections.ts';
+import { parseHobbies } from '../src/app/data/hobbies.ts';
 import { readFile, writeFile } from 'node:fs/promises';
 import { buildBlog } from './blog.mjs';
+import { buildRobots, buildSitemap } from './seo.mjs';
 import { fileURLToPath } from 'node:url';
 const [it, en] = await Promise.all(
   ['it_IT', 'en_GB'].map(async (locale) =>
@@ -28,6 +31,17 @@ const posts = await buildBlog(
   fileURLToPath(new URL('../public/blog/', import.meta.url)),
 );
 console.log('Blog: ' + posts.length + ' articoli pubblicati');
+
+// Sitemap e robots seguono lo stesso indice: ogni articolo pubblicato viene aggiunto da solo.
+const hobbyConfig = JSON.parse(
+  await readFile(new URL('../public/data/hobbies.json', import.meta.url), 'utf8'),
+);
+const hobbies = parseHobbies(hobbyConfig);
+await writeFile(
+  new URL('../public/sitemap.xml', import.meta.url),
+  buildSitemap({ sections: SECTIONS, hobbies, posts }),
+);
+await writeFile(new URL('../public/robots.txt', import.meta.url), buildRobots());
 
 // Metadata e fallback senza JavaScript condividono il catalogo UI.
 const escapeHtml = (value) =>
