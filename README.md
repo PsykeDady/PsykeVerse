@@ -37,13 +37,13 @@ Per installare il browser di test: `npx playwright install chromium`. Se già di
 | `food` | `Battute.json/funnyLaws.json` → `foodLaws` |
 | `github` | I dodici progetti GitHub configurati |
 | `blog` | Blog integrato, con il primo articolo Hello world |
-| `hobby` | Gaming, Anime, Serie TV, Cocktail&Friends e Coding (`/#/hobby`) |
+| `hobby` | Gaming, Anime, Serie TV, Cocktail&Friends e Coding (`/hobby`) |
 | `portfolio` | <https://psykefolio.surge.sh> |
 | `linuxhub` | <https://linuxhub.it> |
 
 La home presenta tutte le card. Il pulsante **Esplora** compare solo nelle sezioni e apre il menu laterale “Esplora il Psyke Verse”, con i controlli del tema. Nella home il menu è assente: le card gestiscono la navigazione e un controllo **Tema** dedicato mantiene accessibili le palette.
 
-Per pillole, others, battute, proverbi, leggi culinarie, I miei progetti e il blog, il click sulla card apre direttamente la **Lista**; resta un solo pulsante **Random** per un contenuto alla volta, senza ripetizioni immediate quando ci sono alternative. Le liste delle raccolte offrono ricerca, tag e paginazione; quella dei progetti cerca per nome e descrizione. Entrando dal menu o da un URL senza modalità, scegli prima di caricare la raccolta. I link conservano la modalità: `/#/raccolte/tech?mode=random` oppure `?mode=list`. Nelle pagine interne non compare il selettore Random/Lista in alto. I collegamenti esterni aprono una nuova scheda.
+Per pillole, others, battute, proverbi, leggi culinarie, I miei progetti e il blog, il click sulla card apre direttamente la **Lista**; resta un solo pulsante **Random** per un contenuto alla volta, senza ripetizioni immediate quando ci sono alternative. Le liste delle raccolte offrono ricerca, tag e paginazione; quella dei progetti cerca per nome e descrizione. Entrando dal menu o da un URL senza modalità, scegli prima di caricare la raccolta. I link conservano la modalità: `/raccolte/tech?mode=random` oppure `?mode=list`. Nelle pagine interne non compare il selettore Random/Lista in alto. I collegamenti esterni aprono una nuova scheda.
 
 ## Testi e traduzioni: due JSON a runtime
 
@@ -92,7 +92,7 @@ Modifica `public/data/projects.json`:
 
 Aggiungi un nome all’array: il sito costruisce il collegamento dalla base comune. Non servono URL individuali, API GitHub o token. La configurazione iniziale include tutti i dodici nomi richiesti. L’elenco non dipende dalla disponibilità dell’API GitHub e non inventa stelle o stato dei repository.
 
-Anche **I miei progetti** offre Random e Lista: nella home il click sulla card apre la lista e il pulsante Random mostra un progetto casuale; dal menu o da `/#/github` scegli prima di caricare l’elenco. Gli URL `/#/github?mode=random` e `?mode=list` conservano la modalità. Random mostra un solo progetto e il pulsante “Un altro progetto”, senza ripetizioni immediate; Lista cerca per nome e descrizione. Cambiare modalità riusa l’elenco caricato.
+Anche **I miei progetti** offre Random e Lista: nella home il click sulla card apre la lista e il pulsante Random mostra un progetto casuale; dal menu o da `/github` scegli prima di caricare l’elenco. Gli URL `/github?mode=random` e `?mode=list` conservano la modalità. Random mostra un solo progetto e il pulsante “Un altro progetto”, senza ripetizioni immediate; Lista cerca per nome e descrizione. Cambiare modalità riusa l’elenco caricato.
 
 Le descrizioni si aprono **al click su tutta la card**; aprirne una chiude le altre. Lo stesso controllo funziona con Invio/Spazio da tastiera e comunica lo stato espanso. Il collegamento GitHub resta indipendente, separato da una linea e accompagnato dall’icona GitHub. I testi sono centralizzati nei due cataloghi `public/i18n/{it_IT,en_GB}.json`, con chiavi `projects.description.NomeRepository`. Per aggiungere un progetto basta ancora il nome nell’array: senza descrizione specifica compare il testo `projects.descriptionFallback`.
 
@@ -100,7 +100,7 @@ Le dodici descrizioni iniziali derivano dai README locali indicati dall’utente
 
 ## Scrivere nel blog
 
-Anche il blog offre **Random/Lista**: click sulla card home → `/#/blog?mode=list`; pulsante Random → `/#/blog?mode=random`. Dal menu o da `/blog` senza modalità compare la scelta prima della fetch. Random mostra un articolo pubblicato per intero, con “Un altro articolo” senza ripetizioni immediate e un link permanente `/blog/:slug`. Con un solo articolo il pulsante successivo è disabilitato; senza articoli compare lo stato vuoto. Lista resta ordinata per data, gli URL diretti degli articoli continuano a funzionare.
+Anche il blog offre **Random/Lista**: click sulla card home → `/blog?mode=list`; pulsante Random → `/blog?mode=random`. Dal menu o da `/blog` senza modalità compare la scelta prima della fetch. Random mostra un articolo pubblicato per intero, con “Un altro articolo” senza ripetizioni immediate e un link permanente `/blog/:slug`. Con un solo articolo il pulsante successivo è disabilitato; senza articoli compare lo stato vuoto. Lista resta ordinata per data, gli URL diretti degli articoli continuano a funzionare.
 
 Gli articoli si scrivono in **Markdown con HTML incorporabile**, senza editare JSON. Ogni articolo può avere una cartella propria; anni e sottocartelle servono soltanto a tenere ordinati i sorgenti:
 
@@ -146,7 +146,7 @@ coverCaption: Un nuovo inizio
 
 Gli articoli sono ordinati dal più recente, considerando anche ora e fuso. Lo slug viene dal nome del file o dalla cartella per `index.md`; puoi impostare `slug: nome-stabile` per mantenerne l'URL quando riorganizzi i file. Gli slug devono essere unici, minuscoli con trattini.
 
-`npm start` e `npm run build` generano HTML in `public/blog/` e un indice JSON tecnico automatico. **Non modificare questi artefatti**: vengono rigenerati dai sorgenti. **Durante `npm start` i file Markdown vengono osservati e rigenerati automaticamente al salvataggio**, anche in sottocartelle o con salvataggi atomici dell’editor. Il dev server rileva gli asset aggiornati; puoi sempre ricaricare la pagina. Se era già in esecuzione prima di questa modifica, riavvia `npm start` una volta. `npm run content` resta disponibile per rigenerare manualmente. La generazione rimuove anche i precedenti artefatti degli articoli nascosti/spostati in draft/trash. Sul server pubblica l'output aggiornato rimuovendo i vecchi file, altrimenti i precedenti URL potrebbero restare accessibili.
+`npm start` e `npm run build` generano gli HTML in `public/blog/content/` e l’indice JSON tecnico automatico in `public/blog/index.json`. **Non modificare questi artefatti**: vengono rigenerati dai sorgenti. **Durante `npm start` i file Markdown vengono osservati e rigenerati automaticamente al salvataggio**, anche in sottocartelle o con salvataggi atomici dell’editor. Il dev server rileva gli asset aggiornati; puoi sempre ricaricare la pagina. Se era già in esecuzione prima di questa modifica, riavvia `npm start` una volta. `npm run content` resta disponibile per rigenerare manualmente. La generazione rimuove anche i precedenti artefatti degli articoli nascosti/spostati in draft/trash. Sul server pubblica l'output aggiornato rimuovendo i vecchi file, altrimenti i precedenti URL potrebbero restare accessibili.
 
 I blocchi fenced con linguaggio (`typescript`, `bash`, `python`, ecc.) sono colorati da [Highlight.js](https://highlightjs.org/) durante la build; nessuna libreria aggiuntiva nel browser. Linguaggi sconosciuti o omessi restano testo semplice. Il corpo passa sempre da Markdown: `**CIAO**` diventa grassetto. HTML è un’estensione facoltativa, poi sanitizzata da Angular, senza script. I tag HTML inline possono accompagnare il Markdown; separa con righe vuote i blocchi HTML e il Markdown circostante. Per immagini usa percorsi di asset pubblici, per esempio `![Descrizione](media/blog/foto.webp)` con il file in `public/media/blog/`.
 
@@ -154,7 +154,7 @@ Gli heading riprendono la struttura del tema Typora locale `purple.css`, senza c
 
 ## Hobby: configurazione
 
-Modifica **`public/data/hobbies.json`** per ordinare le categorie e i loro contenuti. La pagina principale è `/#/hobby`; le categorie con `items` aprono `/#/hobby/{id}`. Senza `items` la scheda è statica (Cocktail&Friends e Coding). Un array `items: []` crea una pagina vuota navigabile.
+Modifica **`public/data/hobbies.json`** per ordinare le categorie e i loro contenuti. La pagina principale è `/hobby`; le categorie con `items` aprono `/hobby/{id}`. Senza `items` la scheda è statica (Cocktail&Friends e Coding). Un array `items: []` crea una pagina vuota navigabile.
 
 Ogni categoria ha `id`, `titleKey`, `descriptionKey`, `icon` (nome Tabler senza `ti-`), `accent` (`cyan`, `purple`, `yellow`, `green`, `orange`) e facoltativamente `items`. Titoli/descrizioni delle categorie e testi UI si modificano nei due JSON delle traduzioni; i nomi di giochi, piattaforme e preferiti restano contenuto originale nel JSON hobby.
 
@@ -197,7 +197,7 @@ Le palette sono adattamenti UI dei colori originali. Ogni tema è un file CSS in
 
 ```text
 src/
-  main.ts                    bootstrap Angular e routing hash
+  main.ts                    bootstrap Angular e routing a percorsi
   index.template.html        shell con codici dei metadati
   index.html                 shell generata durante start/build
   styles.css                 layout responsive, componenti, accessibilità
@@ -225,7 +225,7 @@ public/
   i18n/it_IT.json             testi italiani (fonte da modificare)
   i18n/en_GB.json             testi inglesi (fonte da modificare)
   data/projects.json         base GitHub + elenco nomi
-  blog/                      output generato degli articoli
+  blog/                      output generato (content/ HTML articoli, index.json)
   themes/                    otto temi CSS, indice importazioni, guida
   theme-init.js              applicazione iniziale del tema
 scripts/                     generazione e verifica contenuti
@@ -236,12 +236,12 @@ e2e/                        test browser con risposte remote simulate
 
 ## Hosting statico
 
-L’output di `npm run build` è **`dist/psykeverse/browser/`**. Pubblica il suo contenuto su un hosting statico. La navigazione usa hash (`/#/raccolte/tech`), quindi refresh e link diretti non richiedono riscritture server.
+L’output di `npm run build` è **`dist/psykeverse/browser/`**. Pubblica il suo contenuto su un hosting statico. La navigazione usa percorsi reali (`/raccolte/tech`, `/blog/hello-world`): per refresh e link diretti l’hosting deve servire `index.html` come fallback per le route della SPA. Cloudflare Pages lo fa automaticamente per i percorsi senza file statici (senza un `404.html` nella radice); la build genera anche `200.html` come copia di `index.html` per Surge e altri host statici che lo richiedono. I vecchi link con hash (`/#/...`) vengono convertiti lato client nel corrispondente percorso.
 
-Se pubblichi sotto una sottocartella:
+Se pubblichi sotto una sottocartella, indica un percorso assoluto come base (e configura il fallback del server anche per quella sottocartella):
 
 ```sh
-npm run build -- --base-href ./
+npm run build -- --base-href /sottocartella/
 ```
 
 Il sito non richiede backend o variabili segrete. La lettura delle raccolte richiede accesso del browser a GitHub Raw; se imposti una CSP, consenti `'self'` per i cataloghi locali e `https://raw.githubusercontent.com` in `connect-src` e lo script locale `theme-init.js`.
@@ -251,7 +251,7 @@ Il sito non richiede backend o variabili segrete. La lettura delle raccolte rich
 `npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `scripts/seo.mjs` (`https://psykeverse.pages.dev`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
 
 > [!NOTE]
-> Il sito usa il routing hash (`/#/...`). I motori di ricerca in genere ignorano il frammento `#`: `robots.txt` e `sitemap.xml` sono validi, ma l’indicizzazione completa di sezioni e articoli richiede URL a percorso con fallback del server (per esempio regole di rewrite su Cloudflare Pages).
+> Il sito usa URL a percorso (`/raccolte/tech`, `/blog/hello-world`): la sitemap elenca le pagine senza frammenti `#`, che i motori di ricerca non indicizzano. Per refresh e link diretti l’hosting deve servire `index.html` come fallback (Cloudflare Pages lo fa automaticamente; per Surge la build genera `200.html`).
 
 ## Deploy automatico su Cloudflare Pages
 

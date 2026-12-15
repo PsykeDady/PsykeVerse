@@ -17,7 +17,7 @@ export function buildRobots(siteUrl = SITE_URL) {
   return ['User-agent: *', 'Allow: /', '', 'Sitemap: ' + base + '/sitemap.xml', ''].join('\n');
 }
 
-// La navigazione è hash-based: le pagine interne vivono nel frammento (#/percorso).
+// La navigazione usa percorsi reali (/percorso), non frammenti hash.
 // Le sezioni esterne (portfolio, linuxhub) restano fuori dalla sitemap del sito.
 export function sitemapEntries({ sections = [], hobbies = [], posts = [] } = {}, siteUrl = SITE_URL) {
   const base = baseUrl(siteUrl);
@@ -25,17 +25,17 @@ export function sitemapEntries({ sections = [], hobbies = [], posts = [] } = {},
 
   for (const section of sections) {
     if (!section.path || section.url) continue;
-    entries.push({ loc: base + '/#' + section.path });
+    entries.push({ loc: base + section.path });
   }
 
   for (const hobby of hobbies) {
     if (!Array.isArray(hobby.items)) continue;
-    entries.push({ loc: base + '/#/hobby/' + hobby.id });
+    entries.push({ loc: base + '/hobby/' + hobby.id });
   }
 
   for (const post of posts) {
     entries.push({
-      loc: base + '/#/blog/' + post.slug,
+      loc: base + '/blog/' + post.slug,
       ...(post.date ? { lastmod: post.date } : {}),
     });
   }

@@ -94,6 +94,14 @@ export function parseArticle(raw, file) {
   };
 }
 
+async function removeIfExists(file) {
+  try {
+    await unlink(file);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
 async function articleFiles(directory) {
   const files = [];
   for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) =>
@@ -135,22 +143,27 @@ export async function buildBlog(source, destination) {
     if (typeof post.slug !== 'string' || !/^[a-z0-9-]+$/.test(post.slug))
       throw new Error('Indice precedente non valido');
   }
+  const contentDirectory = path.join(destination, 'content');
+  await mkdir(contentDirectory, { recursive: true });
   const index = posts.map(({ html, ...meta }) => meta);
   for (const post of posts)
     await writeFile(
-      path.join(destination, post.slug + '.html'),
+      path.join(contentDirectory, post.slug + '.html'),
       '<!-- GENERATO: scrivere gli articoli Markdown in content/blog/articles/. -->\n' + post.html,
     );
   await writeFile(path.join(destination, 'index.json'), JSON.stringify(index, null, 2) + '\n');
   const current = new Set(posts.map((post) => post.slug));
   for (const post of previous) {
-    // Migrazione vecchi articoli JSON; revoca anche l'accesso diretto agli HTML nascosti.
-    for (const extension of current.has(post.slug) ? ['.json'] : ['.json', '.html']) {
-      try {
-        await unlink(path.join(destination, post.slug + extension));
-      } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
-      }
+    // Gli HTML stanno in content/ per non oscurare la route SPA /blog/:slug.
+    // Rimuove anche i vecchi artefatti .json/.html nella radice e gli articoli ritirati.
+    await removeIfExists(path.join(destination, post.slug + '.json'));
+    if (!current.has(post.slug)) {
+      await removeIfExists(path.join(contentDirectory, post.slug + '.html'));
+    }
+  }
+  for (const entry of await readdir(destination, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith('.html')) {
+      await removeIfExists(path.join(destination, entry.name));
     }
   }
   return index;

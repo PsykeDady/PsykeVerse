@@ -40,7 +40,7 @@ Per la programmazione: `published: true` + data futura include il testo nel depl
 
 ## Corpo Markdown e HTML
 
-**Il motore principale è Markdown.** Scrivi i contenuti nei `.md` sotto `articles/`, per esempio `articles/it_IT/2026/hello-world/index.md`. `**CIAO**` diventa **CIAO** e `*corsivo*` diventa *corsivo*. Non scrivere nel corrispondente file `.html` di `public/blog/`: è un artefatto generato e il browser non lo interpreta come Markdown.
+**Il motore principale è Markdown.** Scrivi i contenuti nei `.md` sotto `articles/`, per esempio `articles/it_IT/2026/hello-world/index.md`. `**CIAO**` diventa **CIAO** e `*corsivo*` diventa *corsivo*. Non scrivere nel corrispondente file `.html` di `public/blog/content/`: è un artefatto generato e il browser non lo interpreta come Markdown.
 
 Il titolo principale viene dai metadati: inizia il corpo da `##` per evitare due H1.
 
@@ -64,4 +64,4 @@ Gli HTML block seguono le regole Markdown: dentro un blocco HTML usa HTML; separ
 
 `npm start` osserva ricorsivamente i sorgenti pubblicabili e rigenera al salvataggio, anche se aggiungi o sposti articoli. Errori temporanei nei metadati vengono segnalati nel terminale senza interrompere il watcher; al salvataggio corretto la generazione riprende. Dopo aver aggiornato il comando start, riavvia una volta il dev server.
 
-`npm run content` rigenera manualmente HTML e indice tecnico; mai scrivere gli articoli in `public/blog/`. Per cambiarne l'aspetto modifica `src/blog.css` usando i token dei temi.
+`npm run content` rigenera manualmente HTML e indice tecnico; mai scrivere gli articoli in `public/blog/content/` o `public/blog/index.json`. Per cambiarne l'aspetto modifica `src/blog.css` usando i token dei temi.

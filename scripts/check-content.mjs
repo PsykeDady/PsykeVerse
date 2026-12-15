@@ -99,7 +99,7 @@ const blog = JSON.parse(await read('public/blog/index.json'));
 assert.equal(new Set(blog.map((p) => p.slug)).size, blog.length);
 for (const p of blog) {
   assert.match(p.slug, /^[a-z0-9-]+$/);
-  assert.ok(await read('public/blog/' + p.slug + '.html'));
+  assert.ok(await read('public/blog/content/' + p.slug + '.html'));
   assert.ok(!Number.isNaN(Date.parse(p.date)));
   assert.ok(['it_IT', 'en_GB'].includes(p.language));
 }
