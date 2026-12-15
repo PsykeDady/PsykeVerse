@@ -78,24 +78,28 @@ test('pubblicazione ricorsiva, HTML/codice, esclusioni, ordine e ritiro senza re
     );
     assert.equal(posts.find((post) => post.slug === 'idea')?.language, 'it_IT');
     assert.equal(posts.find((post) => post.slug === 'older')?.language, 'en_GB');
-    const html = await readFile(path.join(output, 'idea.html'), 'utf8');
+    const html = await readFile(path.join(output, 'content', 'idea.html'), 'utf8');
     assert.match(html, /<div>HTML conservato<\/div>/);
     assert.match(html, /hljs-keyword/);
     assert.match(html, /&lt;script&gt;/);
     assert.doesNotMatch(html, /<script>/);
     assert.match(html, /<strong>forte<\/strong>/);
-    const mixed = await readFile(path.join(output, 'older.html'), 'utf8');
+    const mixed = await readFile(path.join(output, 'content', 'older.html'), 'utf8');
     assert.match(mixed, /<strong>CIAO<\/strong>/);
     assert.match(mixed, /<em>corsivo<\/em>/);
     assert.match(mixed, /<span>HTML inline<\/span>/);
-    await assert.rejects(access(path.join(output, 'hidden.html')));
-    assert.ok(await readFile(path.join(output, 'future.html'), 'utf8'));
-    // Simula un artefatto della precedente implementazione, da rimuovere.
+    await assert.rejects(access(path.join(output, 'content', 'hidden.html')));
+    assert.ok(await readFile(path.join(output, 'content', 'future.html'), 'utf8'));
+    // La radice non deve contenere HTML che oscurerebbe la route SPA /blog/:slug.
+    await assert.rejects(access(path.join(output, 'idea.html')));
+    // Simula artefatti delle precedenti implementazioni, da rimuovere.
     await writeFile(path.join(output, 'idea.json'), '{}');
+    await writeFile(path.join(output, 'idea.html'), 'legacy');
     await writeFile(article, source().replace('published: true', 'published: false'));
     await buildBlog(input, output);
-    await assert.rejects(access(path.join(output, 'idea.html')));
+    await assert.rejects(access(path.join(output, 'content', 'idea.html')));
     await assert.rejects(access(path.join(output, 'idea.json')));
+    await assert.rejects(access(path.join(output, 'idea.html')));
     assert.deepEqual(
       JSON.parse(await readFile(path.join(output, 'index.json'), 'utf8')).map((p) => p.slug),
       ['future', 'older'],

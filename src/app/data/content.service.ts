@@ -58,7 +58,7 @@ export class ContentService {
     const meta = posts.find((post) => post.slug === slug);
     if (!meta) throw new Error('Articolo non trovato');
     if (!isPostVisible(meta)) throw new ScheduledPostError(meta.date);
-    const response = await fetch(`blog/${slug}.html`, {
+    const response = await fetch(`blog/content/${slug}.html`, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
     });
     if (!response.ok) throw new Error(`Risposta HTTP ${response.status}`);

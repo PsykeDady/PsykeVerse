@@ -45,7 +45,7 @@ test('watch Markdown: aggiornamento, salvataggio atomico, cartelle nuove e recup
     { interval: 25, onError: () => errors++ },
   );
   await watcher.ready;
-  const html = () => readFile(path.join(output, 'prova.html'), 'utf8');
+  const html = () => readFile(path.join(output, 'content', 'prova.html'), 'utf8');
   try {
     await writeFile(file, article('**CIAO**'));
     await until(async () => (await html()).includes('<strong>CIAO</strong>'));
@@ -59,7 +59,7 @@ test('watch Markdown: aggiornamento, salvataggio atomico, cartelle nuove e recup
     await writeFile(path.join(staged, 'index.md'), article('**Nuovo articolo**'));
     await rename(staged, path.join(source, 'nuovo'));
     await until(async () =>
-      (await readFile(path.join(output, 'nuovo.html'), 'utf8')).includes(
+      (await readFile(path.join(output, 'content', 'nuovo.html'), 'utf8')).includes(
         '<strong>Nuovo articolo</strong>',
       ),
     );
