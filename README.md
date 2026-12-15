@@ -248,33 +248,43 @@ Il sito non richiede backend o variabili segrete. La lettura delle raccolte rich
 
 ### robots.txt e sitemap.xml
 
-`npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `scripts/seo.mjs` (`https://psykeverse.surge.sh`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
+`npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `scripts/seo.mjs` (`https://psykeverse.pages.dev`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
 
 > [!NOTE]
-> Il sito usa il routing hash (`/#/...`). I motori di ricerca in genere ignorano il frammento `#`: `robots.txt` e `sitemap.xml` sono validi, ma l’indicizzazione completa di sezioni e articoli richiede URL a percorso con fallback del server (per esempio `200.html` su Surge).
+> Il sito usa il routing hash (`/#/...`). I motori di ricerca in genere ignorano il frammento `#`: `robots.txt` e `sitemap.xml` sono validi, ma l’indicizzazione completa di sezioni e articoli richiede URL a percorso con fallback del server (per esempio regole di rewrite su Cloudflare Pages).
 
-## Deploy automatico su Surge
+## Deploy automatico su Cloudflare Pages
 
-La workflow [Deploy su Surge](.github/workflows/deploy-surge.yml) parte ad ogni push su **`main`** oppure manualmente da **Actions → Deploy su Surge → Run workflow** (seleziona `main`). Usa la versione Node in `.nvmrc`, esegue `npm ci`, build, test e controlli, poi pubblica soltanto **`dist/psykeverse/browser/`** su **https://psykeverse.surge.sh**. Gli upload sul dominio vengono serializzati; un errore nei controlli interrompe il deploy. Nessuna pubblicazione da altri branch o pull request.
+La workflow [Deploy su Cloudflare Pages](.github/workflows/deploy-cloudflare.yml) parte ad ogni push su **`main`** oppure manualmente da **Actions → Deploy su Cloudflare Pages → Run workflow** (seleziona `main`). Usa la versione Node in `.nvmrc`, esegue `npm ci`, build, test e controlli, poi pubblica soltanto **`dist/psykeverse/browser/`** sul progetto Cloudflare Pages **`psykeverse`** (`https://psykeverse.pages.dev`). Gli upload vengono serializzati; un errore nei controlli interrompe il deploy. Nessuna pubblicazione da altri branch o pull request.
 
 Configurazione iniziale, una sola volta:
 
-1. Nel terminale locale, con l’account Surge che possiede il dominio, esegui `surge token`.
-2. Apri **[Settings → Secrets and variables → Actions](https://github.com/PsykeDady/PsykeVerse/settings/secrets/actions)** e crea un **New repository secret** chiamato **`SURGE_TOKEN`**, con il token come valore.
-3. Aggiungi la workflow al repository e fai push su `main`. Dalla scheda Actions puoi controllare esito e log.
+1. Nel dashboard Cloudflare crea un progetto Pages chiamato **`psykeverse`** con **Direct Upload** (senza collegare il repository, così build e test restano nella GitHub Action) e production branch **`main`**; il dominio pubblico sarà `https://psykeverse.pages.dev`. In alternativa da terminale: `npx wrangler@4.173.1 pages project create psykeverse --production-branch=main`.
+2. Crea un **API Token** Cloudflare con permesso **Account → Cloudflare Pages → Edit** (dashboard → API Tokens → Create Token → Custom Token). Il valore dell’**Account ID** si trova nel dashboard (pagina Account Home o URL `https://dash.cloudflare.com/<ACCOUNT_ID>/...`).
+3. Apri **[Settings → Secrets and variables → Actions](https://github.com/PsykeDady/PsykeVerse/settings/secrets/actions)** e crea due repository secret: **`CLOUDFLARE_TOKEN`** (il token API, senza prefisso `Bearer`) e **`CLOUDFLARE_ACCOUNT_ID`**.
+4. Fai push su `main`. Dalla scheda Actions puoi controllare esito e log.
 
-Il token non va scritto nei file del progetto o condiviso nello storico dei prompt. La CLI Surge legge direttamente `SURGE_TOKEN` dall’ambiente: non servono password né un secret con l’email ([implementazione ufficiale](https://github.com/sintaxi/surge/blob/master/lib/middleware/_shared/_creds.js)). `surge token` mostra il token dell’account già autenticato ([comando ufficiale](https://github.com/sintaxi/surge/blob/master/lib/middleware/token.js)). Se manca il secret, la workflow termina con un messaggio esplicito prima dell’upload.
+Token e Account ID non vanno scritti nei file del progetto né condivisi nello storico dei prompt. La verifica `GET https://api.cloudflare.com/client/v4/user/tokens/verify` controlla solo che il token sia valido, non indica l’account in cui pubblicare: Wrangler usa `CLOUDFLARE_ACCOUNT_ID` (o lo ricava dall’API se il token vede un solo account; la workflow richiede il secret per essere deterministica). Se manca un secret, la workflow termina con un messaggio esplicito prima dell’upload.
 
-Surge CLI è richiamato via `npx` con versione fissata nella workflow, senza aggiungere dipendenze al sito. Per cambiare destinazione modifica `SURGE_DOMAIN` nel file YAML. Gli articoli futuri già inclusi nell’output continuano a diventare visibili all’orario impostato senza deploy periodici.
+Wrangler è richiamato via `npx` con versione fissata nella workflow, senza aggiungere dipendenze al sito. Per cambiare progetto o destinazione modifica `CLOUDFLARE_PROJECT` nel file YAML e `SITE_URL` in `scripts/seo.mjs`. Gli articoli futuri già inclusi nell’output continuano a diventare visibili all’orario impostato senza deploy periodici.
 
-Equivalente manuale dalla radice del progetto:
+Equivalente manuale dalla radice del progetto, dopo aver creato il progetto e impostato le variabili `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`:
+
+```sh
+npm run build
+npx --yes wrangler@4.173.1 pages deploy dist/psykeverse/browser --project-name=psykeverse --branch=main
+```
+
+La configurazione è predisposta localmente: il deploy effettivo richiede progetto Cloudflare, secret configurati e workflow presente su GitHub.
+
+### Deploy di riserva su Surge (temporaneo)
+
+La workflow [Deploy su Surge](.github/workflows/deploy-surge.yml) è mantenuta temporaneamente come riserva: parte con gli stessi trigger su `main` e pubblica **`dist/psykeverse/browser/`** su **https://psykeverse.surge.sh** usando il secret `SURGE_TOKEN`. I sottodomini `*.surge.sh` restano esclusi dall’indicizzazione da parte della piattaforma. Equivalente manuale dalla radice del progetto:
 
 ```sh
 npm run build
 surge dist/psykeverse/browser psykeverse.surge.sh
 ```
-
-La configurazione è predisposta localmente: il deploy effettivo richiede secret configurato e workflow presente su GitHub.
 
 ## Verifiche e stato iniziale
 

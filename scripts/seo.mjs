@@ -1,6 +1,6 @@
 // Dominio pubblico usato da robots.txt e sitemap.xml.
 // Se cambia l'hosting aggiorna qui e rigenera con npm run content oppure npm run build.
-export const SITE_URL = 'https://psykeverse.surge.sh';
+export const SITE_URL = 'https://psykeverse.pages.dev';
 
 const escapeXml = (value) =>
   value

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://psykeverse.surge.sh/sitemap.xml
+Sitemap: https://psykeverse.pages.dev/sitemap.xml

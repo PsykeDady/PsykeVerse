@@ -1,0 +1,68 @@
+name: Deploy su Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un solo upload alla volta sul progetto di produzione.
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_PROJECT: psykeverse
+  SITE_OUTPUT: dist/psykeverse/browser
+
+jobs:
+  deploy:
+    name: Build, verifica e pubblicazione
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installa le dipendenze
+        run: npm ci
+
+      - name: Compila il sito e gli articoli
+        run: npm run build
+
+      - name: Esegui i test
+        run: npm test
+
+      - name: Verifica contenuti e configurazione
+        run: npm run check
+
+      - name: Pubblica su Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::error::Configura il repository secret CLOUDFLARE_TOKEN prima di pubblicare."
+            exit 1
+          fi
+          if [[ -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Configura il repository secret CLOUDFLARE_ACCOUNT_ID prima di pubblicare."
+            exit 1
+          fi
+          test -f "$SITE_OUTPUT/index.html"
+          npx --yes wrangler@4.173.1 pages deploy "$SITE_OUTPUT" --project-name="$CLOUDFLARE_PROJECT" --branch=main
+
+      - name: Link al sito pubblicato
+        run: echo "Sito pubblicato su https://psykeverse.pages.dev" >> "$GITHUB_STEP_SUMMARY"
