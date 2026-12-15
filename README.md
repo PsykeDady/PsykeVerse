@@ -261,18 +261,18 @@ Configurazione iniziale, una sola volta:
 
 1. Nel dashboard Cloudflare crea un progetto Pages chiamato **`psykeverse`** con **Direct Upload** (senza collegare il repository, così build e test restano nella GitHub Action) e production branch **`main`**; il dominio pubblico sarà `https://psykeverse.pages.dev`. In alternativa da terminale: `npx wrangler@4.173.1 pages project create psykeverse --production-branch=main`.
 2. Crea un **API Token** Cloudflare con permesso **Account → Cloudflare Pages → Edit** (dashboard → API Tokens → Create Token → Custom Token). Il valore dell’**Account ID** si trova nel dashboard (pagina Account Home o URL `https://dash.cloudflare.com/<ACCOUNT_ID>/...`).
-3. Apri **[Settings → Secrets and variables → Actions](https://github.com/PsykeDady/PsykeVerse/settings/secrets/actions)** e crea due repository secret: **`CLOUDFLARE_TOKEN`** (il token API, senza prefisso `Bearer`) e **`CLOUDFLARE_ACCOUNT_ID`**.
+3. Apri **[Settings → Secrets and variables → Actions](https://github.com/PsykeDady/PsykeVerse/settings/secrets/actions)** e crea due repository secret: **`CLOUDFLARE_API_TOKEN`** (il token API, senza prefisso `Bearer`) e **`CLOUDFLARE_ACCOUNT_ID`**.
 4. Fai push su `main`. Dalla scheda Actions puoi controllare esito e log.
 
 Token e Account ID non vanno scritti nei file del progetto né condivisi nello storico dei prompt. La verifica `GET https://api.cloudflare.com/client/v4/user/tokens/verify` controlla solo che il token sia valido, non indica l’account in cui pubblicare: Wrangler usa `CLOUDFLARE_ACCOUNT_ID` (o lo ricava dall’API se il token vede un solo account; la workflow richiede il secret per essere deterministica). Se manca un secret, la workflow termina con un messaggio esplicito prima dell’upload.
 
 Wrangler è richiamato via `npx` con versione fissata nella workflow, senza aggiungere dipendenze al sito. Per cambiare progetto o destinazione modifica `CLOUDFLARE_PROJECT` nel file YAML e `SITE_URL` in `scripts/seo.mjs`. Gli articoli futuri già inclusi nell’output continuano a diventare visibili all’orario impostato senza deploy periodici.
 
-Equivalente manuale dalla radice del progetto, dopo aver creato il progetto e impostato le variabili `CLOUDFLARE_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` (Wrangler legge il token da `CLOUDFLARE_API_TOKEN`, quindi la variabile va mappata al momento del comando):
+Equivalente manuale dalla radice del progetto, dopo aver creato il progetto e impostato le variabili `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`:
 
 ```sh
 npm run build
-CLOUDFLARE_API_TOKEN="$CLOUDFLARE_TOKEN" npx --yes wrangler@4.173.1 pages deploy dist/psykeverse/browser --project-name=psykeverse --branch=main
+npx --yes wrangler@4.173.1 pages deploy dist/psykeverse/browser --project-name=psykeverse --branch=main
 ```
 
 La configurazione è predisposta localmente: il deploy effettivo richiede progetto Cloudflare, secret configurati e workflow presente su GitHub.
