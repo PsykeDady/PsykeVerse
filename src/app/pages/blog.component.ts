@@ -7,7 +7,9 @@ import { combineLatest, auditTime } from 'rxjs';
 import { ContentService, Post } from '../data/content.service';
 import {
   availablePosts,
+  isNewPost,
   isPostVisible,
+  newestPostsFirst,
   nextPublicationDelay,
   ScheduledPostError,
 } from '../data/publication';
@@ -31,8 +33,9 @@ export class BlogComponent {
   slug = '';
   readonly mode = signal<ReadingMode | null>(null);
   readonly posts = computed(() =>
-    availablePosts(this.allPosts(), this.now(), this.i18n.language()),
+    newestPostsFirst(availablePosts(this.allPosts(), this.now(), this.i18n.language())),
   );
+  readonly latestSlug = computed(() => this.posts()[0]?.slug ?? null);
   readonly post = signal<Post | null>(null);
   readonly loading = signal(true);
   readonly error = signal(false);
@@ -117,6 +120,14 @@ export class BlogComponent {
 
   coverLines(article: Post) {
     return (article.coverLabel || article.title.slice(0, 1)).split('\n');
+  }
+
+  isNew(article: Post) {
+    return isNewPost(article, this.now());
+  }
+
+  isLatest(article: Post) {
+    return article.slug === this.latestSlug();
   }
 
   private refreshClock() {

@@ -104,7 +104,19 @@
                 · PSYKEDADY</span>
               <h2>{{ article.title }}</h2>
               <p>{{ article.summary }}</p>
-              <span class="text-link">{{ 'blog.read' | t }}</span>
+              <div class="blog-card-footer">
+                <span class="text-link">{{ 'blog.read' | t }}</span>
+                @if (isNew(article) || isLatest(article)) {
+                  <div class="blog-badges">
+                    @if (isNew(article)) {
+                      <span class="blog-badge blog-badge-new">{{ 'blog.badge.new' | t }}</span>
+                    }
+                    @if (isLatest(article)) {
+                      <span class="blog-badge blog-badge-latest">{{ 'blog.badge.latest' | t }}</span>
+                    }
+                  </div>
+                }
+              </div>
             </div>
           </a>
         } @empty {

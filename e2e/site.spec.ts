@@ -447,17 +447,101 @@ test('blog: liste IT/EN indipendenti e comparsa alla scadenza senza reload', asy
   await page.goto('/blog?mode=list');
   await expect(page.locator('.blog-card')).toHaveCount(1);
   await expect(page.locator('.blog-card')).toContainText('Un pensiero italiano');
+  await expect(page.locator('.blog-badge-new')).toHaveCount(0);
+  await expect(page.locator('.blog-badge-latest')).toHaveText(
+    TRANSLATIONS.it['blog.badge.latest'],
+  );
   await expect(page.getByText('An unrelated English thought', { exact: true })).toHaveCount(0);
   await expect(page.locator('.blog-illustration')).toContainText('code_');
   await expect(page.locator('.blog-illustration')).toContainText('La mia copertina');
   await expect(page.getByText('Articolo programmato', { exact: true })).toHaveCount(0);
   await page.clock.fastForward(2500);
   await expect(page.locator('.blog-card')).toHaveCount(2);
+  const scheduledCard = page.locator('.blog-card').filter({ hasText: 'Articolo programmato' });
+  await expect(scheduledCard.locator('.blog-badge-new')).toHaveCount(1);
+  await expect(scheduledCard.locator('.blog-badge-latest')).toHaveCount(1);
+  await expect(
+    page.locator('.blog-card').filter({ hasText: 'Un pensiero italiano' }).locator('.blog-badge'),
+  ).toHaveCount(0);
   await page.getByRole('button', { name: TRANSLATIONS.it['language.switch'] }).click();
   await expect(page.locator('.blog-card')).toHaveCount(1);
   await expect(page.locator('.blog-card')).toContainText('An unrelated English thought');
+  await expect(page.locator('.blog-badge-new')).toHaveCount(0);
+  await expect(page.locator('.blog-badge-latest')).toHaveText(
+    TRANSLATIONS.en['blog.badge.latest'],
+  );
   await expect(page.getByText('Un pensiero italiano', { exact: true })).toHaveCount(0);
   expect(indexCalls).toBe(1);
+});
+
+test('blog: badge Nuovo entro 72 ore e Ultima uscita sempre sul più recente', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-01-10T12:00:00Z') });
+  const rows = [
+    {
+      slug: 'vecchio',
+      title: 'Articolo vecchio',
+      summary: 'Fuori finestra',
+      language: 'it_IT',
+      date: '2026-09-01T09:00:00Z',
+    },
+    {
+      slug: 'nuovo-1',
+      title: 'Primo nuovo',
+      summary: 'Circa due giorni fa',
+      language: 'it_IT',
+      date: '2026-01-08T12:00:00Z',
+    },
+    {
+      slug: 'nuovo-3',
+      title: 'Ultimo nuovo',
+      summary: 'Il più recente',
+      language: 'it_IT',
+      date: '2026-01-10T10:00:00Z',
+    },
+    {
+      slug: 'nuovo-2',
+      title: 'Secondo nuovo',
+      summary: 'Un giorno fa',
+      language: 'it_IT',
+      date: '2026-01-09T10:00:00Z',
+    },
+  ];
+  await page.route('**/blog/index.json', (route) => route.fulfill({ json: rows }));
+  await page.goto('/blog?mode=list');
+  await expect(page.locator('.blog-card h2')).toHaveText([
+    'Ultimo nuovo',
+    'Secondo nuovo',
+    'Primo nuovo',
+    'Articolo vecchio',
+  ]);
+  await expect(page.locator('.blog-badge-new')).toHaveCount(3);
+  await expect(
+    page.locator('.blog-card').filter({ hasText: 'Articolo vecchio' }).locator('.blog-badge'),
+  ).toHaveCount(0);
+  const latestCard = page.locator('.blog-card').filter({ hasText: 'Ultimo nuovo' });
+  await expect(latestCard.locator('.blog-badge-new')).toHaveText(
+    TRANSLATIONS.it['blog.badge.new'],
+  );
+  await expect(latestCard.locator('.blog-badge-latest')).toHaveText(
+    TRANSLATIONS.it['blog.badge.latest'],
+  );
+  await expect(page.locator('.blog-badge-latest')).toHaveCount(1);
+  await expect(latestCard.locator('.blog-card-footer .blog-badges')).toHaveCount(1);
+  await expect(latestCard.locator('.blog-card-footer > .text-link')).toHaveCount(1);
+  const newBox = await latestCard.locator('.blog-badge-new').boundingBox();
+  const latestBox = await latestCard.locator('.blog-badge-latest').boundingBox();
+  expect(newBox).not.toBeNull();
+  expect(latestBox).not.toBeNull();
+  expect(latestBox!.y).toBeGreaterThan(newBox!.y);
+  await page.clock.setSystemTime(new Date('2026-04-10T12:00:00Z'));
+  await page.reload();
+  await expect(page.locator('.blog-badge-new')).toHaveCount(0);
+  await expect(page.locator('.blog-badge-latest')).toHaveCount(1);
+  await expect(
+    page.locator('.blog-card').filter({ hasText: 'Ultimo nuovo' }).locator('.blog-badge-latest'),
+  ).toHaveText(TRANSLATIONS.it['blog.badge.latest']);
 });
 
 test('blog: link diretto e Random attendono l’orario di pubblicazione', async ({ page }) => {

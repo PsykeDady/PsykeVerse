@@ -1,6 +1,14 @@
+export const NEW_POST_WINDOW_MS = 72 * 60 * 60 * 1000;
+
 export function isPostVisible(post: { date: string }, now = Date.now()): boolean {
   const timestamp = Date.parse(post.date);
   return Number.isFinite(timestamp) && timestamp <= now;
+}
+export function isNewPost(post: { date: string }, now = Date.now()): boolean {
+  const timestamp = Date.parse(post.date);
+  return (
+    Number.isFinite(timestamp) && timestamp <= now && now - timestamp < NEW_POST_WINDOW_MS
+  );
 }
 export function availablePosts<T extends { date: string; language?: string }>(
   posts: readonly T[],
@@ -9,6 +17,13 @@ export function availablePosts<T extends { date: string; language?: string }>(
 ): T[] {
   return posts.filter(
     (post) => isPostVisible(post, now) && (!language || (post.language ?? 'it_IT') === language),
+  );
+}
+export function newestPostsFirst<T extends { date: string; slug: string }>(
+  posts: readonly T[],
+): T[] {
+  return [...posts].sort(
+    (a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug),
   );
 }
 // Timer brevi anche per date lontane: gestisce sospensione della scheda e

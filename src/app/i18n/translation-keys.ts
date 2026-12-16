@@ -169,6 +169,8 @@ export const TRANSLATION_KEYS = [
   "blog.another",
   "blog.total",
   "blog.permalink",
+  "blog.badge.new",
+  "blog.badge.latest",
   "section.hobby.title",
   "section.hobby.description",
   "section.hobby.category",

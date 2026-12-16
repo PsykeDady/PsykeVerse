@@ -168,6 +168,8 @@
   "blog.another": "Un altro articolo",
   "blog.total": "{count} articoli",
   "blog.permalink": "Link a questo articolo",
+  "blog.badge.new": "Nuovo",
+  "blog.badge.latest": "Ultima uscita",
   "section.hobby.title": "Hobby",
   "section.hobby.description": "Anche io ho una vita comunque",
   "section.hobby.category": "Tempo libero",

@@ -168,6 +168,8 @@
   "blog.another": "Another article",
   "blog.total": "{count} articles",
   "blog.permalink": "Link to this article",
+  "blog.badge.new": "New",
+  "blog.badge.latest": "Last",
   "section.hobby.title": "Hobbies",
   "section.hobby.description": "I do have a life too, you know",
   "section.hobby.category": "Free time",
