@@ -1,111 +1,168 @@
 ---
 title: La politica dei giochi
-date: 2026-12-16T09:20:00+01:00
+date: 2026-12-16T20:00:00+01:00
 coverLabel: "games \U0001f3ae\n\U0001f9d1\u200D\U0001f9d1\u200D\U0001f9d2\u200D\U0001f9d2 politik\u00E9"
 coverCaption: gioco come parlo
-published: false
+published: true
 summary: Abbiamo giocato abbastanza, adesso parliamo
 ---
 
-La nuova polemica su Youtube Italia dei TGA mi ha letteralmente invaso la home dei, già pochissimi, social che utilizzo, ma andiamo con ordine.
+La nuova polemica sui TGA, esplosa su YouTube Italia, ha letteralmente invaso la home dei già pochissimi social che utilizzo. Ma andiamo con ordine.
 
 ## I The Game Awards
 
-I TGA sono un po' "l'oscar" dei videogames, quell'evento annuale che tutti i videogiocatori, i creator e le case editrici aspettano per vedere premiati i vari titoli, i nuovi trailer dei lanci e sentire gli stupendi arrangiamenti fatti dall' orchestra.  
-Non sono assolutamente esenti da polemiche, anzi, ogni anno succede qualcosa che ci ricorda come tutti abbiano da ridire su qualcosa e nessuno sappia assolutamente godersi un evento per "cosí com'è".
+I TGA sono un po' *gli Oscar dei videogiochi*, quell'evento annuale che tutti i videogiocatori, i creator e le case editrici aspettano per vedere premiati i vari titoli, scoprire i trailer dei nuovi giochi e ascoltare gli stupendi arrangiamenti dell'orchestra.
 
-E sapete cosa? È anche normale: è ormai un evento di uno spessore importante, che smuove aziende, mercato, persone... è assolutamente prevedibile che di anno in anno qualcosa possa essere soggetto a critiche, polemiche e altro ancora.
+Non sono assolutamente esenti da polemiche, anzi: ogni anno succede qualcosa che ci ricorda come tutti abbiano da ridire su qualcosa e nessuno sappia assolutamente godersi un evento *così com'è*.
+
+**E sapete cosa? È anche normale.**
+
+È ormai un evento di notevole spessore, che smuove aziende, mercato, persone... È assolutamente prevedibile che, di anno in anno, qualcosa possa essere oggetto di critiche, polemiche e altro ancora.
 
 ## Edizione del 2026
 
-Quest'anno c'erano sicuramente poche sorprese sui premi, con l'uscita di **GTA VI** il panorama lasciava spazio a pochi, pochissimi dubbi. Forse mi sarei aspettato qualche premio in più per **Zelda**, ma è anche comprensibile che *un titolo "remake"* non possa avere la stessa valenza di una nuova creazione (per quanto, a mio parere, più che un remake è un capolavoro, con un esperienza totalmente diversa rispetto all'originale, ma queste sono *opinioni*)
+Quest'anno c'erano sicuramente poche sorprese riguardo ai premi: con l'uscita di **GTA VI**, il panorama lasciava spazio a pochi, pochissimi dubbi.
+
+Forse mi sarei aspettato qualche premio in più per **Zelda**, ma è anche comprensibile che un titolo *remake* non possa avere la stessa valenza di una nuova creazione.
+
+Per quanto, a mio parere, più che un remake sia un capolavoro, capace di offrire un'esperienza totalmente diversa rispetto all'originale. Ma queste sono *opinioni*.
 
 ### Big Walk e Free Palestine
 
-Il premio per il miglior impatto sociale lo vince la casa **House House** con **Big Walk**. Sinceramente è un titolo che non ho giocato, anche perché ho uno spirito da single player. Ho comunque comprato il gioco per supportarne le scelte.
+Il premio per il miglior impatto sociale va alla casa di sviluppo **House House** con **Big Walk**. Sinceramente, è un titolo che non ho giocato, anche perché ho uno spirito da single player. Ho comunque comprato il gioco per supportarne le scelte.
 
-Riporto testualmente la descrizione della categoria vinta da Big Walk (fonte, [The Games Awards Wiki](https://thegameawards.fandom.com/wiki/Games_for_Impact))
+Riporto testualmente la descrizione della categoria in cui Big Walk ha vinto (fonte: [The Game Awards Wiki](https://thegameawards.fandom.com/wiki/Games_for_Impact)):
 
 > Games for Impact is an award category presented at The Game Awards, recognizing the game judged for being thought-provoking with a pro-social meaning or message.
 
-Va da se che un premio dato in questa categoria sicuramente **deve** avere dei messaggi politici da inviare. Ed è su questa premiazione che, Jake Strasser, co-fondatore di House House, dopo aver ritirato il premio ha voluto lanciare il suo messaggio politico: 
+Va da sé che un gioco premiato in questa categoria **debba** avere dei messaggi politici da trasmettere. Ed è proprio in occasione di questa premiazione che Jake Strasser, cofondatore di House House, dopo aver ritirato il premio, ha voluto lanciare il suo messaggio politico:
 
 > Free Palestine!
 
-E poco dopo
+E, poco dopo:
 
-> There are things we can do together to try and end this genocide: cancel your Game Pass subscription, boycott Xbox games, free Palestine / ovvero / Ci sono cose che possiamo fare insieme per cercare di porre fine a questo genocidio. Disdite il vostro abbonamento a Game Pass. Boicottate i giochi Xbox. Palestina libera.
+> There are things we can do together to try and end this genocide: cancel your Game Pass subscription, boycott Xbox games, free Palestine.
 
-L' intervento è in realtà poco più lungo, ma questi sono i tratti più caldi sicuramente.
+Ovvero:
 
-Tolgo subito qualunque dubbio sulla mia posizione rispondendo a quelle che son state sicuramente le osservazioni che più spesso hanno fatto i vari influencer
+> Ci sono cose che possiamo fare insieme per cercare di porre fine a questo genocidio: disdite il vostro abbonamento a Game Pass, boicottate i giochi Xbox, Palestina libera.
 
-- Era il momento giusto per fare un intervento di questo tipo? Si, se non in quel momento quando? Un palco trasmesso in diretta mondiale in internet, in una premiazione sull'impatto sociale, in un evento che premia arte e cultura. A prescindere se si è d'accordo o meno con il contenuto **quello** era il momento più corretto.
-- Era il caso di citare anche Microsoft? di questo ne parlerò più approfonditamente dopo, ma si. Purtroppo Microsoft è anch'essa implicata in questa storia.
-- Ma non potevano direttamente lanciare il messaggio nel loro gioco? Lo hanno fatto. Per questo ha vinto un premio per il sociale.
-- Sono d'accordo con il messaggio? Si assolutamente, ma questo non è neanche un punto, puoi essere d'accordo o meno, questo non ha nulla a che fare con il messaggio lanciato in quel momento.
+[L'intervento è in realtà un po' più lungo](https://www.youtube.com/watch?v=0uMxbEBfU-E), ma questi sono sicuramente i passaggi più caldi.
+
+Tolgo subito qualunque dubbio sulla mia posizione, rispondendo a quelle che sono state le osservazioni più frequenti da parte dei vari influencer.
+
+- **Era il momento giusto per fare un intervento di questo tipo?** Sì. Se non in quel momento, quando? Un palco trasmesso in diretta mondiale su Internet, durante una premiazione sull'impatto sociale, in un evento che premia arte e cultura. A prescindere dal fatto che si sia d'accordo o meno con il contenuto, **quello** era il momento più appropriato.
+- **Era il caso di citare anche Microsoft?** Di questo parlerò più approfonditamente dopo, ma sì. Purtroppo, anche Microsoft è implicata in questa storia.
+- **Ma non potevano lanciare il messaggio direttamente nel loro gioco?** Lo hanno fatto, attraverso i temi della cooperazione e dell'importanza di affrontare insieme le difficoltà. È proprio questo spirito di collaborazione che Strasser ha richiamato nel suo discorso.
+- **Sono d'accordo con il messaggio?** Sì, assolutamente. Ma non è nemmeno questo il punto: essere d'accordo o meno con il contenuto del messaggio è una questione distinta dall'opportunità di lanciarlo in quel momento.
 
 ## Le reazioni degli youtuber
 
-Un tale, Webbyhx, ha caricato su youtube la reazione di vari youtuber italiani, che normalmente fanno dei videogiochi il loro contenuto principale, che ha acceso vari dibattiti. Il problema di queste reazioni non è tanto sull'essere o meno d'accordo con il messaggio, ma i termini con i quali è stato mandato.
+Lo youtuber [Webbyhx](https://www.youtube.com/@Webbyhx) ha caricato su YouTube un montaggio delle reazioni di vari youtuber italiani, che normalmente fanno dei videogiochi il loro contenuto principale, accendendo diversi dibattiti.
 
-Principalmente quello che emerge dal montaggio sono le reazioni di 5 o 6 personalità abbastanza note (personalmente ne seguivo e ne conoscevo solo due) che sono riusciti (chi più chi meno) a rappresentare sdegno, odio e beffa nei confronti di questo intervento.
+Il problema di queste reazioni non riguarda tanto l'essere o meno d'accordo con il messaggio, quanto i termini con cui è stato espresso il loro dissenso.
 
-Alcune delle frasi più gettonate sicuramente sono:
+Dal montaggio emergono principalmente le reazioni di cinque o sei personalità abbastanza note (personalmente, ne conoscevo e seguivo soltanto due), che sono riuscite, chi più chi meno, a esprimere sdegno, odio e scherno nei confronti di questo intervento.
 
-- "*Ma lo fate scendere?*"
-- "*Ma ammazzati, te israele e tutta la palestina*"
-- "*dai che vendi due robe in piu con questa cazzata*"
-- "*Queste cose non centrano un cazzo con il premio che stai vincendo*"
-- "*Minchione*"
-- "*Mi sono pentito del fatto che abbia vinto*"
-- "*pagliaccio*"
-- "*Ma vedi di andartene a f...*"
+Tra le frasi più significative troviamo sicuramente:
 
-Va beh direi che può bastare, la lista sarebbe ancora lunga e anche più vergognosa.  
+- *Ma lo fate scendere?*
+- *Ma ammazzati, te Israele e tutta la Palestina*
+- *Dai che vendi due robe in più con questa cazzata*
+- *Queste cose non c'entrano un cazzo con il premio che stai vincendo*
+- *Minchione*
+- *Mi sono pentito del fatto che abbia vinto*
+- *Pagliaccio*
+- *Ma vedi di andartene a f...*
 
-Quello che in realtà ha fatto questa compilation di reazioni, non è stato porre solo il punto su questi youtuber, ma aprire un vero e proprio vaso di Pandora, che ha diviso (non tanto in realtà, quasi tutti quelli dotati di buon senso hanno semplicemente dato legittimità alle dichiarazioni) l'opinione dei vari influencer tra chi è stato d'accordo su tempistiche e messaggio e chi invece ha avuto da ridire.
+Vabbè, direi che può bastare. La lista sarebbe ancora lunga e anche più vergognosa.
+
+Quello che ha fatto questa compilation di reazioni, in realtà, non è stato soltanto puntare i riflettori su questi youtuber, ma **aprire un vero e proprio vaso di Pandora**, dividendo le opinioni dei vari influencer tra chi si è trovato d'accordo con le tempistiche e il messaggio e chi, invece, ha avuto da ridire.
+
+Una divisione neanche così netta, in realtà: molti hanno semplicemente riconosciuto la legittimità delle dichiarazioni, senza sentire la necessità di trasformare quell'intervento in uno scandalo.
 
 ### Un enorme dispiacere
 
-Qui una piccola nota personale, in quanto ho visto schierarsi, da quella che per me è la parte sbagliata, vari youtuber che seguivo con particolare felicità. Non mi riferisco solo all'enorme delusione di *quella* youtuber del video reaction, ma anche a due suoi cari amici, che hanno poi pubblicato un video dove, le dichiarazione, lasciano veramente veramente l'amaro in bocca.
+Qui una piccola nota personale, perché ho visto schierarsi, da quella che per me è la parte sbagliata, diversi youtuber che seguivo con particolare piacere.
 
-Mi spiace perché da tempo li seguivo e partecipavo anche a vari loro eventi. Purtroppo su questo dovrò fare un passo indietro
+Non mi riferisco soltanto all'enorme delusione che mi ha provocato *quella* youtuber presente nel video delle reazioni, ma anche a due suoi cari amici, che hanno successivamente pubblicato un video le cui dichiarazioni lasciano veramente, veramente l'amaro in bocca.
+
+Mi dispiace, perché li seguivo da tempo e partecipavo anche a diversi loro eventi.
+
+Purtroppo, su questo dovrò fare un passo indietro.
+
+### A volte basta rendersi conto: grazie
+
+Alcuni degli youtuber coinvolti hanno pubblicato dei video di scuse per le loro reazioni a caldo durante la live.
+
+Ci tengo a ringraziarli sinceramente. Al di là di quali siano state le motivazioni, che si tratti di un ripensamento personale, del timore di perdere parte del proprio pubblico o semplicemente della volontà di rimediare alle conseguenze delle proprie dichiarazioni, ritengo che tornare sui propri passi e chiedere scusa sia un gesto di onestà che merita di essere riconosciuto.
+
+*Anche saper tornare sui propri passi fa parte del dialogo.*
 
 ## Ma che c'entrano i giochi con la politica?
 
-Quello che realmente mi ha lasciato di stucco e vedere cadere dal proverbiale "pero" alcune personalità quando si son trovate davanti una dichiarazione di natura politica in una premiazione di videogiochi. Urge quindi secondo me ricordare che i videogames **sono arte, e in quanto arte sono espressioni politiche**. Ma non dal 2026, non dal 2020, ma da quando sono nati.
+Quello che realmente mi ha lasciato di stucco è stato vedere cadere dal proverbiale *pero* alcune personalità, quando si sono trovate davanti a una dichiarazione di natura politica durante una premiazione di videogiochi.
 
-A breve uscirà un porting di un gioco del 1995, Terranigma, a cui sono molto legato dalla mia infanzia. Si tratta di un capitolo della serie "Gaia" (composta da tre titoli, indipendenti) uscito per SNES, che attraversa la ricostruzione della civiltà dopo un "tabula rasa". Parliamo del 1995, ma è già così evidente che questo titolo affronti una marea di argomenti politici, che spazia dall'ecologia, alla perdita, il sacrificio, la tecnologia e anche la ripetività della storia.
+Urge quindi, secondo me, ricordare che i videogiochi **sono arte e che l'arte, da sempre, è anche un veicolo di espressione politica**.
 
-Ancora ho vivida in mente la scena in cui si perde la possibilità di parlare con gli animali, a sinonimo del fatto che con il progredire dell'umanità abbiamo perso la capacità di ascoltarli ed empatizzare con loro. Il gioco ti mette fortemente davanti alla controversa progressione umana che porta tanto benessere quanto all'autodistruzione. E questa cos'è se non politica?
+E questo vale per i videogiochi non dal 2026, non dal 2020: da quando sono nati.
 
-Ho voluto portare un esempio volutamente vecchio, per fare comprendere quanto già prima della capacità di impugnare un joystick di alcune persone i videogiochi **erano** politica, ma oggi il panorama è solo progredito e aumentato: Fallout, GTA, Clair Obscure, Zelda, Undertale, Paper's please... sono veramente innumerevoli gli esempi che si possono fare.
+A breve uscirà un porting di un gioco del 1995, **Terranigma**, a cui sono molto legato fin dall'infanzia. Si tratta di un capitolo della [trilogia Gaia](https://squareenix.fandom.com/wiki/Gaia_Trilogy) (composta da tre titoli indipendenti), uscito per SNES, che racconta la ricostruzione della civiltà dopo aver fatto tabula rasa.
+
+Parliamo del 1995, ma è già così evidente come questo titolo affronti una marea di argomenti politici, spaziando dall'ecologia alla perdita, dal sacrificio alla tecnologia, fino alla ciclicità della storia.
+
+Ho ancora vivida in mente la scena in cui si perde la possibilità di parlare con gli animali: una scena che ho sempre interpretato come il simbolo di come, con il progredire dell'umanità, abbiamo perso la capacità di ascoltarli e di empatizzare con loro.
+
+Il gioco ti mette di fronte alle contraddizioni del progresso umano, che porta tanto al benessere quanto all'autodistruzione.
+
+**E questa cos'è, se non politica?**
+
+Ho voluto portare un esempio volutamente vecchio, per far comprendere come, ancor prima che alcune persone fossero in grado di impugnare un joystick, i videogiochi **fossero già politica**.
+
+Oggi il panorama non ha fatto altro che evolversi e ampliarsi: Fallout, GTA, Clair Obscur, Zelda, Undertale, Papers, Please... Sono veramente innumerevoli gli esempi che si possono fare.
 
 ### E Microsoft?
 
-Che si debba boicottare Microsoft da buon utente linux ve lo potevo già dire prima 🤣
+Che si debba boicottare Microsoft, da buon utente Linux, ve lo potevo già dire prima &#x1F923;.
 
-Scherzi a parte, il messaggio di boicottare XBOX e quindi Microsoft è forse la cosa più potente detta su quel palco, non solo perché è uno degli sponsor principali dei Game Awards, ma soprattutto perché questo gesto potrebbe avere delle serie conseguenze per la casa House House che ne influenzeranno negativamente le vendite.
+Scherzi a parte, l'invito a boicottare Xbox, e quindi Microsoft, è forse la cosa più potente detta su quel palco. Non solo perché Microsoft è uno degli sponsor principali dei Game Awards, ma soprattutto perché questo gesto potrebbe avere serie conseguenze per House House, influenzandone negativamente le vendite.
 
-Prima però di questo, bisogna dire che la casa videoludica già prima aveva deciso di non pubblicare su X-Pass, togliere anche i vecchi titoli e addirittura devolvere i guadagni di quelle piattaforme nel BDS movement. Quindi a differenza di quanto sostengono molti (tra due youtuber che mi hanno deluso in maniera particolare), House House non ha solo tirato fuori aria sul palco, ha fatto delle azioni concrete, **importanti**.
+Prima di entrare nel merito, però, bisogna ricordare che la casa videoludica aveva già deciso di non pubblicare Big Walk su Xbox, ha ritirato dallo store anche il suo precedente titolo, Untitled Goose Game, e ha annunciato di voler devolvere al movimento BDS i ricavi generati da quest'ultimo su Xbox dall'inizio del boicottaggio.
 
-Ciò detto, molti parlano di come sia stato inutile questo "slogan" (come è stato definito) sul palco, ma questa azione [ha forzato Microsoft a dare una risposta](https://www.spaziogames.it/notizie/microsoft-risponde-agli-autori-di-big-walk-dopo-lappello-al-boicottaggio-di-xbox), quindi tanto inutile, forse, non era.
+Quindi, a differenza di quanto sostengono molti (tra cui i due youtuber che mi hanno deluso in maniera particolare), House House non ha soltanto dato aria alla bocca su quel palco: ha compiuto azioni concrete, **importanti**.
+
+Ciò detto, molti parlano di quanto sia stato inutile questo *slogan* (come è stato definito) sul palco, ma questa azione [ha portato Microsoft a dare una risposta](https://www.spaziogames.it/notizie/microsoft-risponde-agli-autori-di-big-walk-dopo-lappello-al-boicottaggio-di-xbox).
+
+Quindi tanto inutile, forse, non era.
 
 ### "L'ipocrisia" della pubblicazione Steam (e altre pippe mentali)
 
-Un altro attacco molto comune tra le varie cose è stato "si però il gioco su Windows, su Steam l'hanno pubblicato!!".
+Un'altra critica ricorrente è stata: *"Sì, però il gioco su Windows, su Steam, l'hanno pubblicato!!"*.
 
-Al di là che penso che probabilmente oggi, proprio grazie a Steam oltretutto, Microsoft sul mercato videoludico abbia perso molta più potenza, pubblicare su Steam è probabilmente il modo migliore di boicottare Microsoft, perché apri la strada alla possibilità di utilizzare strumenti come Proton e SteamOS.
+Al di là del fatto che, secondo me, oggi Microsoft abbia perso parte del proprio peso nel mercato videoludico proprio grazie a Steam, pubblicare su quest'ultimo è probabilmente uno dei modi migliori per boicottare Microsoft, perché si apre la strada alla possibilità di utilizzare strumenti come Proton e SteamOS.
 
-Ma poi il discorso di per se è tremendamente sterile, in quanto Microsoft non guadagna nulla dalla pubblicazione su Steam, chi si attacca a discorsi tipo "si ma vendono Windows" dimentica anche che la maggior parte delle persone non paga personalmente windows, comprano PC con Windows preinstallato o peggio, lo installano utilizzando sistemi di elusione del controllo della licenza. Ammiccare ad un ipocrisia attraverso questo discorso è forse la cosa più ignorante che una persona possa fare.
+Ma poi il discorso, di per sé, è tremendamente sterile, in quanto Microsoft non guadagna dalla pubblicazione di un gioco su Steam.
 
-Anzi, per dirla tutta, Steam in fase di registrazione sottolinea ["Palestina Territorio Occupato"](https://steamcommunity.com/sharedfiles/filedetails/?id=923012519), proprio per sottolineare quale sia lo schieramento.
+Chi si attacca a discorsi del tipo *"Sì, ma vendono Windows"* dimentica anche che gran parte delle persone non acquista direttamente una licenza Windows: compra PC con il sistema operativo preinstallato (sì, siamo d'accordo che lì Microsoft guadagna sulle licenze OEM, ma quanti comprano un PC solo per giocare?) o, peggio, lo installa utilizzando sistemi di elusione del controllo della licenza.
+
+Insinuare un'ipocrisia sulla base di questo ragionamento è forse una delle cose più ignoranti che si possano fare.
+
+**Un boicottaggio non implica necessariamente l'eliminazione di qualsiasi rapporto, anche indiretto, con l'azienda che si intende boicottare.** Anzi, spesso è proprio dall'interno di un ecosistema che si può agire per ridurne la dipendenza, promuovendo alternative e mettendone in discussione il predominio.
+
+Pretendere una coerenza assoluta da chi intraprende un'azione di boicottaggio significa spostare l'attenzione dall'efficacia dell'azione stessa alla ricerca spasmodica di una contraddizione in chi la compie.
+
+Anzi, per dirla tutta, Steam, in fase di registrazione, riporta la dicitura ["Palestina Territorio Occupato"](https://steamcommunity.com/sharedfiles/filedetails/?id=923012519), un dettaglio che trovo particolarmente significativo.
 
 ## Conclusioni
 
-Se sei arrivato fin qua, al di la di quale sia la tua opinioni, innanzitutto ti ringrazio perché hai letto le mie opinioni. Questo sono, e chiunque deve poter esprimere le proprie opinioni. Noi qui, lo youtuber sulla piattaforma, lo sviluppatore sul palco.
+Se sei arrivato fin qua, al di là di quale sia la tua opinione, innanzitutto ti ringrazio per aver letto le mie.
 
-Ed è questo quello di cui si sta parlando fondamentalmente, stiamo parlando di una persona che ha espresso un idea su un palco, e qualcuno invece di esprimere la sua opinione, ha espresso la volontà che quella persona venisse mutata o cacciata.
+Questo sono, e chiunque deve poter esprimere le proprie opinioni. Noi qui, lo youtuber sulla sua piattaforma, lo sviluppatore sul palco.
 
-Quello di cui si sta discutendo è che ci stiamo abituando a evitare il dialogo, invece che alimentarlo, e nel farlo ci giustifichiamo dicendo che non era il luogo, che è ipocrita, e tante, tantissime altre menate senza senso.
+Ed è proprio di questo che si sta parlando, fondamentalmente: una persona ha espresso un'idea su un palco e qualcuno, anziché esprimere la propria opinione in risposta, ha espresso la volontà che quella persona venisse messa a tacere o cacciata.
+
+**Ci stiamo abituando a evitare il dialogo, anziché alimentarlo**, e nel farlo ci giustifichiamo dicendo che non era il luogo adatto, accusando di ipocrisia chi si esprime e tirando fuori tante, tantissime altre menate senza senso.
+
+> Non dobbiamo necessariamente essere d'accordo, ma dovremmo almeno essere disposti ad ascoltarci.
+>
+> **Abbiamo giocato abbastanza, adesso parliamo.**
