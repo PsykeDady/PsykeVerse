@@ -125,7 +125,15 @@ Oggi il panorama non ha fatto altro che evolversi e ampliarsi: Fallout, GTA, Cla
 
 Che si debba boicottare Microsoft, da buon utente Linux, ve lo potevo già dire prima &#x1F923;.
 
-Scherzi a parte, l'invito a boicottare Xbox, e quindi Microsoft, è forse la cosa più potente detta su quel palco. Non solo perché Microsoft è uno degli sponsor principali dei Game Awards, ma soprattutto perché questo gesto potrebbe avere serie conseguenze per House House, influenzandone negativamente le vendite.
+Scherzi a parte, Microsoft intrattiene da anni rapporti commerciali con il Ministero della Difesa israeliano, fornendo infrastrutture cloud, software e strumenti di intelligenza artificiale.
+
+Nel 2025, diverse inchieste giornalistiche hanno portato alla luce l'utilizzo di queste tecnologie nell'ambito delle operazioni militari israeliane, tra cui l'impiego di Azure per archiviare le intercettazioni telefoniche ottenute attraverso la sorveglianza di massa della popolazione palestinese.
+
+La stessa Microsoft, a seguito di un'indagine, ha [riconosciuto di aver trovato riscontri ad alcune di queste accuse](https://blogs.microsoft.com/on-the-issues/2025/09/25/update-on-ongoing-microsoft-review/), arrivando a sospendere alcuni dei servizi forniti, senza tuttavia interrompere completamente i rapporti commerciali.
+
+È in questo contesto che si inserisce l'appello al boicottaggio lanciato da House House.
+
+L'invito a boicottare Xbox, e quindi Microsoft, è forse la cosa più potente detta su quel palco. Non solo perché Microsoft è uno degli sponsor principali dei Game Awards, ma soprattutto perché questo gesto potrebbe avere serie conseguenze per House House, influenzandone negativamente le vendite.
 
 Prima di entrare nel merito, però, bisogna ricordare che la casa videoludica aveva già deciso di non pubblicare Big Walk su Xbox, ha ritirato dallo store anche il suo precedente titolo, Untitled Goose Game, e ha annunciato di voler devolvere al movimento BDS i ricavi generati da quest'ultimo su Xbox dall'inizio del boicottaggio.
 
