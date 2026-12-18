@@ -158,6 +158,14 @@ test('home senza hamburger, tema dedicato e scelta prima del fetch', async ({ pa
   expect(themeBox).not.toBeNull();
   expect(Math.abs(languageBox!.y - themeBox!.y)).toBeLessThanOrEqual(1);
   await page.locator('.home-theme summary').click();
+  await expect(page.locator('.home-theme')).toHaveJSProperty('open', true);
+  await page.locator('h1').click();
+  await expect(page.locator('.home-theme')).toHaveJSProperty('open', false);
+  await page.locator('.home-theme summary').click();
+  await expect(page.locator('.home-theme')).toHaveJSProperty('open', true);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.home-theme')).toHaveJSProperty('open', false);
+  await page.locator('.home-theme summary').click();
   await page
     .locator('.home-theme-panel')
     .getByLabel(TRANSLATIONS.it['theme.select'])

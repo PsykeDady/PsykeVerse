@@ -1,7 +1,7 @@
 import { MonogramComponent } from './brand/monogram.component';
 import { TranslatePipe } from './i18n/translate.pipe';
 import { I18nService } from './i18n/i18n.service';
-import { Component, ElementRef, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet, NavigationEnd } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ThemeSettingsComponent } from './theme-settings.component';
@@ -26,6 +26,7 @@ export class AppComponent {
   readonly home = signal(true);
   @ViewChild('drawer') drawer!: ElementRef<HTMLDialogElement>;
   @ViewChild('main') main!: ElementRef<HTMLElement>;
+  @ViewChild('homeTheme') homeTheme!: ElementRef<HTMLDetailsElement>;
 
   constructor() {
     const router = inject(Router);
@@ -42,9 +43,33 @@ export class AppComponent {
         );
         this.home.set(e.urlAfterRedirects.split(/[?#]/)[0] === '/');
         this.closeMenu();
+        this.closeHomeTheme();
         setTimeout(() => this.main?.nativeElement.focus({ preventScroll: true }));
       }
     });
+  }
+
+  @HostListener('document:click', ['$event'])
+  closeHomeThemeOnOutsideClick(event: MouseEvent) {
+    const details = this.homeTheme?.nativeElement;
+    const target = event.target;
+    if (!details?.open || !(target instanceof Node) || details.contains(target)) return;
+    details.open = false;
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  closeHomeThemeOnEscape(event: KeyboardEvent) {
+    if (event.key !== 'Escape') return;
+    const details = this.homeTheme?.nativeElement;
+    if (!details?.open) return;
+    event.preventDefault();
+    this.closeHomeTheme();
+    details.querySelector('summary')?.focus();
+  }
+
+  closeHomeTheme() {
+    const details = this.homeTheme?.nativeElement;
+    if (details?.open) details.open = false;
   }
 
   openMenu() {
