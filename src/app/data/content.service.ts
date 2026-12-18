@@ -15,6 +15,8 @@ export interface Post {
   language?: ArticleLanguage;
   coverLabel?: string;
   coverCaption?: string;
+  dateModified?: string;
+  image?: string;
   html?: string;
 }
 export interface Projects {

@@ -21,6 +21,17 @@ slug: nome-articolo
 
 `title`, `summary`, `date` e `published` sono obbligatori. `slug` è facoltativo; se assente deriva dal file o dalla cartella di index.md/index.html. Sono disponibili stringhe YAML con virgolette o multilinea (`summary: >`). La data richiede ora e fuso ISO 8601. Una data futura programma la visibilità lato browser: fai build e deploy in anticipo, poi l’articolo comparirà all’orario indicato senza altri deploy. Il corpo futuro è già presente negli asset pubblici, anche se nascosto nell’interfaccia. I metadati restano nella lingua originale dell'articolo.
 
+### Metadati facoltativi per i dati strutturati
+
+```yaml
+dateModified: 2026-12-12T10:00:00+01:00
+image: media/blog/nome.webp
+```
+
+- `dateModified`: data/ora con fuso ISO 8601, come `date`; se assente il JSON-LD omette il campo.
+- `image`: URL assoluto `https://...` oppure percorso pubblico come `media/blog/nome.webp` (viene reso assoluto con il dominio del sito). Se assente il JSON-LD non inventa un’immagine e non usa `coverLabel`/`coverCaption`.
+- Entrambi sono facoltativi e vengono usati solo nel `BlogPosting`; non cambiare `coverLabel`/`coverCaption` per rappresentarli.
+
 ## Lingua e illustrazione della card
 
 ```yaml

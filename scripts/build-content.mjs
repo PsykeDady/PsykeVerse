@@ -8,6 +8,11 @@ import { validateCatalogs } from '../src/app/i18n/catalog-loader.ts';
 import { translate } from '../src/app/i18n/translate.ts';
 import { SECTIONS } from '../src/app/data/sections.ts';
 import { parseHobbies } from '../src/app/data/hobbies.ts';
+import {
+  SITE_URL,
+  buildHomeStructuredData,
+  serializeJsonLd,
+} from '../src/app/data/structured-data.ts';
 import { readFile, writeFile } from 'node:fs/promises';
 import { buildBlog } from './blog.mjs';
 import { buildRobots, buildSitemap } from './seo.mjs';
@@ -52,11 +57,17 @@ const escapeHtml = (value) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 const shell = await readFile(new URL('../src/index.template.html', import.meta.url), 'utf8');
-const index = shell.replace(/\[\[(it_IT|en_GB):([a-zA-Z0-9.-]+)\]\]/g, (_, language, key) =>
-  escapeHtml(
-    translate(catalogs[language], key, { title: translate(catalogs[language], 'meta.home') }),
-  ),
+const homeStructuredData = serializeJsonLd(
+  buildHomeStructuredData(translate(catalogs.it_IT, 'meta.description')),
 );
+const index = shell
+  .replace(/\[\[(it_IT|en_GB):([a-zA-Z0-9.-]+)\]\]/g, (_, language, key) =>
+    escapeHtml(
+      translate(catalogs[language], key, { title: translate(catalogs[language], 'meta.home') }),
+    ),
+  )
+  .replace('[[site.url]]', () => escapeHtml(SITE_URL + '/'))
+  .replace('[[structured-data]]', () => homeStructuredData);
 await writeFile(new URL('../src/index.html', import.meta.url), index);
 
 // Asset standalone e favicon dalla stessa geometria dei componenti Angular.

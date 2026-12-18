@@ -1,6 +1,7 @@
-// Dominio pubblico usato da robots.txt e sitemap.xml.
-// Se cambia l'hosting aggiorna qui e rigenera con npm run content oppure npm run build.
-export const SITE_URL = 'https://psykeverse.pages.dev';
+// Il dominio pubblico è definito nell'identità centrale del sito.
+import { SITE_URL, normalizeSiteUrl } from '../src/app/data/structured-data.ts';
+
+export { SITE_URL };
 
 const escapeXml = (value) =>
   value
@@ -10,7 +11,7 @@ const escapeXml = (value) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
-const baseUrl = (siteUrl) => String(siteUrl).replace(/\/+$/, '');
+const baseUrl = normalizeSiteUrl;
 
 export function buildRobots(siteUrl = SITE_URL) {
   const base = baseUrl(siteUrl);

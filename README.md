@@ -221,6 +221,7 @@ src/
       content.service.ts     fetch, timeout, cache memoria
       normalize.ts           adattamento e validazione dei formati remoti
       reading-mode.ts        modalità e selezione casuale
+      structured-data.ts     identità autore/sito e JSON-LD Schema.org
     pages/                   home, raccolte, GitHub, blog, 404
 content/blog/                articles/ ricorsivo, draft/, trash/ e guida editoriale
 public/
@@ -250,10 +251,21 @@ Il sito non richiede backend o variabili segrete. La lettura delle raccolte rich
 
 ### robots.txt e sitemap.xml
 
-`npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `scripts/seo.mjs` (`https://psykeverse.pages.dev`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
+`npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `src/app/data/structured-data.ts` (`https://psykeverse.pages.dev`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
 
 > [!NOTE]
 > Il sito usa URL a percorso (`/raccolte/tech`, `/blog/hello-world`): la sitemap elenca le pagine senza frammenti `#`, che i motori di ricerca non indicizzano. Per refresh e link diretti l’hosting deve servire `index.html` come fallback (Cloudflare Pages lo fa automaticamente; per Surge la build genera `200.html`).
+
+### Dati strutturati JSON-LD
+
+L’identità dell’autore (`Person`) e del sito (`WebSite`) è centralizzata in `src/app/data/structured-data.ts`, insieme a `SITE_URL`, agli `@id` stabili (`https://psykeverse.pages.dev/#person` e `https://psykeverse.pages.dev/#website`) e ai builder Schema.org. `scripts/seo.mjs` riusa lo stesso `SITE_URL`, quindi sitemap, canonical e JSON-LD restano coerenti; per un nuovo dominio basta cambiare il valore in `structured-data.ts` e rigenerare con `npm run build`.
+
+- **Homepage**: `scripts/build-content.mjs` inserisce in `src/index.html`, tramite i segnaposto di `src/index.template.html`, il `<link rel="canonical">` e un blocco JSON-LD `Person` + `WebSite`. La descrizione del `WebSite` arriva dal catalogo `meta.description` italiano, lo stesso usato dal meta tag statico della shell.
+- **Articoli**: dopo `ng build`, `scripts/prerender.mjs` crea in `dist/psykeverse/browser/blog/{slug}.html` una shell per ogni articolo presente in `public/blog/index.json`, con `title`, `meta description`, canonical `/blog/{slug}` e JSON-LD `Person` + `WebSite` + `BlogPosting`. Cloudflare Pages serve questi file alla route pulita `/blog/{slug}` senza modificare il routing Angular; su host che usano il fallback resta disponibile `200.html`. Bozze, `draft/`, `trash/` e `published: false` non entrano nell’indice e quindi non ricevono shell né JSON-LD; gli articoli con `published: true` e data futura restano inclusi come nella sitemap e vengono nascosti dalla UI fino all’orario.
+- Nel `BlogPosting` confluiscono solo i metadati esistenti (`headline`, `description`, `datePublished`, `inLanguage` da `it_IT`/`en_GB` a `it-IT`/`en-GB`, `url`, `mainEntityOfPage`, `author` e `isPartOf` come riferimenti `@id`). `dateModified` e `image` sono emessi solo se presenti nel front matter dell’articolo; non vengono inventati né ricavati da `coverLabel`/`coverCaption`.
+- **`sameAs` autore**: attualmente sono inclusi solo i profili verificati già presenti nel progetto, `https://github.com/PsykeDady` e `https://psykefolio.surge.sh`. Per aggiungere LinkedIn, la pagina autore HTML.it e la pagina autore LinuxHub, inserisci gli URL pubblici definitivi nell’array `AUTHOR_IDENTITY.sameAs` in `structured-data.ts` e rigenera con `npm run build` (non usare la home `https://linuxhub.it` al posto della pagina autore).
+
+Per verificare localmente: `npm test` controlla struttura, riferimenti, URL assoluti, escape e coerenza con la sitemap; `npm run build` genera homepage e shell degli articoli; `npm run check` valida anche gli eventuali campi opzionali dell’indice blog.
 
 ## Deploy automatico su Cloudflare Pages
 
@@ -268,7 +280,7 @@ Configurazione iniziale, una sola volta:
 
 Token e Account ID non vanno scritti nei file del progetto né condivisi nello storico dei prompt. La verifica `GET https://api.cloudflare.com/client/v4/user/tokens/verify` controlla solo che il token sia valido, non indica l’account in cui pubblicare: Wrangler usa `CLOUDFLARE_ACCOUNT_ID` (o lo ricava dall’API se il token vede un solo account; la workflow richiede il secret per essere deterministica). Se manca un secret, la workflow termina con un messaggio esplicito prima dell’upload.
 
-Wrangler è richiamato via `npx` con versione fissata nella workflow, senza aggiungere dipendenze al sito. Per cambiare progetto o destinazione modifica `CLOUDFLARE_PROJECT` nel file YAML e `SITE_URL` in `scripts/seo.mjs`. Gli articoli futuri già inclusi nell’output continuano a diventare visibili all’orario impostato senza deploy periodici.
+Wrangler è richiamato via `npx` con versione fissata nella workflow, senza aggiungere dipendenze al sito. Per cambiare progetto o destinazione modifica `CLOUDFLARE_PROJECT` nel file YAML e `SITE_URL` in `src/app/data/structured-data.ts`. Gli articoli futuri già inclusi nell’output continuano a diventare visibili all’orario impostato senza deploy periodici.
 
 Equivalente manuale dalla radice del progetto, dopo aver creato il progetto e impostato le variabili `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`:
 

@@ -37,6 +37,23 @@ export function readingStats(html) {
   return { wordCount, readingMinutes: Math.max(1, Math.ceil(wordCount / 200)) };
 }
 
+function validateIsoDate(date, field, file) {
+  const dateMatch =
+    typeof date === 'string' &&
+    date.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:\d{2})$/);
+  if (!dateMatch || Number.isNaN(Date.parse(date)))
+    throw new Error(file + ': ' + field + ' richiede data, ora e fuso ISO 8601');
+  const calendar = new Date(dateMatch[1] + 'T00:00:00Z');
+  if (
+    calendar.toISOString().slice(0, 10) !== dateMatch[1] ||
+    +dateMatch[2] > 23 ||
+    +dateMatch[3] > 59 ||
+    +(dateMatch[4] ?? 0) > 59
+  )
+    throw new Error(file + ': ' + field + ' non valida');
+  return date;
+}
+
 export function parseArticle(raw, file) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match) throw new Error(file + ': front matter YAML obbligatorio');
@@ -51,20 +68,7 @@ export function parseArticle(raw, file) {
   if (typeof meta.published !== 'boolean')
     throw new Error(file + ': published deve essere true oppure false');
   // Fuso esplicito: niente interpretazioni dipendenti dal computer che esegue la build.
-  const date = meta.date;
-  const dateMatch =
-    typeof date === 'string' &&
-    date.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:\d{2})$/);
-  if (!dateMatch || Number.isNaN(Date.parse(date)))
-    throw new Error(file + ': date richiede data, ora e fuso ISO 8601');
-  const calendar = new Date(dateMatch[1] + 'T00:00:00Z');
-  if (
-    calendar.toISOString().slice(0, 10) !== dateMatch[1] ||
-    +dateMatch[2] > 23 ||
-    +dateMatch[3] > 59 ||
-    +(dateMatch[4] ?? 0) > 59
-  )
-    throw new Error(file + ': data/ora non valida');
+  const date = validateIsoDate(meta.date, 'date', file);
   const name = path.basename(file, path.extname(file));
   const slug = meta.slug ?? (name === 'index' ? path.basename(path.dirname(file)) : name);
   if (typeof slug !== 'string' || !/^[a-z0-9-]+$/.test(slug))
@@ -82,6 +86,14 @@ export function parseArticle(raw, file) {
         throw new Error(file + ': ' + field + ' deve essere testo');
       cover[field] = meta[field].trim();
     }
+  const extra = {};
+  if (meta.dateModified !== undefined)
+    extra.dateModified = validateIsoDate(meta.dateModified, 'dateModified', file);
+  if (meta.image !== undefined) {
+    if (typeof meta.image !== 'string' || !meta.image.trim())
+      throw new Error(file + ': image deve essere un URL o percorso non vuoto');
+    extra.image = meta.image.trim();
+  }
   return {
     slug,
     title: meta.title.trim(),
@@ -89,6 +101,7 @@ export function parseArticle(raw, file) {
     date,
     language,
     ...cover,
+    ...extra,
     published: meta.published,
     body: raw.slice(match[0].length),
   };

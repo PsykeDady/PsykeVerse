@@ -23,6 +23,26 @@ test('front matter YAML, slug e date/ora rigorosi', () => {
   assert.equal(parseArticle(source('language: en_GB\n'), '2026/test.md').language, 'en_GB');
   assert.throws(() => parseArticle(source('language: en_UK\n'), 'test.md'), /language/);
   assert.throws(() => parseArticle(source('coverCaption: 123\n'), 'test.md'), /coverCaption/);
+  assert.equal('dateModified' in article, false);
+  assert.equal('image' in article, false);
+  const extended = parseArticle(
+    source(
+      'dateModified: 2026-12-12T10:00:00+01:00\nimage: media/blog/cover.webp\n',
+    ),
+    '2026/extended.md',
+  );
+  assert.equal(extended.dateModified, '2026-12-12T10:00:00+01:00');
+  assert.equal(extended.image, 'media/blog/cover.webp');
+  assert.throws(
+    () => parseArticle(source('dateModified: 2026-12-12\n'), 'test.md'),
+    /dateModified/,
+  );
+  assert.throws(
+    () => parseArticle(source('dateModified: 2026-02-30T10:00:00Z\n'), 'test.md'),
+    /dateModified/,
+  );
+  assert.throws(() => parseArticle(source('image: ""\n'), 'test.md'), /image/);
+  assert.throws(() => parseArticle(source('image: 123\n'), 'test.md'), /image/);
   assert.throws(
     () => parseArticle(source().replace('published: true', 'published: "false"'), 'idea.md'),
     /published/,

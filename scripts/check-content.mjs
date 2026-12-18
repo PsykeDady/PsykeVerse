@@ -112,6 +112,10 @@ for (const p of blog) {
   assert.ok(await read('public/blog/content/' + p.slug + '.html'));
   assert.ok(!Number.isNaN(Date.parse(p.date)));
   assert.ok(['it_IT', 'en_GB'].includes(p.language));
+  if (p.dateModified !== undefined)
+    assert.ok(!Number.isNaN(Date.parse(p.dateModified)), 'dateModified non valida: ' + p.slug);
+  if (p.image !== undefined)
+    assert.ok(typeof p.image === 'string' && p.image.trim(), 'image non valida: ' + p.slug);
 }
 console.log(
   `OK: ${projects.names.length} progetti, ${ids.length} temi, ${blog.length} articoli, ${iconNames.size} icone Tabler; sorgenti remote senza copie locali.`,
