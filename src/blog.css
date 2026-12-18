@@ -195,7 +195,39 @@
   font-weight: bold;
 }
 
-/* === 05. Navigazione del blog === */
+/* === 05. Navigazione del blog e modalità lettura === */
+
+.blog-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.reader-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.reader-open:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.reader-open .ti {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--accent);
+}
 
 .blog-all,
 .blog-permalink {

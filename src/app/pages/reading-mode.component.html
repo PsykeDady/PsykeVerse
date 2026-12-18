@@ -1,0 +1,165 @@
+<dialog
+  #dialog
+  class="reader"
+  [attr.data-appearance]="appearance()"
+  [attr.aria-label]="'reader.title' | t"
+  [style.--reader-font-scale]="fontScale()"
+  (cancel)="cancel($event)"
+>
+  <header class="reader-toolbar">
+    <div class="reader-toolbar-main">
+      <button type="button" class="reader-back" (click)="close()">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i>
+        <span>{{ 'reader.back' | t }}</span>
+      </button>
+      <div class="reader-focus-menu">
+        <button
+          type="button"
+          class="reader-menu-button"
+          [attr.aria-expanded]="focusMenuOpen()"
+          aria-haspopup="true"
+          aria-controls="reader-focus-panel"
+          [attr.aria-label]="'reader.focusTitle' | t"
+          [title]="'reader.focusTitle' | t"
+          [class.reader-menu-active]="bionic() || upcase() || neutralize()"
+          (click)="toggleFocusMenu()"
+        >
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
+        @if (focusMenuOpen()) {
+          <div
+            id="reader-focus-panel"
+            class="reader-focus-panel"
+            role="group"
+            [attr.aria-label]="'reader.focusTitle' | t"
+          >
+            <span class="reader-focus-title">{{ 'reader.focusTitle' | t }}</span>
+            <div class="reader-focus-controls">
+              <button
+                type="button"
+                class="reader-toggle"
+                [attr.aria-pressed]="bionic()"
+                (click)="toggleBionic()"
+              >{{ 'reader.bionic' | t }}</button>
+              <button
+                type="button"
+                class="reader-toggle"
+                [attr.aria-pressed]="upcase()"
+                (click)="toggleUpcase()"
+              >{{ 'reader.upcase' | t }}</button>
+              <button
+                type="button"
+                class="reader-toggle"
+                [attr.aria-pressed]="neutralize()"
+                (click)="toggleNeutralize()"
+              >{{ 'reader.neutralize' | t }}</button>
+            </div>
+          </div>
+        }
+      </div>
+      <div class="reader-theme-menu">
+        <button
+          type="button"
+          class="reader-themes-button"
+          [attr.aria-expanded]="themeMenuOpen()"
+          aria-haspopup="true"
+          aria-controls="reader-theme-panel"
+          [title]="'reader.themes' | t"
+          (click)="toggleThemeMenu()"
+        >
+          <span>{{ 'reader.themes' | t }}</span>
+          <span class="theme-swatch" aria-hidden="true"></span>
+        </button>
+        @if (themeMenuOpen()) {
+          <div id="reader-theme-panel" class="reader-theme-panel">
+            <app-theme-settings selectId="reader-theme-select" />
+          </div>
+        }
+      </div>
+      <p class="reader-doc-title">{{ article().title }}</p>
+      <div class="reader-controls">
+        <div class="reader-segmented" role="group" [attr.aria-label]="'reader.appearance' | t">
+          <button
+            type="button"
+            [attr.aria-pressed]="appearance() === 'theme'"
+            (click)="setAppearance('theme')"
+          >{{ 'reader.theme' | t }}</button>
+          <button
+            type="button"
+            [attr.aria-pressed]="appearance() === 'natural'"
+            (click)="setAppearance('natural')"
+          >{{ 'reader.natural' | t }}</button>
+        </div>
+        <div class="reader-font" role="group" [attr.aria-label]="'reader.fontSize' | t">
+          <button
+            type="button"
+            [disabled]="!canDecreaseFont()"
+            [attr.aria-label]="'reader.decreaseFont' | t"
+            [title]="'reader.decreaseFont' | t"
+            (click)="decreaseFont()"
+          >
+            <i class="ti ti-minus" aria-hidden="true"></i>
+          </button>
+          <span class="reader-font-value" aria-live="polite">{{ fontPercent() }}%</span>
+          <button
+            type="button"
+            [disabled]="!canIncreaseFont()"
+            [attr.aria-label]="'reader.increaseFont' | t"
+            [title]="'reader.increaseFont' | t"
+            (click)="increaseFont()"
+          >
+            <i class="ti ti-plus" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="reader-stage">
+    <div class="reader-frame">
+      <div #frame class="reader-viewport">
+        <div #flow class="reader-flow">
+          <header class="reader-document-header">
+            <p class="reader-kicker">{{ 'blog.eyebrow' | t }} ·
+              <time [attr.datetime]="article().date">{{ i18n.formatDate(article().date, true) }}</time>
+            </p>
+            <h1>{{ article().title }}</h1>
+            @if (article().summary) {
+              <p class="reader-summary">{{ article().summary }}</p>
+            }
+          </header>
+          <article
+            #content
+            class="reader-content"
+            [attr.lang]="article().language === 'en_GB' ? 'en-GB' : 'it'"
+            [innerHTML]="article().html"
+          ></article>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="reader-footer">
+    <button
+      type="button"
+      class="reader-page-button"
+      [disabled]="!canPrevious()"
+      [attr.aria-label]="'reader.previous' | t"
+      (click)="previousPage()"
+    >
+      <i class="ti ti-chevron-left" aria-hidden="true"></i>
+      <span>{{ 'reader.previous' | t }}</span>
+    </button>
+    <p class="reader-page-status" aria-live="polite">
+      {{ 'reader.pageOf' | t: { current: page() + 1, total: pageCount() } }}
+    </p>
+    <button
+      type="button"
+      class="reader-page-button"
+      [disabled]="!canNext()"
+      [attr.aria-label]="'reader.next' | t"
+      (click)="nextPage()"
+    >
+      <span>{{ 'reader.next' | t }}</span>
+      <i class="ti ti-chevron-right" aria-hidden="true"></i>
+    </button>
+  </footer>
+</dialog>

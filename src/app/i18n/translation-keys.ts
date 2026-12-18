@@ -198,6 +198,23 @@ export const TRANSLATION_KEYS = [
   "blog.readingTime",
   "blog.readingTimeOne",
   "blog.wordCount",
-  "blog.wordCountOne"
+  "blog.wordCountOne",
+  "blog.readingMode",
+  "reader.title",
+  "reader.back",
+  "reader.appearance",
+  "reader.theme",
+  "reader.natural",
+  "reader.fontSize",
+  "reader.decreaseFont",
+  "reader.increaseFont",
+  "reader.previous",
+  "reader.next",
+  "reader.pageOf",
+  "reader.focusTitle",
+  "reader.bionic",
+  "reader.upcase",
+  "reader.neutralize",
+  "reader.themes"
 ] as const;
 export type TranslationKey = typeof TRANSLATION_KEYS[number];

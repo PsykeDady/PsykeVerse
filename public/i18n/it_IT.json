@@ -197,5 +197,22 @@
   "blog.readingTime": "Tempo di lettura: {minutes} minuti",
   "blog.readingTimeOne": "Tempo di lettura: 1 minuto",
   "blog.wordCount": "{count} parole",
-  "blog.wordCountOne": "1 parola"
+  "blog.wordCountOne": "1 parola",
+  "blog.readingMode": "Modalità lettura",
+  "reader.title": "Modalità lettura",
+  "reader.back": "Torna indietro",
+  "reader.appearance": "Aspetto della pagina",
+  "reader.theme": "Tema",
+  "reader.natural": "Pagine naturali",
+  "reader.fontSize": "Dimensione del testo",
+  "reader.decreaseFont": "Riduci il testo",
+  "reader.increaseFont": "Aumenta il testo",
+  "reader.previous": "Pagina precedente",
+  "reader.next": "Pagina successiva",
+  "reader.pageOf": "Pagina {current} di {total}",
+  "reader.focusTitle": "Concentrazione Avanzata",
+  "reader.bionic": "Lettura con grassetto",
+  "reader.upcase": "Maiuscole Iniziali",
+  "reader.neutralize": "Neutralizza formattazione",
+  "reader.themes": "Temi"
 }

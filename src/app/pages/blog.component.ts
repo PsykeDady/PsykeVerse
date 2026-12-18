@@ -1,10 +1,21 @@
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
-import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, auditTime } from 'rxjs';
 import { ContentService, Post } from '../data/content.service';
+import { ReadingModeComponent } from './reading-mode.component';
 import {
   availablePosts,
   isNewPost,
@@ -17,7 +28,7 @@ import { getSection } from '../data/sections';
 import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/reading-mode';
 @Component({
   standalone: true,
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, ReadingModeComponent],
   templateUrl: './blog.component.html',
 })
 export class BlogComponent {
@@ -29,7 +40,9 @@ export class BlogComponent {
   private publicationTimer?: ReturnType<typeof setTimeout>;
   private readonly now = signal(Date.now());
   private readonly allPosts = signal<Post[]>([]);
+  private readonly readerButton = viewChild<ElementRef<HTMLButtonElement>>('readerButton');
   readonly scheduledDate = signal<string | null>(null);
+  readonly reading = signal(false);
   slug = '';
   readonly mode = signal<ReadingMode | null>(null);
   readonly posts = computed(() =>
@@ -72,6 +85,7 @@ export class BlogComponent {
     this.abort?.abort();
     const abort = new AbortController();
     this.abort = abort;
+    this.reading.set(false);
     this.slug = slug;
     this.mode.set(slug ? 'list' : resolveReadingMode(!!this.section.chooseMode, requestedMode));
     this.post.set(null);
@@ -116,6 +130,16 @@ export class BlogComponent {
         this.scheduleClock();
       }
     }
+  }
+
+  openReader() {
+    if (!this.post()) return;
+    this.reading.set(true);
+  }
+
+  closeReader() {
+    this.reading.set(false);
+    setTimeout(() => this.readerButton()?.nativeElement.focus());
   }
 
   coverLines(article: Post) {

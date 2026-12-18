@@ -376,6 +376,205 @@ test('blog: scelta prima della fetch, random completo e casi zero/uno/più artic
   await expect(page.locator('.blog-card')).toHaveCount(2);
 });
 
+test('blog: modalità lettura a pagine, temi, pagine naturali, dimensione testo e concentrazione', async ({
+  page,
+}) => {
+  const rows = [
+    {
+      slug: 'lungo',
+      title: 'Articolo lungo',
+      summary: 'Una prova di lettura',
+      language: 'it_IT',
+      date: '2026-01-01T10:00:00+01:00',
+    },
+  ];
+  const sections =
+    '<p>parola a minuscola <code>codice_inline</code> ' +
+    '<span class="katex">formula</span></p>' +
+    '<p><strong>forte</strong> <em>corsivo</em> <u>sottolineato</u> ' +
+    '<s>barrato</s> <del>cancellato</del> <a href="#link">collegamento</a></p>' +
+    '<pre><code>blocco di codice</code></pre>' +
+    Array.from(
+      { length: 40 },
+      (_, index) => `<h2>Sezione ${index + 1}</h2><p>${'Parola '.repeat(80)}</p>`,
+    ).join('');
+  await page.route('**/blog/index.json', (route) => route.fulfill({ json: rows }));
+  await page.route('**/blog/content/lungo.html', (route) =>
+    route.fulfill({ contentType: 'text/html', body: sections }),
+  );
+  await page.goto('/blog/lungo');
+  const open = page.getByRole('button', { name: TRANSLATIONS.it['blog.readingMode'] });
+  await expect(open.locator('.ti-book')).toHaveCount(1);
+  await open.click();
+  const reader = page.getByRole('dialog', { name: TRANSLATIONS.it['reader.title'] });
+  await expect(reader).toBeVisible();
+  await expect(reader).toHaveAttribute('data-appearance', 'theme');
+  await expect(reader.locator('.reader-content')).toContainText('Sezione 40');
+  await expect(reader.locator('.reader-document-header h1')).toHaveText('Articolo lungo');
+  const status = reader.locator('.reader-page-status');
+  const previous = reader.getByRole('button', { name: TRANSLATIONS.it['reader.previous'] });
+  const next = reader.getByRole('button', { name: TRANSLATIONS.it['reader.next'] });
+  await expect(status).toContainText('Pagina 1 di');
+  await expect(previous).toBeDisabled();
+  await expect(next).toBeEnabled();
+  await expect(reader.locator('.reader-viewport')).toHaveCSS('overflow', 'hidden');
+  await next.click();
+  await expect(status).toContainText('Pagina 2 di');
+  const viewportBox = await reader.locator('.reader-viewport').boundingBox();
+  const flowBox = await reader.locator('.reader-flow').boundingBox();
+  expect(viewportBox).not.toBeNull();
+  expect(flowBox).not.toBeNull();
+  expect(Math.abs(flowBox!.x - (viewportBox!.x - viewportBox!.width))).toBeLessThanOrEqual(1);
+  await expect(previous).toBeEnabled();
+  await previous.click();
+  await expect(status).toContainText('Pagina 1 di');
+  await page.keyboard.press('ArrowRight');
+  await expect(status).toContainText('Pagina 2 di');
+  const fontValue = reader.locator('.reader-font-value');
+  await expect(fontValue).toHaveText('100%');
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.increaseFont'] }).click();
+  await expect(fontValue).toHaveText('108%');
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.decreaseFont'] }).click();
+  await expect(fontValue).toHaveText('100%');
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.natural'] }).click();
+  await expect(reader).toHaveAttribute('data-appearance', 'natural');
+  await expect(reader.locator('.reader-frame')).toHaveCSS('background-color', 'rgb(244, 239, 226)');
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.theme'] }).click();
+  await expect(reader).toHaveAttribute('data-appearance', 'theme');
+  const focusGroup = reader.getByRole('group', { name: TRANSLATIONS.it['reader.focusTitle'] });
+  const menuButton = reader.getByRole('button', { name: TRANSLATIONS.it['reader.focusTitle'] });
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  await expect(focusGroup).toHaveCount(0);
+  await menuButton.click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+  await expect(focusGroup).toBeVisible();
+  const bionicButton = focusGroup.getByRole('button', {
+    name: TRANSLATIONS.it['reader.bionic'],
+  });
+  const upcaseButton = focusGroup.getByRole('button', {
+    name: TRANSLATIONS.it['reader.upcase'],
+  });
+  const neutralizeButton = focusGroup.getByRole('button', {
+    name: TRANSLATIONS.it['reader.neutralize'],
+  });
+  await expect(bionicButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(upcaseButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(neutralizeButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(reader.locator('.reader-bionic')).toHaveCount(0);
+  await expect(reader.locator('.reader-upcase')).toHaveCount(0);
+  const sample = reader.locator('.reader-content p').first();
+  const pageNumber = async () =>
+    Number((await status.textContent())?.match(/Pagina (\d+)/)?.[1] ?? 1);
+  const positionBefore = await pageNumber();
+  expect(positionBefore).toBeGreaterThanOrEqual(2);
+  await bionicButton.click();
+  await expect(bionicButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(reader.locator('.reader-bionic').first()).toBeVisible();
+  await expect(sample).toHaveText('parola a minuscola codice_inline formula');
+  expect(await sample.locator('.reader-bionic').allTextContents()).toEqual(['p', 'a', 'mi']);
+  await expect(
+    reader.locator('.reader-content :is(code,pre,.katex,math) .reader-bionic'),
+  ).toHaveCount(0);
+  expect(await pageNumber()).toBeGreaterThanOrEqual(positionBefore);
+  await upcaseButton.click();
+  await expect(upcaseButton).toHaveAttribute('aria-pressed', 'true');
+  const upcaseParts = sample.locator('.reader-upcase');
+  await expect(upcaseParts).toHaveCount(3);
+  await expect(upcaseParts.first()).toHaveText('p');
+  await expect(upcaseParts.first()).toHaveCSS('text-transform', 'uppercase');
+  await expect(
+    reader.locator('.reader-content :is(code,pre,.katex,math) .reader-upcase'),
+  ).toHaveCount(0);
+  const styled = reader.locator('.reader-content p').nth(1);
+  await expect(styled.locator('strong')).toHaveCSS('font-weight', '700');
+  await expect(styled.locator('em')).toHaveCSS('font-style', 'italic');
+  await expect(styled.locator('u')).toHaveCSS('text-decoration-line', 'underline');
+  await expect(styled.locator('s')).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(styled.locator('del')).toHaveCSS('text-decoration-line', 'line-through');
+  await neutralizeButton.click();
+  await expect(neutralizeButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(styled.locator('strong')).toHaveCSS('font-weight', '400');
+  await expect(styled.locator('em')).toHaveCSS('font-style', 'normal');
+  await expect(styled.locator('u')).toHaveCSS('text-decoration-line', 'none');
+  await expect(styled.locator('s')).toHaveCSS('text-decoration-line', 'none');
+  await expect(styled.locator('del')).toHaveCSS('text-decoration-line', 'none');
+  await expect(styled.locator('a')).toHaveCSS('text-decoration-line', 'underline');
+  await expect(styled.locator('strong .reader-bionic').first()).toHaveCSS('font-weight', '700');
+  await expect(styled.locator('em .reader-upcase').first()).toHaveCSS(
+    'text-transform',
+    'uppercase',
+  );
+  expect(await pageNumber()).toBeGreaterThanOrEqual(positionBefore);
+  await neutralizeButton.click();
+  await expect(neutralizeButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(styled.locator('strong')).toHaveCSS('font-weight', '700');
+  await expect(styled.locator('em')).toHaveCSS('font-style', 'italic');
+  await expect(styled.locator('u')).toHaveCSS('text-decoration-line', 'underline');
+  await expect(styled.locator('s')).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(styled.locator('del')).toHaveCSS('text-decoration-line', 'line-through');
+  await bionicButton.click();
+  await expect(bionicButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(reader.locator('.reader-bionic')).toHaveCount(0);
+  await expect(upcaseParts).toHaveCount(3);
+  await upcaseButton.click();
+  await expect(reader.locator('.reader-upcase')).toHaveCount(0);
+  await expect(sample).toHaveText('parola a minuscola codice_inline formula');
+  await bionicButton.click();
+  await expect(bionicButton).toHaveAttribute('aria-pressed', 'true');
+  await neutralizeButton.click();
+  await expect(neutralizeButton).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => localStorage.getItem('psykeverse-reader-bionic'))).toBe('true');
+  expect(await page.evaluate(() => localStorage.getItem('psykeverse-reader-upcase'))).toBe('false');
+  expect(await page.evaluate(() => localStorage.getItem('psykeverse-reader-neutralize'))).toBe(
+    'true',
+  );
+  await page.keyboard.press('Escape');
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  await expect(focusGroup).toHaveCount(0);
+  await expect(reader).toBeVisible();
+  const themesButton = reader.getByRole('button', { name: TRANSLATIONS.it['reader.themes'] });
+  await expect(themesButton).toHaveAttribute('aria-expanded', 'false');
+  await themesButton.click();
+  await expect(themesButton).toHaveAttribute('aria-expanded', 'true');
+  const themeSelect = reader.locator('#reader-theme-select');
+  await expect(themeSelect.locator('option')).toHaveCount(8);
+  await themeSelect.selectOption('dracula');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dracula');
+  await expect(reader.locator('.reader-theme-panel')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(themesButton).toHaveAttribute('aria-expanded', 'false');
+  await expect(reader).toBeVisible();
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.back'] }).click();
+  await expect(reader).toHaveCount(0);
+  await expect(open).toBeFocused();
+  await page.reload();
+  await open.click();
+  const reopened = page.getByRole('dialog', { name: TRANSLATIONS.it['reader.title'] });
+  await expect(reopened).toBeVisible();
+  await reopened.getByRole('button', { name: TRANSLATIONS.it['reader.focusTitle'] }).click();
+  await expect(
+    reopened.getByRole('button', { name: TRANSLATIONS.it['reader.bionic'] }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    reopened.getByRole('button', { name: TRANSLATIONS.it['reader.upcase'] }),
+  ).toHaveAttribute('aria-pressed', 'false');
+  await expect(
+    reopened.getByRole('button', { name: TRANSLATIONS.it['reader.neutralize'] }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(reopened.locator('.reader-content p').nth(1).locator('strong')).toHaveCSS(
+    'font-weight',
+    '400',
+  );
+  await expect(reopened.locator('.reader-bionic').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(
+    reopened.getByRole('group', { name: TRANSLATIONS.it['reader.focusTitle'] }),
+  ).toHaveCount(0);
+  await expect(reopened).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: TRANSLATIONS.it['reader.title'] })).toHaveCount(0);
+});
+
 test('hobby: categorie, piattaforme e preferiti senza collegamenti', async ({ page }) => {
   await page.goto('/hobby');
   await expect(page.locator('.hobby-category')).toHaveCount(5);

@@ -50,6 +50,11 @@ Il pacchetto npm `@tabler/icons-webfont` è una dipendenza del progetto. Il CSS 
 | Ricerca raccolte/progetti | `ti ti-search` |
 | Modalità Random | `ti ti-arrows-shuffle` |
 | Modalità Lista | `ti ti-list` |
+| Apertura modalità lettura | `ti ti-book` |
+| Ritorno indietro nella modalità lettura | `ti ti-arrow-left` |
+| Riduzione/aumento testo nella modalità lettura | `ti ti-minus`, `ti ti-plus` |
+| Pagina precedente/successiva nella modalità lettura | `ti ti-chevron-left`, `ti ti-chevron-right` |
+| Menu Concentrazione Avanzata nella modalità lettura | `ti ti-menu-2` |
 
 ## Contenuti e siti collegati
 

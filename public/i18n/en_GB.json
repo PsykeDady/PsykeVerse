@@ -197,5 +197,22 @@
   "blog.readingTime": "Reading time: {minutes} minutes",
   "blog.readingTimeOne": "Reading time: 1 minute",
   "blog.wordCount": "{count} words",
-  "blog.wordCountOne": "1 word"
+  "blog.wordCountOne": "1 word",
+  "blog.readingMode": "Reading mode",
+  "reader.title": "Reading mode",
+  "reader.back": "Back",
+  "reader.appearance": "Page appearance",
+  "reader.theme": "Theme",
+  "reader.natural": "Natural pages",
+  "reader.fontSize": "Text size",
+  "reader.decreaseFont": "Decrease text size",
+  "reader.increaseFont": "Increase text size",
+  "reader.previous": "Previous page",
+  "reader.next": "Next page",
+  "reader.pageOf": "Page {current} of {total}",
+  "reader.focusTitle": "Advanced Focus",
+  "reader.bionic": "Bionic Reading",
+  "reader.upcase": "Upcase Reading",
+  "reader.neutralize": "Neutralize formatting",
+  "reader.themes": "Themes"
 }

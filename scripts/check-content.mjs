@@ -58,6 +58,16 @@ for (const hobby of hobbies) {
 }
 iconNames.add('arrow-right');
 iconNames.add('coffee');
+for (const icon of [
+  'book',
+  'arrow-left',
+  'minus',
+  'plus',
+  'chevron-left',
+  'chevron-right',
+  'menu-2',
+])
+  iconNames.add(icon);
 const iconCss = await read('node_modules/@tabler/icons-webfont/dist/tabler-icons.css');
 for (const icon of iconNames) {
   assert.match(icon, /^[a-z0-9-]+$/);

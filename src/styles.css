@@ -2,6 +2,8 @@
 
 @import './blog.css';
 
+@import './reader.css';
+
 @import '@tabler/icons-webfont/dist/tabler-icons.min.css';
 
 /* UI comune: tutti i colori provengono dai temi in public/themes. */

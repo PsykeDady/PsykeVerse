@@ -1,9 +1,17 @@
 <div class="page blog-page">
-  <a
-    class="breadcrumb"
-    [routerLink]="slug || post() ? '/blog' : '/'"
-    [queryParams]="slug || post() ? { mode: 'list' } : null"
-  >PsykeVerse / {{ section.titleKey | t }}</a>
+  <div class="blog-topbar">
+    <a
+      class="breadcrumb"
+      [routerLink]="slug || post() ? '/blog' : '/'"
+      [queryParams]="slug || post() ? { mode: 'list' } : null"
+    >PsykeVerse / {{ section.titleKey | t }}</a>
+    @if (post()) {
+      <button #readerButton type="button" class="reader-open" (click)="openReader()">
+        <i class="ti ti-book" aria-hidden="true"></i>
+        <span>{{ 'blog.readingMode' | t }}</span>
+      </button>
+    }
+  </div>
   @if (!slug && !post()) {
     <header class="page-heading">
       <p class="eyebrow">{{ 'blog.eyebrow' | t }}</p>
@@ -125,5 +133,8 @@
       </div>
       <p class="data-note">{{ 'blog.note' | t }}</p>
     }
+  }
+  @if (reading() && post(); as article) {
+    <app-reading-mode [article]="article" (closed)="closeReader()" />
   }
 </div>
