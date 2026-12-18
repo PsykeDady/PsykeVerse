@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node --experimental-strip-types scripts/dev.mjs",
-    "build": "node --experimental-strip-types scripts/build-content.mjs && ng build && node scripts/spa-fallback.mjs && node --experimental-strip-types scripts/prerender.mjs",
+    "build": "node --experimental-strip-types scripts/build-content.mjs && ng build && node --experimental-strip-types scripts/prerender.mjs",
     "check": "node --experimental-strip-types scripts/check-content.mjs",
     "test:e2e": "playwright test",
     "test": "node --experimental-strip-types --test --experimental-test-isolation=none tests/*.test.ts",

@@ -14,7 +14,6 @@ PsykeVerse usa i seguenti progetti. Le licenze originali dei pacchetti distribui
 | [TypeScript](https://github.com/microsoft/TypeScript) | Compilazione e controllo tipi | Apache-2.0 |
 | [tslib](https://github.com/microsoft/tslib) | Helper runtime TypeScript | 0BSD |
 | [Wrangler](https://github.com/cloudflare/workers-sdk) | Pubblicazione su Cloudflare Pages tramite GitHub Actions, solo CI | MIT OR Apache-2.0 |
-| [Surge CLI](https://github.com/sintaxi/surge) | Pubblicazione di riserva su Surge tramite GitHub Actions, solo CI | ISC |
 | [actions/checkout](https://github.com/actions/checkout), [actions/setup-node](https://github.com/actions/setup-node) | Checkout e ambiente Node per la workflow CI | MIT |
 | [Playwright](https://github.com/microsoft/playwright) | Test browser desktop/mobile | Apache-2.0 |
 | [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) | Definizioni TypeScript per Node.js | MIT |
