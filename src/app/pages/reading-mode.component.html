@@ -137,6 +137,17 @@
       </div>
     </div>
   </div>
+  <div
+    class="reader-progress"
+    role="progressbar"
+    [attr.aria-label]="'reader.progress' | t"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="readingProgress()"
+    [attr.aria-valuetext]="'reader.pageOf' | t: { current: page() + 1, total: pageCount() }"
+  >
+    <span class="reader-progress-fill" [style.transform]="'scaleX(' + readingProgress() / 100 + ')'"></span>
+  </div>
   <footer class="reader-footer">
     <button
       type="button"
@@ -148,9 +159,18 @@
       <i class="ti ti-chevron-left" aria-hidden="true"></i>
       <span>{{ 'reader.previous' | t }}</span>
     </button>
-    <p class="reader-page-status" aria-live="polite">
-      {{ 'reader.pageOf' | t: { current: page() + 1, total: pageCount() } }}
-    </p>
+    <div class="reader-position">
+      <p class="reader-page-status" aria-live="polite">
+        {{ 'reader.pageOf' | t: { current: page() + 1, total: pageCount() } }}
+      </p>
+      <app-article-outline
+        class="reader-outline"
+        [headings]="headings()"
+        [label]="currentChapter()?.text || article().title"
+        [currentId]="currentChapter()?.id || ''"
+        (selected)="navigateHeading($event)"
+      />
+    </div>
     <button
       type="button"
       class="reader-page-button"

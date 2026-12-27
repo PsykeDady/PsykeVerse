@@ -1,3 +1,5 @@
+import { ArticleOutlineComponent } from './article-outline.component';
+import { collectArticleHeadings, type ArticleHeading } from './article-outline';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
 import { ThemeSettingsComponent } from '../theme-settings.component';
@@ -49,7 +51,7 @@ const EXCLUDED_TEXT_SELECTOR = [
 @Component({
   selector: 'app-reading-mode',
   standalone: true,
-  imports: [TranslatePipe, ThemeSettingsComponent],
+  imports: [TranslatePipe, ThemeSettingsComponent, ArticleOutlineComponent],
   templateUrl: './reading-mode.component.html',
 })
 export class ReadingModeComponent {
@@ -71,8 +73,13 @@ export class ReadingModeComponent {
   readonly neutralize = signal(false);
   readonly focusMenuOpen = signal(false);
   readonly themeMenuOpen = signal(false);
+  readonly headings = signal<ArticleHeading[]>([]);
+  readonly currentChapter = signal<ArticleHeading | null>(null);
   readonly page = signal(0);
   readonly pageCount = signal(1);
+  readonly readingProgress = computed(() =>
+    this.pageCount() <= 1 ? 100 : this.page() / (this.pageCount() - 1) * 100,
+  );
   readonly fontScale = computed(() => FONT_SCALES[this.fontIndex()] ?? 1);
   readonly fontPercent = computed(() => Math.round(this.fontScale() * 100));
   readonly canDecreaseFont = computed(() => this.fontIndex() > 0);
@@ -182,6 +189,16 @@ export class ReadingModeComponent {
     this.savePreference(NEUTRALIZE_STORAGE_KEY, this.neutralize());
   }
 
+  navigateHeading(heading: ArticleHeading) {
+    const frame = this.frame()?.nativeElement;
+    if (!frame || this.pageWidth <= 0) return;
+    const rect = heading.element.getClientRects()[0];
+    if (!rect) return;
+    const left = rect.left - frame.getBoundingClientRect().left + this.page() * this.pageWidth;
+    this.goToPage(Math.floor((left + 1) / this.pageWidth));
+    heading.element.focus({ preventScroll: true });
+  }
+
   previousPage() {
     this.goToPage(this.page() - 1);
   }
@@ -265,6 +282,7 @@ export class ReadingModeComponent {
       this.transformFragment(template.content);
     }
     content.replaceChildren(template.content);
+    this.headings.set(collectArticleHeadings(content, 'reader-section'));
   }
 
   private neutralizeFragment(root: DocumentFragment) {
@@ -452,7 +470,6 @@ export class ReadingModeComponent {
 
   private goToPage(index: number) {
     const target = Math.max(0, Math.min(index, this.pageCount() - 1));
-    if (target === this.page()) return;
     this.page.set(target);
     this.applyTransform();
   }
@@ -482,6 +499,26 @@ export class ReadingModeComponent {
     const flowElement = this.flow()?.nativeElement;
     if (!flowElement) return;
     flowElement.style.transform = `translateX(-${this.page() * this.pageWidth}px)`;
+    this.updateCurrentChapter();
+  }
+
+  private updateCurrentChapter() {
+    const frame = this.frame()?.nativeElement;
+    if (!frame || this.pageWidth <= 0) return;
+    const headings = this.headings();
+    const chapterLevel = Math.min(...headings.map((heading) => heading.level));
+    const viewportLeft = frame.getBoundingClientRect().left;
+    let current: ArticleHeading | null = null;
+    for (const heading of headings) {
+      if (heading.level !== chapterLevel) continue;
+      const rect = heading.element.getClientRects()[0];
+      if (!rect || (!rect.width && !rect.height)) continue;
+      const left = rect.left - viewportLeft + this.page() * this.pageWidth;
+      const headingPage = Math.floor((left + 1) / this.pageWidth);
+      if (headingPage > this.page()) break;
+      current = heading;
+    }
+    this.currentChapter.set(current);
   }
 
   private loadPreferences() {

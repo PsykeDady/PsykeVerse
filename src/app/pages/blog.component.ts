@@ -1,7 +1,10 @@
+import { BlogOutlineComponent } from './blog-outline.component';
+import { collectArticleHeadings, type ArticleHeading } from './article-outline';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
 import {
   Component,
+  afterRenderEffect,
   DestroyRef,
   ElementRef,
   computed,
@@ -28,7 +31,7 @@ import { getSection } from '../data/sections';
 import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/reading-mode';
 @Component({
   standalone: true,
-  imports: [TranslatePipe, RouterLink, ReadingModeComponent],
+  imports: [TranslatePipe, RouterLink, ReadingModeComponent, BlogOutlineComponent],
   templateUrl: './blog.component.html',
 })
 export class BlogComponent {
@@ -53,7 +56,20 @@ export class BlogComponent {
   readonly loading = signal(true);
   readonly error = signal(false);
 
+  private readonly articleBody = viewChild<ElementRef<HTMLElement>>('articleBody');
+  readonly headings = signal<ArticleHeading[]>([]);
+
+  navigateHeading(heading: ArticleHeading) {
+    heading.element.scrollIntoView({ block: 'start' });
+    heading.element.focus({ preventScroll: true });
+  }
+
   constructor() {
+    afterRenderEffect(() => {
+      this.post();
+      const body = this.articleBody()?.nativeElement;
+      untracked(() => this.headings.set(body ? collectArticleHeadings(body, 'blog-section') : []));
+    });
     let previousLanguage = this.i18n.language();
     effect(() => {
       const language = this.i18n.language();

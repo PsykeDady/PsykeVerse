@@ -305,7 +305,7 @@ Tabler 3.56.0 è installato e incluso nella build verificata. Su un nuovo checko
 
 Il monogramma **P/v** è un SVG originale: P gotica e /v geometrico monospace, senza font esterni. La geometria si modifica soltanto in `src/app/brand/monogram.ts`; header e home usano lo stesso componente, `npm start`/`npm run build` rigenerano `public/monogram.svg` e `public/favicon.svg`. Nel sito segue i colori del tema; gli asset standalone adattano la P al tema del sistema.
 
-Le formule `latexFormula` delle Leggi culinarie sono renderizzate con [KaTeX](https://katex.org/docs/api), in Lista (aprendo Formula), Random e sorpresa. Sono accettati TeX puro e delimitatori `$…$`, `$$…$$`, `\(…\)`, `\[…\]`. CSS e font sono inclusi nella build; le formule larghe scorrono orizzontalmente su mobile. Una formula non valida resta leggibile come sorgente senza bloccare la pagina.
+Le formule `latexFormula` delle Leggi culinarie sono renderizzate con [KaTeX](https://katex.org/docs/api), in Lista, Random e sorpresa, sempre nel riquadro apribile “Formula · LaTeX”, inizialmente chiuso. Titolo e descrizione sono mostrati anche nel Random; le descrizioni delle Leggi culinarie mantengono lo stile viola monospace in tutte le viste. Sono accettati TeX puro e delimitatori `$…$`, `$$…$$`, `\(…\)`, `\[…\]`. CSS e font sono inclusi nella build; le formule larghe scorrono orizzontalmente su mobile. Una formula non valida resta leggibile come sorgente senza bloccare la pagina.
 
 I testi e le descrizioni NHexCafe (pillole tech e others) supportano Markdown con Marked anche in Random e sorpresa: codice tra backtick, grassetto, corsivo, link, elenchi e blocchi di codice. Angular sanitizza l’HTML renderizzato. I dati restano caricati via fetch da GitHub.
 
@@ -321,3 +321,11 @@ I CSS sorgente sono formattati con indentazione a due spazi, una proprietà per 
 Gli adattamenti mobile e tablet si trovano nei blocchi `@media`, indentati come le altre regole. L’ordine delle regole influisce sulla cascata: verificare eventuali regole successive per la stessa classe. La build production comprime automaticamente i CSS, quindi mantenere leggibili i sorgenti non appesantisce il sito pubblicato.
 
 Il blog calcola automaticamente parole e tempo di lettura dal corpo renderizzato (200 parole/minuto, arrotondato per eccesso, minimo un minuto; codice incluso). La stima compare sotto il sottotitolo dell’articolo, allineata a destra con una tazza di caffè; etichette IT/EN.
+
+### Indice degli articoli
+
+Ogni articolo genera automaticamente un indice dai titoli HTML h1–h6 del corpo, mantenendo ordine e rientri. Gli articoli senza titoli non mostrano il controllo. Nella vista normale, da 1280px l’indice rimane visibile nel margine sinistro libero, senza restringere il testo. Sotto questa larghezza, un pulsante fisso a sinistra con icona Tabler chevron-right, allineato al titolo H1 alla posizione iniziale della pagina, apre un dialog nativo sopra il resto della pagina, con focus confinato, chiusura tramite Escape, pulsante o sfondo e ritorno al titolo selezionato. Funziona anche sugli articoli Random.
+
+Nel lettore, sotto il numero di pagina, il nome sottolineato del capitolo corrente apre l’indice verso l’alto; i capitoli corrispondono al livello principale dei titoli del corpo. Prima del primo capitolo viene mostrato il titolo dell’articolo. La selezione apre la pagina della sezione con la dimensione del testo e le opzioni di concentrazione correnti. Le etichette sono nei cataloghi i18n.
+
+La modalità lettura mostra una barra di avanzamento di 3px sopra il footer: da 0% sulla prima pagina a 100% sull’ultima (100% per articoli di una pagina). Si aggiorna con navigazione e reimpaginazione; il riempimento ha una breve transizione, disattivata se è richiesta una riduzione del movimento.

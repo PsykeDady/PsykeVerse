@@ -1,4 +1,8 @@
 {
+  "reader.progress": "Reading progress",
+  "blog.openContents": "Open contents",
+  "blog.closeContents": "Close contents",
+  "blog.contents": "Contents",
   "meta.home": "A universe of questionable ideas",
   "meta.description": "PsykeDady’s little universe: tech tips, fun facts, jokes, open source projects and personal thoughts.",
   "meta.title": "{title} · PsykeVerse",

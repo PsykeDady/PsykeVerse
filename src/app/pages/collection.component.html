@@ -44,6 +44,9 @@
                 <i [class]="'entry-symbol ti ti-' + s.icon" aria-hidden="true"></i>
                 <div>
                   <p class="eyebrow">{{ 'collection.randomHeading' | t }}</p>
+                  @if (entry.title) {
+                    <h2>{{ entry.title }}</h2>
+                  }
                   @if (hasMarkdown()) {
                     <div
                       class="collection-markdown entry-text"
@@ -52,8 +55,21 @@
                   } @else {
                     <p class="entry-text">{{ entry.text }}</p>
                   }
+                  @if (entry.description) {
+                    @if (hasMarkdown()) {
+                      <div
+                        class="collection-markdown muted"
+                        [innerHTML]="entry.description | collectionMarkdown"
+                      ></div>
+                    } @else {
+                      <p class="mono-enphasis">{{ entry.description }}</p>
+                    }
+                  }
                   @if (entry.formula) {
-                    <app-formula [source]="entry.formula" />
+                    <details>
+                      <summary>{{ 'collection.formula' | t }}</summary>
+                      <app-formula [source]="entry.formula" />
+                    </details>
                   }
                   @if (entry.tags.length) {
                     <div class="tags">
@@ -133,11 +149,14 @@
                     [innerHTML]="entry.description | collectionMarkdown"
                   ></div>
                 } @else {
-                  <p>{{ entry.description }}</p>
+                  <p class="mono-enphasis">{{ entry.description }}</p>
                 }
               }
               @if (entry.formula) {
-                <app-formula [source]="entry.formula" />
+                <details>
+                  <summary>{{ 'collection.formula' | t }}</summary>
+                  <app-formula [source]="entry.formula" />
+                </details>
               }
             </aside>
           }

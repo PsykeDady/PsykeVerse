@@ -613,6 +613,30 @@
 
 /* === 05. Navigazione tra le pagine === */
 
+/* Avanzamento della lettura: animato solo il riempimento, senza spostare il testo. */
+.reader-progress {
+  flex-shrink: 0;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  background: var(--reader-border);
+}
+
+.reader-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--reader-accent);
+  transform-origin: left center;
+  transition: transform 450ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-progress-fill {
+    transition: none;
+  }
+}
+
 .reader-footer {
   flex-shrink: 0;
   display: flex;
@@ -712,3 +736,75 @@
 }
 
 /* Il cambio pagina è istantaneo: nessuna transizione che mostri due pagine. */
+
+/* Capitolo corrente e indice nel piè di pagina del lettore */
+.reader-footer {
+  position: relative;
+  z-index: 10;
+}
+
+.reader-position {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.reader-outline {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.reader-outline .article-outline {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--reader-text);
+}
+
+.reader-outline summary {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.reader-outline summary::-webkit-details-marker {
+  display: none;
+}
+
+.reader-outline summary:focus-visible {
+  outline: 3px solid var(--reader-accent);
+  outline-offset: 3px;
+}
+
+.reader-outline nav {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: min(50dvh, 24rem);
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--reader-border);
+  border-radius: 0.5rem;
+  background: var(--reader-paper);
+  color: var(--reader-text);
+  box-shadow: 0 0.5rem 1.5rem #0003;
+}
+
+.reader-outline a[aria-current="location"] {
+  font-weight: 700;
+  color: var(--reader-accent);
+}

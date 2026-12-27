@@ -1,4 +1,8 @@
 {
+  "reader.progress": "Avanzamento della lettura",
+  "blog.openContents": "Apri indice",
+  "blog.closeContents": "Chiudi indice",
+  "blog.contents": "Indice",
   "meta.home": "Un universo di idee discutibili",
   "meta.description": "Il piccolo universo di PsykeDady: pillole tech, curiosità, battute, progetti open source e pensieri sparsi.",
   "meta.title": "{title} · PsykeVerse",

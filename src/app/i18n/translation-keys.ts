@@ -1,5 +1,9 @@
 // GENERATO da public/i18n/it_IT.json durante start/build. Non contiene testi.
 export const TRANSLATION_KEYS = [
+  "reader.progress",
+  "blog.openContents",
+  "blog.closeContents",
+  "blog.contents",
   "meta.home",
   "meta.description",
   "meta.title",

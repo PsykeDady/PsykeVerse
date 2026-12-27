@@ -135,7 +135,8 @@ test('blog, progetti, Food Laws e nessuno scroll orizzontale', async ({ page }) 
   await page.goto('/raccolte/food?mode=list');
   await expect(page.locator('.entry h2')).toHaveText('La legge della pasta');
   await page.getByText(TRANSLATIONS.it['collection.formula']).click();
-  await expect(page.locator('.entry pre')).toContainText('P < F');
+  await expect(page.locator('.entry .katex-mathml math')).toHaveCount(1);
+  await expect(page.locator('.entry annotation')).toHaveText('P < F');
   for (const url of ['/', '/github', '/blog', '/raccolte/food']) {
     await page.goto(url);
     await page.locator('h1').waitFor();
@@ -781,4 +782,149 @@ test('blog: link diretto e Random attendono l’orario di pubblicazione', async 
   await page.clock.fastForward(2500);
   await expect(page.locator('.prose')).toHaveText('Contenuto programmato');
   expect(htmlCalls).toBe(2);
+});
+
+
+test('blog: indice automatico nelle due viste e dopo reimpaginazione', async ({ page }) => {
+  const rows = [{
+    slug: 'indice',
+    title: 'Prova indice',
+    summary: 'Navigazione delle sezioni',
+    language: 'it_IT',
+    date: '2026-01-01T10:00:00+01:00',
+  }];
+  const body = Array.from({ length: 20 }, (_, index) =>
+    `<h2>Sezione ${index + 1}</h2><p>${'Testo di prova. '.repeat(100)}</p>` +
+    `<h3>Dettaglio ${index + 1}</h3><p>Approfondimento</p>`,
+  ).join('');
+  await page.route('**/blog/index.json', (route) => route.fulfill({ json: rows }));
+  await page.route('**/blog/content/indice.html', (route) =>
+    route.fulfill({ contentType: 'text/html', body }),
+  );
+  await page.goto('/blog/indice');
+  const trigger = page.getByRole('button', { name: TRANSLATIONS.it['blog.openContents'] });
+  const normal = page.locator('.blog-outline-sidebar');
+  const narrow = page.locator('.blog-outline-dialog');
+  const viewportSize = page.viewportSize()!;
+  if (viewportSize.width >= 1280) {
+    await expect(normal).toBeVisible();
+    await expect(trigger).toBeHidden();
+    const sidebar = await normal.boundingBox();
+    const prose = await page.locator('.prose').boundingBox();
+    expect(sidebar!.x + sidebar!.width).toBeLessThan(prose!.x);
+    await expect(normal.getByRole('link')).toHaveCount(40);
+    await normal.getByRole('link', { name: 'Dettaglio 20', exact: true }).click();
+  } else {
+    await expect(normal).toBeHidden();
+    await expect(trigger.locator('.ti-chevron-right')).toHaveCount(1);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(async () => {
+      const button = await trigger.boundingBox();
+      const title = await page.locator('.article-heading h1').boundingBox();
+      return Math.abs(button!.y + button!.height / 2 - title!.y - title!.height / 2);
+    }).toBeLessThan(3);
+    const initialTop = (await trigger.boundingBox())!.y;
+    await page.locator('.prose h3').last().scrollIntoViewIfNeeded();
+    await expect(trigger).toBeInViewport();
+    expect(Math.abs((await trigger.boundingBox())!.y - initialTop)).toBeLessThan(2);
+    await trigger.click();
+    await expect(narrow).toBeVisible();
+    expect(await narrow.evaluate((element) => element.matches(':modal'))).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(narrow).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(narrow.getByRole('link')).toHaveCount(40);
+    await narrow.getByRole('link', { name: 'Dettaglio 20', exact: true }).click();
+    await expect(narrow).not.toBeVisible();
+  }
+  await expect(page.locator('.prose h3').last()).toBeFocused();
+  await expect(page).toHaveURL(/\/blog\/indice$/);
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  await expect(narrow).toBeVisible();
+  await narrow.getByRole('button', { name: TRANSLATIONS.it['blog.closeContents'] }).click();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.mouse.click(990, 400);
+  await expect(narrow).not.toBeVisible();
+  await trigger.click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(narrow).not.toBeVisible();
+  await expect(normal).toBeVisible();
+  await page.setViewportSize(viewportSize);
+  await page.getByRole('button', { name: TRANSLATIONS.it['blog.readingMode'] }).click();
+  const reader = page.locator('dialog.reader');
+  const progress = reader.getByRole('progressbar', { name: TRANSLATIONS.it['reader.progress'] });
+  await expect(progress).toHaveAttribute('aria-valuenow', '0');
+  const progressBox = await progress.boundingBox();
+  const footerBox = await reader.locator('.reader-footer').boundingBox();
+  expect(progressBox!.height).toBe(3);
+  expect(Math.abs(progressBox!.y + progressBox!.height - footerBox!.y)).toBeLessThan(1);
+  await expect(reader.locator('.reader-toolbar app-article-outline')).toHaveCount(0);
+  const chapter = reader.locator('.reader-footer .reader-outline summary');
+  await expect(chapter).toBeVisible();
+  await expect(chapter).toHaveCSS('text-decoration-line', 'underline');
+  for (const resize of [false, true]) {
+    if (resize) {
+      await reader.getByRole('button', { name: TRANSLATIONS.it['reader.increaseFont'] }).click();
+      await reader.getByRole('button', { name: TRANSLATIONS.it['reader.focusTitle'] }).click();
+      await reader.getByRole('button', { name: TRANSLATIONS.it['reader.bionic'] }).click();
+    }
+    await reader.locator('.reader-outline summary').click();
+    await reader.getByRole('link', { name: 'Sezione 20', exact: true }).click();
+    const heading = reader.locator('.reader-content h2').last();
+    await expect(heading).toBeFocused();
+    await expect(chapter).toHaveText('Sezione 20');
+    expect(Number(await progress.getAttribute('aria-valuenow'))).toBeGreaterThan(0);
+    const headingBox = await heading.boundingBox();
+    const viewport = await reader.locator('.reader-viewport').boundingBox();
+    expect(headingBox!.x).toBeGreaterThanOrEqual(viewport!.x - 1);
+    expect(headingBox!.x).toBeLessThan(viewport!.x + viewport!.width);
+  }
+  const reachedProgress = Number(await progress.getAttribute('aria-valuenow'));
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.previous'] }).click();
+  await expect(chapter).not.toHaveText('Sezione 20');
+  expect(Number(await progress.getAttribute('aria-valuenow'))).toBeLessThan(reachedProgress);
+  await reader.getByRole('button', { name: TRANSLATIONS.it['reader.next'] }).click();
+  await expect(chapter).toHaveText('Sezione 20');
+  await expect(progress).toHaveAttribute('aria-valuenow', String(reachedProgress));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(reader.locator('.reader-progress-fill')).toHaveCSS('transition-duration', '0s');
+  await reader.locator('.reader-outline summary').click();
+  await page.keyboard.press('Escape');
+  await expect(reader).toBeVisible();
+  await expect(reader.locator('.article-outline')).not.toHaveAttribute('open', '');
+});
+
+
+test('cucina: Random mantiene titolo, sottotesto e formula apribile', async ({ page }) => {
+  await page.goto('/raccolte/food?mode=random');
+  const entry = page.locator('.random-entry');
+  await expect(entry.getByRole('heading', { level: 2 })).toHaveText('La legge della pasta');
+  await expect(entry.locator('.entry-text')).toHaveText('La pasta non basta');
+  await expect(entry.locator('.mono-enphasis')).toHaveText('Un corollario di prova');
+  const formula = entry.locator('details');
+  const summary = formula.locator('summary');
+  await expect(summary).toHaveText(TRANSLATIONS.it['collection.formula']);
+  await expect(formula).not.toHaveAttribute('open', '');
+  await expect(formula.locator('.katex')).not.toBeVisible();
+  await summary.click();
+  await expect(formula.locator('.katex')).toBeVisible();
+  await expect(formula.locator('.katex-mathml math')).toHaveCount(1);
+  await expect(formula.locator('annotation')).toHaveText('P < F');
+  await summary.click();
+  await expect(formula.locator('.katex')).not.toBeVisible();
+  await page.getByRole('button', { name: TRANSLATIONS.it['collection.another'] }).click();
+  await expect(entry.locator('.mono-enphasis')).toHaveText('Un corollario di prova');
+  await page.goto('/raccolte/food?mode=list');
+  await page.getByRole('button', { name: TRANSLATIONS.it['collection.surprise'] }).click();
+  const surprise = page.locator('.surprise');
+  await expect(surprise.locator('.mono-enphasis')).toHaveText('Un corollario di prova');
+  await expect(surprise.locator('details')).not.toHaveAttribute('open', '');
+  await expect(surprise.locator('.katex')).not.toBeVisible();
+  await surprise.locator('summary').click();
+  await expect(surprise.locator('.katex')).toBeVisible();
+  await expect(surprise.locator('annotation')).toHaveText('P < F');
 });
