@@ -978,6 +978,8 @@ input::placeholder {
 
 .entries {
   display: grid;
+  /* I blocchi di codice lunghi non devono allargare le schede oltre lo schermo. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 

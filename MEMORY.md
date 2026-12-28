@@ -372,3 +372,6 @@ Richiesta: Angular SSR per prerendering, automatico per ogni route a ogni build.
 Verifiche: build 18 pagine, 37/37 Node, check, tsc; idratazione reale Chromium su 24 casi (12 URL x it/en) senza errori né ricostruzione del titolo; articolo leggibile senza JS. E2E: fallimenti PREESISTENTI in HEAD verificati su copia: 109, 587, 685 (desktop/mobile), 149 e 388 mobile; 755 instabile anche in HEAD (8/16). Cloudflare reale NON verificato.
 Ambiente ARM: @rollup/rollup-linux-arm64-gnu 4.68.7 è installato fuori dal lock; npm install/ci lo rimuove e ng serve si ferma: ripristinare con npm install --no-save @rollup/rollup-linux-arm64-gnu@4.68.7. Chromium in Playwright richiede --disable-gpu --disable-software-rasterizer senza --enable-unsafe-swiftshader.
 sitemap.xml committata cita 2026-12-23-lato-umano-ganondorf, ma il sorgente non è nel repository: ogni build locale lo toglie. File lasciato come in HEAD.
+
+## 2026-12-28 — scroll orizzontale NHexCafe su schermi stretti
+Causa: .entries era grid senza colonne esplicite, quindi un pre lungo allargava la colonna e tutte le schede (637px oltre lo schermo a 390px). Correzione in src/styles.css: grid-template-columns minmax(0, 1fr); il testo va a capo, il codice lungo scorre solo nel proprio blocco. Misurato in Chromium su dati reali a 320/390/600/1280px e nelle altre raccolte: overflow zero.
