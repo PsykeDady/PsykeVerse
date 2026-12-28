@@ -375,3 +375,15 @@ sitemap.xml committata cita 2026-12-23-lato-umano-ganondorf, ma il sorgente non 
 
 ## 2026-12-28 — scroll orizzontale NHexCafe su schermi stretti
 Causa: .entries era grid senza colonne esplicite, quindi un pre lungo allargava la colonna e tutte le schede (637px oltre lo schermo a 390px). Correzione in src/styles.css: grid-template-columns minmax(0, 1fr); il testo va a capo, il codice lungo scorre solo nel proprio blocco. Misurato in Chromium su dati reali a 320/390/600/1280px e nelle altre raccolte: overflow zero.
+
+## 2026-12-28 — liste statiche di blog e progetti (completata)
+Scelta utente: liste su percorso proprio, NESSUNA build pianificata. Percorsi definitivi scelti dall'utente (scartato /blog/lista): /blog/list (lingua del visitatore, usato nei link), /blog/list/{it|en} (stesso componente, lingua fissata), /github/list. Tutte prerenderizzate. /blog/list ha HTML italiano, canonical /blog/list/it e NON è in sitemap; le altre hanno canonical propria e sono in sitemap. SUPERA le note su ?mode=list per blog/github; ?mode=random e scelta su /blog e /github invariati. Raccolte GitHub restano solo runtime con ?mode=list (nessuna copia: techPills 1,1 MB, voci senza pagina propria).
+- src/app/data/list-paths.ts: unica fonte dei percorsi (listPath/indexedListPaths/canonicalPath/listLanguage/listLanguageFromPath), usata da app, seo.mjs, prerender.mjs e blog.mjs (slug list riservato).
+- routes.ts: route con data mode; blog/list/:lang con canMatch (lingua ignota = non trovata); guard redirectList porta ?mode=list alla lista. app.routes.server.ts elenca le nuove route.
+- Lingua: /blog/list/{lang} prevale sulla preferenza salvata e la aggiorna; cambiando lingua l'indirizzo diventa /blog/list con Location.replaceState, senza ricreare il componente.
+- Programmati (published:true, data futura): fuori da sitemap, liste e ng-state; la pagina statica è un avviso senza titolo/riassunto. ContentService.hasPostsSnapshot + BlogComponent.completeIndex rileggono l'indice completo nel browser per il timer. Restano in blog/index.json. HTML statico aggiornato solo alla build successiva.
+- ContentService.projects ora in cache: random e lista progetti sono route diverse.
+Verifiche (copia fuori dal repository, senza Ganondorf): build 22 pagine, 38/38 Node, check, tsc; Chrome reale su build statica: idratazione senza errori né ricostruzione delle card, navigazione senza JS, articolo futuro e bozza di prova. E2E completa: 28 PASS, 8 FAIL, gli stessi di HEAD (110, 588, 705 desktop/mobile; 150 e 389 mobile). 'liste IT/EN' è instabile anche in HEAD. Cloudflare con queste modifiche NON verificato.
+Sitemap live verificata: 200 application/xml, 18 URL; curl -I mostra solo le intestazioni.
+2026-12-23-lato-umano-ganondorf: NON pronto, da NON committare; data passata voluta per l'anteprima locale. npm start/build lo reinserisce in public/sitemap.xml: escluderlo prima del commit. Usare git add con percorsi espliciti.
+node_modules locale era senza @angular/ssr e platform-server: serve npm install prima di npm run build. Per copie del repo non usare rsync --exclude dist (svuota i pacchetti).

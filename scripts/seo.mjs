@@ -1,4 +1,6 @@
 // Il dominio pubblico è definito nell'identità centrale del sito.
+import { indexedListPaths } from '../src/app/data/list-paths.ts';
+import { isPostVisible } from '../src/app/data/publication.ts';
 import { SITE_URL, normalizeSiteUrl } from '../src/app/data/structured-data.ts';
 
 export { SITE_URL };
@@ -27,6 +29,7 @@ export function sitemapEntries({ sections = [], hobbies = [], posts = [] } = {},
   for (const section of sections) {
     if (!section.path || section.url) continue;
     entries.push({ loc: base + section.path });
+    for (const list of indexedListPaths(section.id)) entries.push({ loc: base + list });
   }
 
   for (const hobby of hobbies) {
@@ -35,6 +38,8 @@ export function sitemapEntries({ sections = [], hobbies = [], posts = [] } = {},
   }
 
   for (const post of posts) {
+    // Gli articoli programmati entrano con la prima build successiva all'uscita.
+    if (post.date && !isPostVisible(post)) continue;
     entries.push({
       loc: base + '/blog/' + post.slug,
       ...(post.date ? { lastmod: post.date } : {}),

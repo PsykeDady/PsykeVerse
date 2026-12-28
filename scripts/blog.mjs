@@ -1,3 +1,4 @@
+import { listPath } from '../src/app/data/list-paths.ts';
 import { readdir, readFile, mkdir, writeFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { parseDocument } from 'yaml';
@@ -73,6 +74,8 @@ export function parseArticle(raw, file) {
   const slug = meta.slug ?? (name === 'index' ? path.basename(path.dirname(file)) : name);
   if (typeof slug !== 'string' || !/^[a-z0-9-]+$/.test(slug))
     throw new Error(file + ': slug non valido');
+  if (listPath('blog') === '/blog/' + slug)
+    throw new Error(file + ': slug riservato alla lista del blog');
   const language =
     meta.language ??
     file.split(path.sep).find((part) => ['it_IT', 'en_GB'].includes(part)) ??

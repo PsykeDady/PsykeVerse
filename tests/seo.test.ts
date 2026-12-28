@@ -45,6 +45,19 @@ test('sitemap include home, sezioni interne, hobby navigabili e articoli', () =>
   assert.doesNotMatch(xml, /hobby\/coding/);
 });
 
+test('sitemap include le liste statiche ed esclude gli articoli programmati', () => {
+  const xml = buildSitemap({
+    sections: [
+      { id: 'blog', path: '/blog' },
+      { id: 'github', path: '/github' },
+    ],
+    posts: [{ slug: 'futuro', date: new Date(Date.now() + 3600000).toISOString() }],
+  });
+  for (const list of ['/blog/list/it', '/blog/list/en', '/github/list'])
+    assert.equal(xml.split('<loc>' + SITE_URL + list + '</loc>').length, 2);
+  assert.doesNotMatch(xml, /blog\/list<|futuro/);
+});
+
 test('sitemap gestisce dominio personalizzato e caratteri XML', () => {
   const xml = buildSitemap(
     {

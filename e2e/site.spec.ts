@@ -1,3 +1,4 @@
+import { listPath } from '../src/app/data/list-paths';
 import { test, expect } from '@playwright/test';
 import { SECTIONS, getSection } from '../src/app/data/sections';
 import { readFileSync } from 'node:fs';
@@ -320,7 +321,7 @@ test('home: card apre la lista e mantiene solo il collegamento Random', async ({
       .filter({ has: page.locator('#' + section.id + '-title') });
     await expect(card.locator('.card-main-link')).toHaveAttribute(
       'href',
-      new RegExp(section.path + '\\?mode=list$'),
+      listPath(section.id) ?? section.path + '?mode=list',
     );
     await expect(card.locator('.mode-actions a')).toHaveCount(1);
     await expect(card.locator('.mode-actions a')).toHaveAttribute(
@@ -680,6 +681,25 @@ test('blog: liste IT/EN indipendenti e comparsa alla scadenza senza reload', asy
   );
   await expect(page.getByText('Un pensiero italiano', { exact: true })).toHaveCount(0);
   expect(indexCalls).toBe(1);
+  await expect(page).toHaveURL(/\/blog\/list$/);
+});
+
+test('liste: pagine proprie, vecchi link e lingua dell’indirizzo', async ({ page }) => {
+  await page.goto('/blog?mode=list');
+  await expect(page).toHaveURL(/\/blog\/list$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it-IT');
+  await expect(page.locator('.blog-card').first()).toBeVisible();
+  await page.goto('/github?mode=list');
+  await expect(page).toHaveURL(/\/github\/list$/);
+  await page.goto('/blog/list/en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
+  await expect(page).toHaveURL(/\/blog\/list\/en$/);
+  await page.getByRole('button', { name: TRANSLATIONS.en['language.switch'] }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it-IT');
+  await expect(page).toHaveURL(/\/blog\/list$/);
+  await page.goto('/blog/list/fr');
+  await expect(page.locator('.blog-list')).toHaveCount(0);
+  await expect(page).toHaveTitle(TRANSLATIONS.it['meta.notFound'] + ' · PsykeVerse');
 });
 
 test('blog: badge Nuovo entro 72 ore e Ultima uscita sempre sul più recente', async ({

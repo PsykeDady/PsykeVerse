@@ -57,6 +57,7 @@ test('front matter YAML, slug e date/ora rigorosi', () => {
       parseArticle(source().replace('2026-12-11T10:30:00+01:00', date), 'idea.md'),
     );
   assert.throws(() => parseArticle(source('slug: ../invalid\n'), 'idea.md'), /slug/);
+  assert.throws(() => parseArticle(source('slug: list\n'), 'idea.md'), /riservato/);
   assert.throws(() => parseArticle(source('title: duplicato\n'), 'idea.md'));
 });
 

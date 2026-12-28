@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
 import { ContentService } from './data/content.service';
+import { indexedListPaths } from './data/list-paths';
 import { SOURCES } from './data/sources';
 
 const signal = () => AbortSignal.timeout(15000);
@@ -10,7 +11,16 @@ const signal = () => AbortSignal.timeout(15000);
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'github', renderMode: RenderMode.Prerender },
+  { path: 'github/list', renderMode: RenderMode.Prerender },
   { path: 'blog', renderMode: RenderMode.Prerender },
+  { path: 'blog/list', renderMode: RenderMode.Prerender },
+  {
+    path: 'blog/list/:lang',
+    renderMode: RenderMode.Prerender,
+    fallback: PrerenderFallback.None,
+    getPrerenderParams: async () =>
+      indexedListPaths('blog').map((path) => ({ lang: path.split('/').at(-1)! })),
+  },
   { path: 'hobby', renderMode: RenderMode.Prerender },
   {
     path: 'raccolte/:id',

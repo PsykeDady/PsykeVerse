@@ -1,4 +1,4 @@
-import { isPostVisible, ScheduledPostError } from './publication';
+import { availablePosts, isPostVisible, ScheduledPostError } from './publication';
 import { parseHobbies, type HobbyCategory } from './hobbies';
 import { isPlatformServer } from '@angular/common';
 import { Injectable, PLATFORM_ID, TransferState, inject, makeStateKey } from '@angular/core';
@@ -35,12 +35,18 @@ export async function fetchJson(url: string, signal?: AbortSignal): Promise<unkn
 @Injectable({ providedIn: 'root' })
 export class ContentService {
   private cache = new Map<string, Entry[]>();
+  private projectsCache?: Projects;
   private readonly transfer = inject(TransferState);
   private readonly server = isPlatformServer(inject(PLATFORM_ID));
 
   // Legge un file del sito. Quelli già usati dal prerendering viaggiano nella
   // pagina: la prima lettura nel browser li riusa, le successive fanno fetch.
-  private async asset(path: string, signal: AbortSignal): Promise<string> {
+  // "publish" riduce ciò che finisce nell'HTML statico.
+  private async asset(
+    path: string,
+    signal: AbortSignal,
+    publish: (text: string) => string = (text) => text,
+  ): Promise<string> {
     const key = makeStateKey<string>('asset:' + path);
     const transferred = this.transfer.get(key, null);
     if (transferred !== null && !this.server) {
@@ -52,7 +58,7 @@ export class ContentService {
     });
     if (!response.ok) throw new Error(`Risposta HTTP ${response.status}`);
     const text = await response.text();
-    if (this.server) this.transfer.set(key, text);
+    if (this.server) this.transfer.set(key, publish(text));
     return text;
   }
 
@@ -69,16 +75,27 @@ export class ContentService {
     return entries;
   }
 
+  // L'indice contenuto nell'HTML statico omette gli articoli programmati:
+  // dopo averlo usato serve una seconda lettura per avere l'elenco completo.
+  hasPostsSnapshot(): boolean {
+    return !this.server && this.transfer.hasKey(makeStateKey<string>('asset:blog/index.json'));
+  }
+
   async posts(signal: AbortSignal): Promise<Post[]> {
-    const result = JSON.parse(await this.asset('blog/index.json', signal));
+    const result = JSON.parse(
+      await this.asset('blog/index.json', signal, (text) =>
+        JSON.stringify(availablePosts(JSON.parse(text) as Post[])),
+      ),
+    );
     if (!Array.isArray(result)) throw new Error('Indice blog non valido');
     return result;
   }
 
   async post(slug: string, signal: AbortSignal): Promise<Post> {
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Articolo non trovato');
-    const posts = await this.posts(signal);
-    const meta = posts.find((post) => post.slug === slug);
+    const snapshot = this.hasPostsSnapshot();
+    let meta = (await this.posts(signal)).find((post) => post.slug === slug);
+    if (!meta && snapshot) meta = (await this.posts(signal)).find((post) => post.slug === slug);
     if (!meta) throw new Error('Articolo non trovato');
     if (!isPostVisible(meta)) throw new ScheduledPostError(meta.date);
     return { ...meta, html: await this.asset(`blog/content/${slug}.html`, signal) };
@@ -89,6 +106,7 @@ export class ContentService {
   }
 
   async projects(signal: AbortSignal): Promise<Projects> {
+    if (this.projectsCache) return this.projectsCache;
     const p = JSON.parse(await this.asset('data/projects.json', signal)) as Projects;
     if (
       !/^https:\/\/github\.com\/[a-zA-Z0-9-]+\/?$/.test(p.baseUrl) ||
@@ -96,6 +114,7 @@ export class ContentService {
       p.names.some((n) => typeof n !== 'string' || !/^[a-zA-Z0-9_.-]+$/.test(n))
     )
       throw new Error('Configurazione progetti non valida');
+    this.projectsCache = p;
     return p;
   }
 }
