@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, PendingTasks, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '../i18n/translate.pipe';
@@ -28,9 +28,10 @@ export class HobbyComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.abort?.abort());
+    const pending = inject(PendingTasks);
     inject(ActivatedRoute)
       .paramMap.pipe(takeUntilDestroyed())
-      .subscribe((params) => void this.load(params.get('id') ?? ''));
+      .subscribe((params) => pending.run(() => this.load(params.get('id') ?? '')));
   }
 
   async load(id = this.id()) {

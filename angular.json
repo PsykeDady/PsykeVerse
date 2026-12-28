@@ -29,6 +29,8 @@
           },
           "configurations": {
             "production": {
+              "server": "src/main.server.ts",
+              "outputMode": "static",
               "outputHashing": "all",
               "budgets": [
                 {

@@ -1,7 +1,16 @@
 import { MonogramComponent } from './brand/monogram.component';
 import { TranslatePipe } from './i18n/translate.pipe';
 import { I18nService } from './i18n/i18n.service';
-import { Component, ElementRef, HostListener, ViewChild, inject, signal } from '@angular/core';
+import { Location, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  PLATFORM_ID,
+  ViewChild,
+  inject,
+  signal,
+} from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet, NavigationEnd } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ThemeSettingsComponent } from './theme-settings.component';
@@ -23,13 +32,15 @@ import { SECTIONS } from './data/sections';
 export class AppComponent {
   readonly i18n = inject(I18nService);
   readonly sections = SECTIONS;
-  readonly home = signal(true);
+  readonly home = signal(this.isHome(inject(Location).path()));
   @ViewChild('drawer') drawer!: ElementRef<HTMLDialogElement>;
   @ViewChild('main') main!: ElementRef<HTMLElement>;
   @ViewChild('homeTheme') homeTheme!: ElementRef<HTMLDetailsElement>;
 
   constructor() {
     const router = inject(Router);
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
+    let initial = true;
     router.events.pipe(takeUntilDestroyed()).subscribe((e) => {
       if (e instanceof NavigationEnd) {
         let route = router.routerState.snapshot.root;
@@ -41,12 +52,21 @@ export class AppComponent {
                 'collection.missingTitle')
               : 'meta.home')) as TranslationKey,
         );
-        this.home.set(e.urlAfterRedirects.split(/[?#]/)[0] === '/');
-        this.closeMenu();
-        this.closeHomeTheme();
-        setTimeout(() => this.main?.nativeElement.focus({ preventScroll: true }));
+        this.home.set(this.isHome(e.urlAfterRedirects));
+        // La pagina è già utilizzabile durante la navigazione iniziale: ciò che
+        // l'utente ha aperto nel frattempo deve restare aperto.
+        if (!initial) {
+          this.closeMenu();
+          this.closeHomeTheme();
+        }
+        initial = false;
+        if (browser) setTimeout(() => this.main?.nativeElement.focus({ preventScroll: true }));
       }
     });
+  }
+
+  private isHome(url: string) {
+    return ['', '/'].includes(url.split(/[?#]/)[0]);
   }
 
   @HostListener('document:click', ['$event'])

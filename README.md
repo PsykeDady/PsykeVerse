@@ -199,13 +199,16 @@ Le palette sono adattamenti UI dei colori originali. Ogni tema è un file CSS in
 
 ```text
 src/
-  main.ts                    bootstrap Angular e routing a percorsi
+  main.ts                    bootstrap Angular nel browser
+  main.server.ts             bootstrap per il prerendering in build
   index.template.html        shell con codici dei metadati
   index.html                 shell generata durante start/build
   styles.css                 layout responsive, componenti, accessibilità
   app/
     app.component.*          shell, menu dialog, impostazioni tema
+    app.config*.ts           provider condivisi e del prerendering
     routes.ts                pagine lazy e fallback 404
+    app.routes.server.ts     elenco delle pagine da prerenderizzare
     theme.service.ts         catalogo, auto dark/light, persistenza
     theme-settings.component.ts controlli condivisi home/menu
     i18n/
@@ -239,7 +242,22 @@ e2e/                        test browser con risposte remote simulate
 
 ## Hosting statico
 
-L’output di `npm run build` è **`dist/psykeverse/browser/`**. Pubblica il suo contenuto su Cloudflare Pages. La navigazione usa percorsi reali (`/raccolte/tech`, `/blog/hello-world`): per refresh e link diretti l’hosting deve servire `index.html` come fallback per le route della SPA. Cloudflare Pages lo fa automaticamente per i percorsi senza file statici (senza un `404.html` nella radice). I vecchi link con hash (`/#/...`) vengono convertiti lato client nel corrispondente percorso.
+L’output di `npm run build` è **`dist/psykeverse/browser/`**. Pubblica il suo contenuto su Cloudflare Pages. La navigazione usa percorsi reali (`/raccolte/tech`, `/blog/hello-world`): ogni pagina ha il proprio file HTML e per tutti gli altri percorsi Cloudflare Pages risponde con `404.html` e stato 404. I vecchi link con hash (`/#/...`) vengono convertiti lato client nel corrispondente percorso.
+
+### Prerendering
+
+`npm run build` usa Angular SSR (`outputMode: static`) per generare l’HTML completo di ogni route: home, sezioni, categorie Hobby navigabili e tutti gli articoli del blog. Le route parametriche sono ricavate dai dati in `src/app/app.routes.server.ts`, quindi un nuovo articolo ottiene la sua pagina senza configurazione. Il browser riusa quell’HTML (idratazione) e non serve alcun server Node.
+
+Dopo `ng build`, `scripts/prerender.mjs`:
+
+- trasforma `percorso/index.html` in `percorso.html`, così Cloudflare Pages conserva gli URL senza slash finale;
+- imposta il canonical di ogni pagina e i metadati degli articoli;
+- rinomina la shell vuota in `404.html`;
+- interrompe la build se un URL della sitemap non ha la sua pagina.
+
+Le pagine statiche sono in italiano; gli articoli usano la propria lingua. Tema e lingua del visitatore vengono applicati nel browser. Con `?mode=list` o `?mode=random` l’HTML iniziale mostra la scelta della modalità, poi il browser carica i contenuti. Le raccolte GitHub restano lette solo a runtime.
+
+Il prerendering è attivo solo nella build di produzione: `npm start` continua a lavorare interamente nel browser.
 
 Se pubblichi sotto una sottocartella, indica un percorso assoluto come base (e configura il fallback del server anche per quella sottocartella):
 
@@ -254,18 +272,18 @@ Il sito non richiede backend o variabili segrete. La lettura delle raccolte rich
 `npm start` e `npm run build` generano in `public/` i file `robots.txt` e `sitemap.xml`, poi copiati nell’output. Il dominio pubblico è `SITE_URL` in `src/app/data/structured-data.ts` (`https://psykeverse.pages.dev`): se cambi hosting aggiornalo e rigenera con `npm run content` oppure `npm run build`. La sitemap elenca home, sezioni interne, categorie Hobby navigabili e tutti gli articoli pubblicati dal blog, con la data dell’articolo come `lastmod`; `robots.txt` dichiara la sitemap. I collegamenti esterni (portfolio, linuxhub) restano fuori.
 
 > [!NOTE]
-> Il sito usa URL a percorso (`/raccolte/tech`, `/blog/hello-world`): la sitemap elenca le pagine senza frammenti `#`, che i motori di ricerca non indicizzano. Per refresh e link diretti l’hosting deve servire `index.html` come fallback (Cloudflare Pages lo fa automaticamente).
+> Il sito usa URL a percorso (`/raccolte/tech`, `/blog/hello-world`): la sitemap elenca le pagine senza frammenti `#`, che i motori di ricerca non indicizzano. Ogni URL della sitemap corrisponde a una pagina prerenderizzata.
 
 ### Dati strutturati JSON-LD
 
 L’identità dell’autore (`Person`) e del sito (`WebSite`) è centralizzata in `src/app/data/structured-data.ts`, insieme a `SITE_URL`, agli `@id` stabili (`https://psykeverse.pages.dev/#person` e `https://psykeverse.pages.dev/#website`) e ai builder Schema.org. `scripts/seo.mjs` riusa lo stesso `SITE_URL`, quindi sitemap, canonical e JSON-LD restano coerenti; per un nuovo dominio basta cambiare il valore in `structured-data.ts` e rigenerare con `npm run build`.
 
 - **Homepage**: `scripts/build-content.mjs` inserisce in `src/index.html`, tramite i segnaposto di `src/index.template.html`, il `<link rel="canonical">` e un blocco JSON-LD `Person` + `WebSite`. La descrizione del `WebSite` arriva dal catalogo `meta.description` italiano, lo stesso usato dal meta tag statico della shell.
-- **Articoli**: dopo `ng build`, `scripts/prerender.mjs` crea in `dist/psykeverse/browser/blog/{slug}.html` una shell per ogni articolo presente in `public/blog/index.json`, con `title`, `meta description`, canonical `/blog/{slug}` e JSON-LD `Person` + `WebSite` + `BlogPosting`. Cloudflare Pages serve questi file alla route pulita `/blog/{slug}` senza modificare il routing Angular. Bozze, `draft/`, `trash/` e `published: false` non entrano nell’indice e quindi non ricevono shell né JSON-LD; gli articoli con `published: true` e data futura restano inclusi come nella sitemap e vengono nascosti dalla UI fino all’orario.
+- **Articoli**: dopo `ng build`, `scripts/prerender.mjs` completa la pagina prerenderizzata `dist/psykeverse/browser/blog/{slug}.html` di ogni articolo presente in `public/blog/index.json` con `title`, `meta description`, canonical `/blog/{slug}` e JSON-LD `Person` + `WebSite` + `BlogPosting`. Cloudflare Pages serve questi file alla route pulita `/blog/{slug}` senza modificare il routing Angular. Bozze, `draft/`, `trash/` e `published: false` non entrano nell’indice e quindi non ricevono pagina né JSON-LD; gli articoli con `published: true` e data futura restano inclusi come nella sitemap e vengono nascosti dalla UI fino all’orario.
 - Nel `BlogPosting` confluiscono solo i metadati esistenti (`headline`, `description`, `datePublished`, `inLanguage` da `it_IT`/`en_GB` a `it-IT`/`en-GB`, `url`, `mainEntityOfPage`, `author` e `isPartOf` come riferimenti `@id`). `dateModified` e `image` sono emessi solo se presenti nel front matter dell’articolo; non vengono inventati né ricavati da `coverLabel`/`coverCaption`.
 - **`sameAs` autore**: sono inclusi GitHub, PsykeFolio, LinkedIn e la pagina autore HTML.it; per aggiungere la pagina autore LinuxHub inserisci l’URL pubblico definitivo nell’array `AUTHOR_IDENTITY.sameAs` in `structured-data.ts` e rigenera con `npm run build` (non usare la home `https://linuxhub.it` al posto della pagina autore).
 
-Per verificare localmente: `npm test` controlla struttura, riferimenti, URL assoluti, escape e coerenza con la sitemap; `npm run build` genera homepage e shell degli articoli; `npm run check` valida anche gli eventuali campi opzionali dell’indice blog.
+Per verificare localmente: `npm test` controlla struttura, riferimenti, URL assoluti, escape e coerenza con la sitemap; `npm run build` genera homepage e pagine degli articoli; `npm run check` valida anche gli eventuali campi opzionali dell’indice blog.
 
 ## Deploy automatico su Cloudflare Pages
 

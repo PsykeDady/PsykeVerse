@@ -1,6 +1,6 @@
 # PsykeVerse — memoria operativa
 
-FORMAT: bot-first, stato consolidato; aggiornato 2026-12-11. Leggere prima di ogni operazione, poi aprire soltanto i sorgenti necessari al compito.
+FORMAT: bot-first, stato consolidato; aggiornato 2026-12-28. Leggere prima di ogni operazione, poi aprire soltanto i sorgenti necessari al compito.
 
 ## Stato attuale
 Sito statico Angular personale, responsive, interfaccia IT/EN. Blog aggiornato: sorgenti Markdown/HTML in content/blog/articles/ ricorsivo, draft/trash esclusi, front matter YAML published + data/ora/fuso, output articoli HTML e indice tecnico JSON generato. Testi personali conservati nel dizionario IT. Tabler 3.56.0 installato e incluso nella build (vecchio blocco download RISOLTO dall’installazione utente).
@@ -359,3 +359,16 @@ PASS build production senza warning (594.68kB iniziali /124.16kB, collection laz
 ## 2026-12-27 — barra avanzamento nel lettore
 Richiesta: sottile barra riempimento che avanza con pagine, in basso soprafooter. Aggiunto readingProgress computed da page/pageCount: 0% prima pagina,100% ultima,100% se unica pagina. Template div.reader-progress roleprogressbar con labelreader.progress IT/EN, aria-valuenow/min/max e aria-valuetext paginaXdiY, span riempimento scaleX. CSS reader barra3px flex-shrink0 prima del footer, token reader-border/accent per tutti temi incluse pagine naturali, transizione450ms ease solo riempimento (pagine restano istantanee), disabled via prefers-reduced-motion. Cataloghi e tipi generati aggiornati; README aggiornato.
 PASS build production senza warning (595.02kB /124.34kB), check e git diff --check; e2e indice/reader realeChrome2/2 desktop/mobile esteso: progressbar0 iniziale, altezza3px immediatamente soprafooter, incremento dopo salto capitolo, diminuzione precedente/ripristino successiva, transizione0s con reducedMotion. Include regressione font/Bionic e indice normale; suite e2e completa e Node non ripetute. Nessuna modifica Git/deploy/editoriale; prompt salvato in PROMPTS locale.
+
+## 2026-12-28 — prerendering con Angular SSR
+Richiesta: Angular SSR per prerendering, automatico per ogni route a ogni build. Aggiunti @angular/platform-server 21.2.9 e @angular/ssr 21.2.30; range del framework portati a ^21.2.9 (npm altrimenti risolveva un router più nuovo incompatibile). Framework installato invariato. SUPERA le note precedenti su shell articoli vuote e fallback index.html.
+- angular.json SOLO configurazione production: server src/main.server.ts, outputMode static. npm start resta CSR (gli e2e simulano le fetch, non spostare SSR in development).
+- src/app/app.config.ts provider condivisi + provideClientHydration(withEventReplay); app.config.server.ts; app.routes.server.ts ricava raccolte da SOURCES, hobby/:id da hobbies.json, blog/:slug da blog/index.json; ** Client. Nuova route statica: aggiungerla qui (se è in sitemap e manca, la build fallisce).
+- scripts/prerender.mjs: flattenPages (percorso/index.html -> percorso.html per URL senza slash su Cloudflare, canonical per pagina, index.csr.html -> 404.html con stato 404), prerenderArticles (metadati/JSON-LD), checkSitemapPages.
+- ContentService.asset: TransferState per file locali, consumato alla prima lettura. Cataloghi i18n NON trasferiti: restano fetch, aggiornabili senza ricompilare.
+- src/app/data/route-state.ts: primo stato route sincrono, successivi con auditTime(0); necessario per idratare la stessa vista. PendingTasks in blog/hobby perché l'app è zoneless.
+- API browser protette con isPlatformBrowser. HTML statico in italiano, articoli nella propria lingua; preferenze applicate nel browser. ?mode=list/random parte dall'HTML della scelta modalità.
+- AppComponent: home iniziale dal percorso; il NavigationEnd iniziale non chiude più menu/tema aperti nel frattempo (regressione trovata da e2e e corretta).
+Verifiche: build 18 pagine, 37/37 Node, check, tsc; idratazione reale Chromium su 24 casi (12 URL x it/en) senza errori né ricostruzione del titolo; articolo leggibile senza JS. E2E: fallimenti PREESISTENTI in HEAD verificati su copia: 109, 587, 685 (desktop/mobile), 149 e 388 mobile; 755 instabile anche in HEAD (8/16). Cloudflare reale NON verificato.
+Ambiente ARM: @rollup/rollup-linux-arm64-gnu 4.68.7 è installato fuori dal lock; npm install/ci lo rimuove e ng serve si ferma: ripristinare con npm install --no-save @rollup/rollup-linux-arm64-gnu@4.68.7. Chromium in Playwright richiede --disable-gpu --disable-software-rasterizer senza --enable-unsafe-swiftshader.
+sitemap.xml committata cita 2026-12-23-lato-umano-ganondorf, ma il sorgente non è nel repository: ogni build locale lo toglie. File lasciato come in HEAD.

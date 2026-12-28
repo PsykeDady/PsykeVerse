@@ -1,6 +1,7 @@
 import { isPostVisible, ScheduledPostError } from './publication';
 import { parseHobbies, type HobbyCategory } from './hobbies';
-import { Injectable } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import { Injectable, PLATFORM_ID, TransferState, inject, makeStateKey } from '@angular/core';
 import { SOURCES } from './sources';
 export type { Entry } from './normalize';
 import { Entry, normalizeEntries } from './normalize';
@@ -34,6 +35,26 @@ export async function fetchJson(url: string, signal?: AbortSignal): Promise<unkn
 @Injectable({ providedIn: 'root' })
 export class ContentService {
   private cache = new Map<string, Entry[]>();
+  private readonly transfer = inject(TransferState);
+  private readonly server = isPlatformServer(inject(PLATFORM_ID));
+
+  // Legge un file del sito. Quelli già usati dal prerendering viaggiano nella
+  // pagina: la prima lettura nel browser li riusa, le successive fanno fetch.
+  private async asset(path: string, signal: AbortSignal): Promise<string> {
+    const key = makeStateKey<string>('asset:' + path);
+    const transferred = this.transfer.get(key, null);
+    if (transferred !== null && !this.server) {
+      this.transfer.remove(key);
+      return transferred;
+    }
+    const response = await fetch(path, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+    });
+    if (!response.ok) throw new Error(`Risposta HTTP ${response.status}`);
+    const text = await response.text();
+    if (this.server) this.transfer.set(key, text);
+    return text;
+  }
 
   async collection(id: string, signal: AbortSignal): Promise<Entry[]> {
     const source = SOURCES[id];
@@ -49,7 +70,7 @@ export class ContentService {
   }
 
   async posts(signal: AbortSignal): Promise<Post[]> {
-    const result = await fetchJson('blog/index.json', signal);
+    const result = JSON.parse(await this.asset('blog/index.json', signal));
     if (!Array.isArray(result)) throw new Error('Indice blog non valido');
     return result;
   }
@@ -60,19 +81,15 @@ export class ContentService {
     const meta = posts.find((post) => post.slug === slug);
     if (!meta) throw new Error('Articolo non trovato');
     if (!isPostVisible(meta)) throw new ScheduledPostError(meta.date);
-    const response = await fetch(`blog/content/${slug}.html`, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
-    });
-    if (!response.ok) throw new Error(`Risposta HTTP ${response.status}`);
-    return { ...meta, html: await response.text() };
+    return { ...meta, html: await this.asset(`blog/content/${slug}.html`, signal) };
   }
 
   async hobbies(signal: AbortSignal): Promise<HobbyCategory[]> {
-    return parseHobbies(await fetchJson('data/hobbies.json', signal));
+    return parseHobbies(JSON.parse(await this.asset('data/hobbies.json', signal)));
   }
 
   async projects(signal: AbortSignal): Promise<Projects> {
-    const p = (await fetchJson('data/projects.json', signal)) as Projects;
+    const p = JSON.parse(await this.asset('data/projects.json', signal)) as Projects;
     if (
       !/^https:\/\/github\.com\/[a-zA-Z0-9-]+\/?$/.test(p.baseUrl) ||
       !Array.isArray(p.names) ||

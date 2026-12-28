@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 export const THEMES = [
   { id: 'solarized', nameKey: 'theme.solarized', mode: 'light' },
   { id: 'snow-storm', nameKey: 'theme.snow-storm', mode: 'light' },
@@ -15,9 +16,13 @@ export class ThemeService {
   readonly themes = THEMES;
   readonly current = signal<ThemeId>('polar-night');
   readonly automatic = signal(true);
-  private media = matchMedia('(prefers-color-scheme: dark)');
+  private readonly media = isPlatformBrowser(inject(PLATFORM_ID))
+    ? matchMedia('(prefers-color-scheme: dark)')
+    : null;
 
   constructor() {
+    // Nel prerendering il tema resta da scegliere: lo applica theme-init.js.
+    if (!this.media) return;
     let saved: string | null = null;
     try {
       saved = localStorage.getItem('psykeverse-theme');
@@ -53,7 +58,7 @@ export class ThemeService {
   }
 
   private followSystem() {
-    this.apply(this.media.matches ? 'polar-night' : 'solarized');
+    this.apply(this.media?.matches ? 'polar-night' : 'solarized');
   }
 
   private apply(id: ThemeId) {

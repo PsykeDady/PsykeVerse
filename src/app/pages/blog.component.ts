@@ -2,11 +2,14 @@ import { BlogOutlineComponent } from './blog-outline.component';
 import { collectArticleHeadings, type ArticleHeading } from './article-outline';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   afterRenderEffect,
   DestroyRef,
   ElementRef,
+  PLATFORM_ID,
+  PendingTasks,
   computed,
   effect,
   inject,
@@ -16,7 +19,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { combineLatest, auditTime } from 'rxjs';
+import { routeState } from '../data/route-state';
 import { ContentService, Post } from '../data/content.service';
 import { ReadingModeComponent } from './reading-mode.component';
 import {
@@ -38,6 +41,7 @@ export class BlogComponent {
   readonly i18n = inject(I18nService);
   readonly section = getSection('blog');
   private content = inject(ContentService);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private abort?: AbortController;
   private indexLoaded = false;
   private publicationTimer?: ReturnType<typeof setTimeout>;
@@ -81,19 +85,24 @@ export class BlogComponent {
       }
     });
     const listeners = new AbortController();
-    document.addEventListener('visibilitychange', () => this.refreshClock(), {
-      signal: listeners.signal,
-    });
-    window.addEventListener('focus', () => this.refreshClock(), { signal: listeners.signal });
+    if (this.browser) {
+      document.addEventListener('visibilitychange', () => this.refreshClock(), {
+        signal: listeners.signal,
+      });
+      window.addEventListener('focus', () => this.refreshClock(), { signal: listeners.signal });
+    }
     inject(DestroyRef).onDestroy(() => {
       this.abort?.abort();
       listeners.abort();
       clearTimeout(this.publicationTimer);
     });
     const route = inject(ActivatedRoute);
-    combineLatest([route.paramMap, route.queryParamMap])
-      .pipe(auditTime(0), takeUntilDestroyed())
-      .subscribe(([params, query]) => void this.load(params.get('slug') ?? '', query.get('mode')));
+    const pending = inject(PendingTasks);
+    routeState(route)
+      .pipe(takeUntilDestroyed())
+      .subscribe(([params, query]) =>
+        pending.run(() => this.load(params.get('slug') ?? '', query.get('mode'))),
+      );
   }
 
   async load(slug = this.slug, requestedMode: string | null = this.mode()) {
@@ -133,6 +142,8 @@ export class BlogComponent {
         if (!abort.signal.aborted) {
           this.post.set(article);
           this.i18n.setArticleTitle(article.title);
+          // L'HTML statico usa la lingua dell'articolo; nel browser decide l'utente.
+          if (!this.browser) this.i18n.setLanguage(article.language ?? 'it_IT');
         }
       }
     } catch (error) {
@@ -190,6 +201,7 @@ export class BlogComponent {
 
   private scheduleClock() {
     clearTimeout(this.publicationTimer);
+    if (!this.browser) return;
     const pending = this.scheduledDate();
     const delay = nextPublicationDelay(
       pending ? [...this.allPosts(), { date: pending }] : this.allPosts(),

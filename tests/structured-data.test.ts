@@ -15,7 +15,12 @@ import {
   buildHomeStructuredData,
   serializeJsonLd,
 } from '../src/app/data/structured-data.ts';
-import { renderArticleShell, prerenderArticles } from '../scripts/prerender.mjs';
+import {
+  checkSitemapPages,
+  flattenPages,
+  prerenderArticles,
+  renderArticleShell,
+} from '../scripts/prerender.mjs';
 import { buildSitemap } from '../scripts/seo.mjs';
 
 const post = {
@@ -172,13 +177,19 @@ test('serializeJsonLd neutralizza chiusura script e separatori di riga', () => {
   assert.deepEqual(JSON.parse(serialized), { text: '</script>&\u2028' });
 });
 
-test('prerender genera solo le shell presenti nell’indice pubblicato', async () => {
+test('prerender: pagine per route, metadati articolo, 404 e controllo sitemap', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'psykeverse-prerender-'));
   try {
     await mkdir(path.join(root, 'i18n'), { recursive: true });
     await mkdir(path.join(root, 'blog', 'content'), { recursive: true });
     const shell = `<!doctype html><html><head><title>Home · PsykeVerse</title><meta name="description" content="Home" /><link rel="canonical" href="https://psykeverse.pages.dev/" /><script type="application/ld+json" id="structured-data">{}</script></head><body></body></html>`;
     await writeFile(path.join(root, 'index.html'), shell);
+    await writeFile(path.join(root, 'index.csr.html'), shell);
+    const routes = ['/', '/blog', '/blog/hello-world', '/blog/english'];
+    for (const route of routes.slice(1)) {
+      await mkdir(path.join(root, route), { recursive: true });
+      await writeFile(path.join(root, route, 'index.html'), shell);
+    }
     await writeFile(
       path.join(root, 'i18n', 'it_IT.json'),
       JSON.stringify({
@@ -199,12 +210,25 @@ test('prerender genera solo le shell presenti nell’indice pubblicato', async (
     );
     await writeFile(path.join(root, 'blog', 'draft.html'), 'bozza');
 
+    assert.equal(await flattenPages(root, routes), 4);
+    await access(path.join(root, '404.html'));
+    await assert.rejects(access(path.join(root, 'blog', 'english')));
+    const blog = await readFile(path.join(root, 'blog.html'), 'utf8');
+    assert.ok(blog.includes('href="' + SITE_URL + '/blog"'));
+
     assert.equal(await prerenderArticles(root), 2);
     const italian = await readFile(path.join(root, 'blog', 'hello-world.html'), 'utf8');
     const english = await readFile(path.join(root, 'blog', 'english.html'), 'utf8');
     assert.ok(italian.includes('Descrizione SEO del sito'));
     assert.ok(english.includes('English SEO description'));
     await assert.rejects(access(path.join(root, 'blog', 'draft.html')));
+
+    const sitemap = (posts: { slug: string }[]) =>
+      writeFile(path.join(root, 'sitemap.xml'), buildSitemap({ posts }));
+    await sitemap([{ slug: 'hello-world' }]);
+    await checkSitemapPages(root);
+    await sitemap([{ slug: 'mancante' }]);
+    await assert.rejects(checkSitemapPages(root), /blog\/mancante/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

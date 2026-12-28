@@ -5,7 +5,7 @@ import { I18nService } from '../i18n/i18n.service';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { combineLatest, auditTime } from 'rxjs';
+import { routeState } from '../data/route-state';
 import { ContentService, Entry } from '../data/content.service';
 import { SECTIONS } from '../data/sections';
 import { SOURCES } from '../data/sources';
@@ -55,8 +55,8 @@ export class CollectionComponent {
   constructor() {
     const route = inject(ActivatedRoute);
     inject(DestroyRef).onDestroy(() => this.abort?.abort());
-    combineLatest([route.paramMap, route.queryParamMap])
-      .pipe(auditTime(0), takeUntilDestroyed())
+    routeState(route)
+      .pipe(takeUntilDestroyed())
       .subscribe(([params, query]) => void this.load(params.get('id') ?? '', query.get('mode')));
   }
 

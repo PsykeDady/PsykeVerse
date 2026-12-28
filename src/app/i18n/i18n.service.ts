@@ -1,4 +1,5 @@
-import { Injectable, effect, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { translate, detectLanguage } from './translate';
 import type { TranslationParams } from './translate';
 import { LANGUAGE_TAGS } from './translations';
@@ -6,6 +7,8 @@ import type { Catalogs, Language, TranslationKey } from './translations';
 import { loadCatalogs } from './catalog-loader';
 @Injectable({ providedIn: 'root' })
 export class I18nService {
+  private readonly document = inject(DOCUMENT);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   readonly language = signal<Language>('it_IT');
   private readonly catalogs = signal<Catalogs | null>(null);
   private readonly pageTitle = signal<{ key: TranslationKey } | { text: string }>({
@@ -13,22 +16,26 @@ export class I18nService {
   });
 
   constructor() {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem('psykeverse-language');
-    } catch {}
-    this.language.set(detectLanguage(saved, navigator.language));
+    // Il prerendering parte dall'italiano: le preferenze esistono solo nel browser.
+    if (this.browser) {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('psykeverse-language');
+      } catch {}
+      this.language.set(detectLanguage(saved, navigator.language));
+    }
     effect(() => {
       if (!this.catalogs()) return;
       const language = this.language();
       const page = this.pageTitle();
-      document.documentElement.lang = LANGUAGE_TAGS[language];
-      document.title = this.t('meta.title', {
+      this.document.documentElement.lang = LANGUAGE_TAGS[language];
+      this.document.title = this.t('meta.title', {
         title: 'key' in page ? this.t(page.key) : page.text,
       });
-      document
+      this.document
         .querySelector('meta[name="description"]')
         ?.setAttribute('content', this.t('meta.description'));
+      if (!this.browser) return;
       try {
         localStorage.setItem('psykeverse-language', language);
       } catch {}
