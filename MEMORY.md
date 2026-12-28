@@ -387,3 +387,9 @@ Verifiche (copia fuori dal repository, senza Ganondorf): build 22 pagine, 38/38 
 Sitemap live verificata: 200 application/xml, 18 URL; curl -I mostra solo le intestazioni.
 2026-12-23-lato-umano-ganondorf: NON pronto, da NON committare; data passata voluta per l'anteprima locale. npm start/build lo reinserisce in public/sitemap.xml: escluderlo prima del commit. Usare git add con percorsi espliciti.
 node_modules locale era senza @angular/ssr e platform-server: serve npm install prima di npm run build. Per copie del repo non usare rsync --exclude dist (svuota i pacchetti).
+
+## 2026-12-28 — scoperta del blog inglese (completata)
+Un'AI trovava /blog/list ma non /blog/list/en: compariva solo in sitemap. Scelta utente: pulsante lingua INVARIATO (button JS, non link).
+- hreflang it/en nell'head di /blog/list, /blog/list/it, /blog/list/en, aggiunti da flattenPages in scripts/prerender.mjs (blogLists/isBlogList in list-paths.ts).
+- In fondo alla lista link visibile .blog-other-language verso l'altra lingua (chiave blog.otherLanguage, testo nella lingua di destinazione), solo se quella lingua ha articoli visibili. È un href normale, NON routerLink: tra /it e /en il router riusa il componente e la lingua non cambierebbe.
+Verifiche in copia senza Ganondorf: build 22 pagine, 38/38 Node, check, tsc; Chrome su build statica desktop/mobile/senza JS senza errori né overflow. E2E: 8 FAIL già presenti in HEAD (test 110, 588, badge Nuovo desktop/mobile; 150 e 389 mobile); test liste corretto (attesa prematura) e ripetuto 10 volte. Dopo il deploy riprovare con la stessa AI.

@@ -132,6 +132,15 @@
           <p class="empty-state">{{ 'blog.emptyLanguage' | t }}</p>
         }
       </div>
+      @if (otherList(); as other) {
+        <!-- Link normale: ricarica la pagina, così la lingua segue l'indirizzo. -->
+        <a
+          class="text-link blog-other-language"
+          [href]="other.path"
+          [attr.hreflang]="other.lang"
+          [attr.lang]="other.lang"
+        >{{ 'blog.otherLanguage' | t }}</a>
+      }
       <p class="data-note">{{ 'blog.note' | t }}</p>
     }
   }

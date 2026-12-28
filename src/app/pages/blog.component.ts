@@ -30,7 +30,7 @@ import {
   nextPublicationDelay,
   ScheduledPostError,
 } from '../data/publication';
-import { listLanguage, listPath } from '../data/list-paths';
+import { blogLists, listLanguage, listPath } from '../data/list-paths';
 import { getSection } from '../data/sections';
 import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/reading-mode';
 @Component({
@@ -57,6 +57,15 @@ export class BlogComponent {
     newestPostsFirst(availablePosts(this.allPosts(), this.now(), this.i18n.language())),
   );
   readonly listLink = listPath('blog')!;
+  // Collegamento visibile alla lista nell'altra lingua, se contiene articoli.
+  readonly otherList = computed(
+    () =>
+      blogLists().find(
+        ({ language }) =>
+          language !== this.i18n.language() &&
+          availablePosts(this.allPosts(), this.now(), language).length > 0,
+      ) ?? null,
+  );
   readonly latestSlug = computed(() => this.posts()[0]?.slug ?? null);
   readonly post = signal<Post | null>(null);
   readonly loading = signal(true);

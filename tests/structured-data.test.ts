@@ -217,6 +217,7 @@ test('prerender: pagine per route, metadati articolo, 404 e controllo sitemap', 
     await assert.rejects(access(path.join(root, 'blog', 'english')));
     const blog = await readFile(path.join(root, 'blog.html'), 'utf8');
     assert.ok(blog.includes('href="' + SITE_URL + '/blog"'));
+    assert.doesNotMatch(blog, /hreflang/);
 
     assert.equal(await prerenderArticles(root), 2);
     const italian = await readFile(path.join(root, 'blog', 'hello-world.html'), 'utf8');
@@ -230,7 +231,13 @@ test('prerender: pagine per route, metadati articolo, 404 e controllo sitemap', 
       ['list/en', 'en'],
     ]) {
       const list = await readFile(path.join(root, 'blog', page + '.html'), 'utf8');
-      assert.ok(list.includes('href="' + SITE_URL + '/blog/list/' + canonical + '"'));
+      assert.ok(
+        list.includes('rel="canonical" href="' + SITE_URL + '/blog/list/' + canonical + '"'),
+      );
+      for (const lang of ['it', 'en'])
+        assert.ok(
+          list.includes('hreflang="' + lang + '" href="' + SITE_URL + '/blog/list/' + lang + '"'),
+        );
     }
     const scheduled = await readFile(path.join(root, 'blog', 'futuro.html'), 'utf8');
     assert.doesNotMatch(scheduled, /Segreto/);

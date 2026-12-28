@@ -27,6 +27,19 @@ export function canonicalPath(path: string): string {
   return path === LIST_PATHS['blog'] ? path + '/it' : path;
 }
 
+// Le liste del blog nelle altre lingue, per link visibili e hreflang.
+export function blogLists(): { lang: string; language: Language; path: string }[] {
+  return Object.entries(LIST_LANGUAGES).map(([lang, language]) => ({
+    lang,
+    language,
+    path: LIST_PATHS['blog'] + '/' + lang,
+  }));
+}
+
+export function isBlogList(path: string): boolean {
+  return path === LIST_PATHS['blog'] || blogLists().some((list) => list.path === path);
+}
+
 export function listLanguage(lang: string | null | undefined): Language | null {
   return (lang && LIST_LANGUAGES[lang]) || null;
 }

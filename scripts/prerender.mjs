@@ -1,7 +1,7 @@
 import { access, readFile, readdir, rename, rmdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { canonicalPath, listPath } from '../src/app/data/list-paths.ts';
+import { blogLists, canonicalPath, isBlogList, listPath } from '../src/app/data/list-paths.ts';
 import { isPostVisible } from '../src/app/data/publication.ts';
 import {
   SITE_URL,
@@ -21,6 +21,17 @@ const escapeHtml = (value) =>
 
 const CANONICAL = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/;
 const canonicalLink = (url) => '<link rel="canonical" href="' + escapeHtml(url) + '" />';
+
+// Le liste del blog dichiarano ai motori di ricerca le versioni in ogni lingua.
+const alternateLinks = (route, base) =>
+  isBlogList(route)
+    ? blogLists()
+        .map(
+          ({ lang, path }) =>
+            '<link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(base + path) + '" />',
+        )
+        .join('')
+    : '';
 
 function replaceRequired(source, pattern, replacement, label) {
   if (!pattern.test(source)) throw new Error('Shell senza ' + label);
@@ -80,6 +91,7 @@ export function renderArticleShell(
 // finale, diverso da canonical e sitemap. percorso.html conserva gli URL del sito.
 export async function flattenPages(outputDirectory, routes, siteUrl = SITE_URL) {
   // I percorsi più profondi per primi, così le cartelle svuotate si possono rimuovere.
+  const base = normalizeSiteUrl(siteUrl);
   const nested = routes
     .filter((route) => route !== '/')
     .sort((a, b) => b.split('/').length - a.split('/').length);
@@ -91,7 +103,7 @@ export async function flattenPages(outputDirectory, routes, siteUrl = SITE_URL) 
     const html = replaceRequired(
       await readFile(page, 'utf8'),
       CANONICAL,
-      () => canonicalLink(normalizeSiteUrl(siteUrl) + canonicalPath(route)),
+      () => canonicalLink(base + canonicalPath(route)) + alternateLinks(route, base),
       'link canonical',
     );
     await writeFile(page, html);

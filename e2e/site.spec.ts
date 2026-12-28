@@ -697,6 +697,13 @@ test('liste: pagine proprie, vecchi link e lingua dell’indirizzo', async ({ pa
   await page.getByRole('button', { name: TRANSLATIONS.en['language.switch'] }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'it-IT');
   await expect(page).toHaveURL(/\/blog\/list$/);
+  await page.getByRole('link', { name: TRANSLATIONS.it['blog.otherLanguage'] }).click();
+  await expect(page).toHaveURL(/\/blog\/list\/en$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB');
+  await page.getByRole('link', { name: TRANSLATIONS.en['blog.otherLanguage'] }).click();
+  await expect(page).toHaveURL(/\/blog\/list\/it$/);
+  // La lingua iniziale dell'HTML è già it-IT: attende la lista resa dall'app.
+  await expect(page.getByRole('link', { name: TRANSLATIONS.it['blog.otherLanguage'] })).toBeVisible();
   await page.goto('/blog/list/fr');
   await expect(page.locator('.blog-list')).toHaveCount(0);
   await expect(page).toHaveTitle(TRANSLATIONS.it['meta.notFound'] + ' · PsykeVerse');
