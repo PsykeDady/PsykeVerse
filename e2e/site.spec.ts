@@ -985,6 +985,8 @@ test('editor locale: stati, bozza incompleta e apertura per file', async ({ page
   await expect(page.locator('.blog-card')).toHaveCount(5);
   await expect(page.locator('.ti-pencil')).toHaveCount(2);
   await expect(page.locator('.ti-trash')).toHaveCount(1);
+  await expect(page.locator('.blog-card .ti-clock')).toHaveCount(1);
+  await expect(page.locator('.editor-badge-scheduled')).toHaveCount(1);
   await expect(page.locator('.editor-badge-draft')).toHaveCount(2);
   await expect(page.locator('.editor-badge-trash')).toHaveCount(1);
   await expect(page.locator('.blog-badge-latest')).toHaveCount(1);

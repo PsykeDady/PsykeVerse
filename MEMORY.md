@@ -434,3 +434,11 @@ PASS: build 24 pagine, 41/41 Node, check, e2e privacy 2/2 e dashboard 2/2; sulla
 
 ### Aggiornamento: X e stati dell'avviso (definitivo)
 Regola scelta dall'utente per localStorage privacy_informative, SUPERA le note sopra su quando viene scritto: assente = l'avviso compare e il valore diventa true al caricamento della home; true = nascosto; false = forzatura, sempre visibile finché non si preme la X; la X (ti-x) scrive sempre true. Scartati pagehide e pulsante di ripristino in /privacy. Logica nel costruttore di HomeComponent; theme-init.js nasconde prima del rendering. Lecito perché l'avviso non raccoglie consensi; link permanente nel footer.
+
+## 2026-12-29 — articoli futuri raggiungibili (deciso: resta così)
+Verificato online su 2030-01-01-articolo-troppo-futuro: la pagina /blog/{slug} mostra solo avviso e data; sitemap e liste lo escludono; ma blog/index.json contiene titolo e riassunto e blog/content/{slug}.html il testo intero. È la scelta voluta (uscita automatica senza nuove build), non un errore della build. Inoltre il repository GitHub è PUBBLICO: sorgenti di futuri, published:false (Ganondorf) e trash sono leggibili lì.
+Proposto: escludere i futuri dalla build + build pianificata giornaliera nella Action (cambia la scelta "nessuna build pianificata"); repository privato se i testi devono essere davvero riservati.
+DECISIONE utente: il meccanismo è voluto e va bene così. Non riproporre build pianificate né esclusione dei futuri.
+
+## 2026-12-29 — orologio sui programmati nell'editor (completata)
+In /blog/editor gli articoli published:true con data futura hanno ti-clock blu (colore nel componente), ed etichetta Scheduled in basso come Draft/Trash (editor.badge.scheduled). published:false con data futura resta bozza (matita).

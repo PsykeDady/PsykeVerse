@@ -228,6 +228,7 @@ export const TRANSLATION_KEYS = [
   "editor.metadataError",
   "editor.missing",
   "editor.all",
+  "editor.badge.scheduled",
   "editor.badge.draft",
   "editor.badge.trash",
   "privacy.title",

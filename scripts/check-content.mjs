@@ -69,6 +69,7 @@ for (const icon of [
   'pencil',
   'trash',
   'x',
+  'clock',
 ])
   iconNames.add(icon);
 const iconCss = await read('node_modules/@tabler/icons-webfont/dist/tabler-icons.css');

@@ -134,7 +134,7 @@ Qui puoi scrivere in **Markdown**, con *corsivo*, `codice inline` e tag HTML.
 
 ### Editor locale: `/blog/editor`
 
-Con `npm start` la pagina `http://127.0.0.1:4200/blog/editor` ha lo stesso layout della lista del blog, nella lingua scelta e in ordine di data, ma mostra **tutti** gli articoli. Le bozze (`draft/` oppure `published: false`) hanno una matita gialla e l’etichetta **Draft**, quelli in `trash/` un cestino rosso e l’etichetta **Trash**. I programmati si riconoscono dalla data futura. Ogni articolo si apre con lo stesso aspetto del blog e la pagina si aggiorna al salvataggio. Se i metadati sono incompleti il testo si vede comunque, con l’indicazione di cosa manca.
+Con `npm start` la pagina `http://127.0.0.1:4200/blog/editor` ha lo stesso layout della lista del blog, nella lingua scelta e in ordine di data, ma mostra **tutti** gli articoli. Le bozze (`draft/` oppure `published: false`) hanno una matita gialla e l’etichetta **Draft**, quelli in `trash/` un cestino rosso e l’etichetta **Trash**. I programmati (`published: true` con data futura) hanno un orologio blu e l’etichetta **Scheduled**. Ogni articolo si apre con lo stesso aspetto del blog e la pagina si aggiorna al salvataggio. Se i metadati sono incompleti il testo si vede comunque, con l’indicazione di cosa manca.
 
 La pagina **non esiste nel sito pubblicato**: solo la configurazione `development` di `angular.json` aggiunge la route e legge `.blog-editor/`, cartella generata, ignorata da Git ed esterna a `public/`. `npm run build` si interrompe se trova tracce dell’editor nell’output. Lo slug `editor` è riservato.
 

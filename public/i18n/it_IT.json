@@ -227,6 +227,7 @@
   "editor.metadataError": "Metadati da sistemare:",
   "editor.missing": "Articolo non trovato: forse il file è stato spostato.",
   "editor.all": "Tutti gli articoli",
+  "editor.badge.scheduled": "Scheduled",
   "editor.badge.draft": "Draft",
   "editor.badge.trash": "Trash",
   "privacy.title": "Privacy",

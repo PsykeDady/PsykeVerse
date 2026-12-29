@@ -227,6 +227,7 @@
   "editor.metadataError": "Metadata to fix:",
   "editor.missing": "Article not found: the file may have been moved.",
   "editor.all": "All articles",
+  "editor.badge.scheduled": "Scheduled",
   "editor.badge.draft": "Draft",
   "editor.badge.trash": "Trash",
   "privacy.title": "Privacy",
