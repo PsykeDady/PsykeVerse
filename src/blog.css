@@ -236,6 +236,10 @@
 
 /* === 06. Lista articoli e copertine === */
 
+.blog-other-language {
+  margin-top: 2rem;
+}
+
 .blog-list {
   display: grid;
   gap: 1.5rem;

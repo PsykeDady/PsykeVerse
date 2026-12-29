@@ -1,14 +1,16 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, Location, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { translate, detectLanguage } from './translate';
 import type { TranslationParams } from './translate';
 import { LANGUAGE_TAGS } from './translations';
 import type { Catalogs, Language, TranslationKey } from './translations';
 import { loadCatalogs } from './catalog-loader';
+import { listLanguageFromPath } from '../data/list-paths';
 @Injectable({ providedIn: 'root' })
 export class I18nService {
   private readonly document = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly location = inject(Location);
   readonly language = signal<Language>('it_IT');
   private readonly catalogs = signal<Catalogs | null>(null);
   private readonly pageTitle = signal<{ key: TranslationKey } | { text: string }>({
@@ -22,7 +24,9 @@ export class I18nService {
       try {
         saved = localStorage.getItem('psykeverse-language');
       } catch {}
-      this.language.set(detectLanguage(saved, navigator.language));
+      // /blog/list/{lang} chiede esplicitamente una lingua.
+      const listed = listLanguageFromPath(this.location.path());
+      this.language.set(listed ?? detectLanguage(saved, navigator.language));
     }
     effect(() => {
       if (!this.catalogs()) return;

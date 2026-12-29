@@ -2,8 +2,7 @@
   <div class="blog-topbar">
     <a
       class="breadcrumb"
-      [routerLink]="slug || post() ? '/blog' : '/'"
-      [queryParams]="slug || post() ? { mode: 'list' } : null"
+      [routerLink]="slug || post() ? listLink : '/'"
     >PsykeVerse / {{ section.titleKey | t }}</a>
     @if (post()) {
       <button #readerButton type="button" class="reader-open" (click)="openReader()">
@@ -30,7 +29,7 @@
           <strong>{{ 'collection.random' | t }}</strong>
           <span>{{ 'blog.randomDescription' | t }}</span>
         </a>
-        <a class="mode-choice" routerLink="/blog" [queryParams]="{ mode: 'list' }">
+        <a class="mode-choice" [routerLink]="listLink">
           <i class="ti ti-list" aria-hidden="true"></i>
           <strong>{{ 'collection.list' | t }}</strong>
           <span>{{ 'blog.listDescription' | t }}</span>
@@ -45,7 +44,7 @@
         <h1>{{ 'blog.errorTitle' | t }}</h1>
         <p>{{ 'blog.error' | t }}</p>
         <button class="primary-button" (click)="load()">{{ 'common.retry' | t }}</button>
-        <a routerLink="/blog" [queryParams]="{ mode: 'list' }">{{ 'blog.back' | t }}</a>
+        <a [routerLink]="listLink">{{ 'blog.back' | t }}</a>
       </div>
     } @else if (scheduledDate(); as date) {
       <div class="empty-state" role="status">
@@ -86,7 +85,7 @@
         </div>
         <a class="text-link blog-permalink" [routerLink]="['/blog', article.slug]">{{ 'blog.permalink' | t }}</a>
       }
-      <a class="text-link blog-all" routerLink="/blog" [queryParams]="{ mode: 'list' }">{{ 'blog.all' | t }}</a>
+      <a class="text-link blog-all" [routerLink]="listLink">{{ 'blog.all' | t }}</a>
     } @else if (mode() === 'random') {
       <p class="empty-state">{{ 'blog.empty' | t }}</p>
     } @else {
@@ -133,6 +132,15 @@
           <p class="empty-state">{{ 'blog.emptyLanguage' | t }}</p>
         }
       </div>
+      @if (otherList(); as other) {
+        <!-- Link normale: ricarica la pagina, così la lingua segue l'indirizzo. -->
+        <a
+          class="text-link blog-other-language"
+          [href]="other.path"
+          [attr.hreflang]="other.lang"
+          [attr.lang]="other.lang"
+        >{{ 'blog.otherLanguage' | t }}</a>
+      }
       <p class="data-note">{{ 'blog.note' | t }}</p>
     }
   }

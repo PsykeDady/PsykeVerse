@@ -2,7 +2,7 @@ import { BlogOutlineComponent } from './blog-outline.component';
 import { collectArticleHeadings, type ArticleHeading } from './article-outline';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
-import { isPlatformBrowser } from '@angular/common';
+import { Location, isPlatformBrowser } from '@angular/common';
 import {
   Component,
   afterRenderEffect,
@@ -30,6 +30,7 @@ import {
   nextPublicationDelay,
   ScheduledPostError,
 } from '../data/publication';
+import { blogLists, listLanguage, listPath } from '../data/list-paths';
 import { getSection } from '../data/sections';
 import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/reading-mode';
 @Component({
@@ -54,6 +55,16 @@ export class BlogComponent {
   readonly mode = signal<ReadingMode | null>(null);
   readonly posts = computed(() =>
     newestPostsFirst(availablePosts(this.allPosts(), this.now(), this.i18n.language())),
+  );
+  readonly listLink = listPath('blog')!;
+  // Collegamento visibile alla lista nell'altra lingua, se contiene articoli.
+  readonly otherList = computed(
+    () =>
+      blogLists().find(
+        ({ language }) =>
+          language !== this.i18n.language() &&
+          availablePosts(this.allPosts(), this.now(), language).length > 0,
+      ) ?? null,
   );
   readonly latestSlug = computed(() => this.posts()[0]?.slug ?? null);
   readonly post = signal<Post | null>(null);
@@ -98,10 +109,22 @@ export class BlogComponent {
     });
     const route = inject(ActivatedRoute);
     const pending = inject(PendingTasks);
+    const { mode } = route.snapshot.data;
+    const language = listLanguage(route.snapshot.paramMap.get('lang'));
+    if (language && this.browser) {
+      // Se la lingua scelta non è più quella dell'indirizzo, resta /blog/list.
+      const location = inject(Location);
+      effect(() => {
+        if (this.i18n.language() !== language)
+          location.replaceState(this.listLink, '', location.getState());
+      });
+    } else if (language) {
+      this.i18n.setLanguage(language);
+    }
     routeState(route)
       .pipe(takeUntilDestroyed())
       .subscribe(([params, query]) =>
-        pending.run(() => this.load(params.get('slug') ?? '', query.get('mode'))),
+        pending.run(() => this.load(params.get('slug') ?? '', mode ?? query.get('mode'))),
       );
   }
 
@@ -125,11 +148,13 @@ export class BlogComponent {
     this.loading.set(true);
     try {
       if (!slug && !this.indexLoaded) {
+        const snapshot = this.content.hasPostsSnapshot();
         const posts = await this.content.posts(abort.signal);
         if (abort.signal.aborted) return;
         this.allPosts.set(posts);
         this.now.set(Date.now());
         this.indexLoaded = true;
+        if (snapshot) void this.completeIndex(abort.signal);
       }
       const chosen =
         slug ||
@@ -156,6 +181,18 @@ export class BlogComponent {
         this.loading.set(false);
         this.scheduleClock();
       }
+    }
+  }
+
+  // Aggiunge gli articoli programmati, assenti dall'HTML statico, per il timer.
+  private async completeIndex(signal: AbortSignal) {
+    try {
+      const posts = await this.content.posts(signal);
+      if (signal.aborted) return;
+      this.allPosts.set(posts);
+      this.refreshClock();
+    } catch {
+      // La lista statica resta valida anche se questa lettura non riesce.
     }
   }
 

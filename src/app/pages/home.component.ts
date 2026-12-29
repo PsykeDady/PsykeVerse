@@ -3,6 +3,7 @@ import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { listPath } from '../data/list-paths';
 import { SECTIONS } from '../data/sections';
 @Component({
   standalone: true,
@@ -51,8 +52,8 @@ import { SECTIONS } from '../data/sections';
               >
                 <a
                   class="card-main-link"
-                  [routerLink]="section.path"
-                  [queryParams]="{ mode: 'list' }"
+                  [routerLink]="listPath(section.id) ?? section.path"
+                  [queryParams]="listPath(section.id) ? null : { mode: 'list' }"
                   [attr.aria-label]="section.titleKey | t"
                 >
                   <span class="card-top">
@@ -161,4 +162,5 @@ import { SECTIONS } from '../data/sections';
 export class HomeComponent {
   readonly i18n = inject(I18nService);
   readonly sections = SECTIONS;
+  readonly listPath = listPath;
 }

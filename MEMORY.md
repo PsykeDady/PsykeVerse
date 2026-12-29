@@ -376,6 +376,24 @@ sitemap.xml committata cita 2026-12-23-lato-umano-ganondorf, ma il sorgente non 
 ## 2026-12-28 — scroll orizzontale NHexCafe su schermi stretti
 Causa: .entries era grid senza colonne esplicite, quindi un pre lungo allargava la colonna e tutte le schede (637px oltre lo schermo a 390px). Correzione in src/styles.css: grid-template-columns minmax(0, 1fr); il testo va a capo, il codice lungo scorre solo nel proprio blocco. Misurato in Chromium su dati reali a 320/390/600/1280px e nelle altre raccolte: overflow zero.
 
+## 2026-12-28 — liste statiche di blog e progetti (completata)
+Scelta utente: liste su percorso proprio, NESSUNA build pianificata. Percorsi definitivi scelti dall'utente (scartato /blog/lista): /blog/list (lingua del visitatore, usato nei link), /blog/list/{it|en} (stesso componente, lingua fissata), /github/list. Tutte prerenderizzate. /blog/list ha HTML italiano, canonical /blog/list/it e NON è in sitemap; le altre hanno canonical propria e sono in sitemap. SUPERA le note su ?mode=list per blog/github; ?mode=random e scelta su /blog e /github invariati. Raccolte GitHub restano solo runtime con ?mode=list (nessuna copia: techPills 1,1 MB, voci senza pagina propria).
+- src/app/data/list-paths.ts: unica fonte dei percorsi (listPath/indexedListPaths/canonicalPath/listLanguage/listLanguageFromPath), usata da app, seo.mjs, prerender.mjs e blog.mjs (slug list riservato).
+- routes.ts: route con data mode; blog/list/:lang con canMatch (lingua ignota = non trovata); guard redirectList porta ?mode=list alla lista. app.routes.server.ts elenca le nuove route.
+- Lingua: /blog/list/{lang} prevale sulla preferenza salvata e la aggiorna; cambiando lingua l'indirizzo diventa /blog/list con Location.replaceState, senza ricreare il componente.
+- Programmati (published:true, data futura): fuori da sitemap, liste e ng-state; la pagina statica è un avviso senza titolo/riassunto. ContentService.hasPostsSnapshot + BlogComponent.completeIndex rileggono l'indice completo nel browser per il timer. Restano in blog/index.json. HTML statico aggiornato solo alla build successiva.
+- ContentService.projects ora in cache: random e lista progetti sono route diverse.
+Verifiche (copia fuori dal repository, senza Ganondorf): build 22 pagine, 38/38 Node, check, tsc; Chrome reale su build statica: idratazione senza errori né ricostruzione delle card, navigazione senza JS, articolo futuro e bozza di prova. E2E completa: 28 PASS, 8 FAIL, gli stessi di HEAD (110, 588, 705 desktop/mobile; 150 e 389 mobile). 'liste IT/EN' è instabile anche in HEAD. Cloudflare con queste modifiche NON verificato.
+Sitemap live verificata: 200 application/xml, 18 URL; curl -I mostra solo le intestazioni.
+2026-12-23-lato-umano-ganondorf: NON pronto, da NON committare; data passata voluta per l'anteprima locale. npm start/build lo reinserisce in public/sitemap.xml: escluderlo prima del commit. Usare git add con percorsi espliciti.
+node_modules locale era senza @angular/ssr e platform-server: serve npm install prima di npm run build. Per copie del repo non usare rsync --exclude dist (svuota i pacchetti).
+
+## 2026-12-28 — scoperta del blog inglese (completata)
+Un'AI trovava /blog/list ma non /blog/list/en: compariva solo in sitemap. Scelta utente: pulsante lingua INVARIATO (button JS, non link).
+- hreflang it/en nell'head di /blog/list, /blog/list/it, /blog/list/en, aggiunti da flattenPages in scripts/prerender.mjs (blogLists/isBlogList in list-paths.ts).
+- In fondo alla lista link visibile .blog-other-language verso l'altra lingua (chiave blog.otherLanguage, testo nella lingua di destinazione), solo se quella lingua ha articoli visibili. È un href normale, NON routerLink: tra /it e /en il router riusa il componente e la lingua non cambierebbe.
+Verifiche in copia senza Ganondorf: build 22 pagine, 38/38 Node, check, tsc; Chrome su build statica desktop/mobile/senza JS senza errori né overflow. E2E: 8 FAIL già presenti in HEAD (test 110, 588, badge Nuovo desktop/mobile; 150 e 389 mobile); test liste corretto (attesa prematura) e ripetuto 10 volte. Dopo il deploy riprovare con la stessa AI.
+
 ## 2026-12-29 — ripresa memoria
 Riletto MEMORY.md, contesto acquisito; nessuna modifica applicativa. HEAD 9b7ed1e: l'utente ha committato prerendering SSR e correzione dello scroll, poi ha tolto da public/sitemap.xml l'articolo senza sorgente (la nota del 2026-12-28 sulla sitemap è superata). Nessun lavoro in corso.
 
@@ -391,3 +409,6 @@ Difetto PREESISTENTE non corretto: a 1280-1300px l'indice laterale copre il brea
 ### Aggiornamento: stessa lista del blog
 Richiesta utente: layout identico alla lista articoli, matita gialla/etichetta Draft sulle bozze, cestino rosso/etichetta Trash sugli eliminati, ordine unico per data; icone solo dal pacchetto Tabler (ti-pencil, ti-trash), mai disegnate. Tolti gruppi e percorso del file; riusa .blog-card, il CSS del componente contiene solo segni ed etichette. Come nel blog filtra per lingua. published:false fuori da draft/ è trattato come bozza; i programmati non hanno segno, si vede la data futura; senza data in cima. Rosso definito nel componente con light-dark(), i temi non hanno un token rosso.
 PASS: schede larghe e alte come nel blog a 360 e 1300px, chiaro e scuro; build, 39/39 Node, check (34 icone), e2e editor 2/2. Attenzione: se un altro npm start occupa la 4200, i controlli lanciati subito possono leggere chiavi di traduzione non ancora rigenerate.
+
+## 2026-12-29 — merge con le liste statiche (conflitti risolti nei file)
+Pull dell'utente: 47ee57f (editor) contro 5da0c1f e ce1ffb0 del 28 (/blog/list, hreflang), fatti da un'altra copia. Conflitti solo in MEMORY.md, scripts/blog.mjs e src/app/routes.ts: tenuti entrambi i lati (slug riservati sia "editor" sia "list"; editorRoutes prima di blog/list e blog/:slug). git add e commit del merge lasciati all'utente. PASS: build 22 pagine senza tracce dell'editor, 40/40 Node, check.

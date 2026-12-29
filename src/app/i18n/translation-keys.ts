@@ -123,6 +123,7 @@ export const TRANSLATION_KEYS = [
   "blog.eyebrow",
   "blog.read",
   "blog.empty",
+  "blog.otherLanguage",
   "blog.note",
   "notFound.eyebrow",
   "notFound.title",

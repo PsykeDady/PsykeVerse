@@ -1,10 +1,11 @@
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
 import { TRANSLATION_KEYS, type TranslationKey } from '../i18n/translation-keys';
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, PendingTasks, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ContentService, Projects } from '../data/content.service';
+import { listPath } from '../data/list-paths';
 import { getSection } from '../data/sections';
 import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/reading-mode';
 @Component({
@@ -15,6 +16,7 @@ import { pickRandom, resolveReadingMode, type ReadingMode } from '../data/readin
 export class ProjectsComponent {
   readonly i18n = inject(I18nService);
   readonly section = getSection('github');
+  readonly listLink = listPath('github');
   private content = inject(ContentService);
   private abort?: AbortController;
   private loaded = false;
@@ -37,9 +39,12 @@ export class ProjectsComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.abort?.abort());
-    inject(ActivatedRoute)
-      .queryParamMap.pipe(takeUntilDestroyed())
-      .subscribe((params) => void this.load(params.get('mode')));
+    const route = inject(ActivatedRoute);
+    const pending = inject(PendingTasks);
+    const { mode } = route.snapshot.data;
+    route.queryParamMap
+      .pipe(takeUntilDestroyed())
+      .subscribe((params) => pending.run(() => this.load(mode ?? params.get('mode'))));
   }
 
   async load(requestedMode: string | null = this.mode()) {

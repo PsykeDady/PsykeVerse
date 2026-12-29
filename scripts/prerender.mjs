@@ -1,6 +1,8 @@
 import { access, readFile, readdir, rename, rmdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { blogLists, canonicalPath, isBlogList, listPath } from '../src/app/data/list-paths.ts';
+import { isPostVisible } from '../src/app/data/publication.ts';
 import {
   SITE_URL,
   articleUrl,
@@ -19,6 +21,17 @@ const escapeHtml = (value) =>
 
 const CANONICAL = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/;
 const canonicalLink = (url) => '<link rel="canonical" href="' + escapeHtml(url) + '" />';
+
+// Le liste del blog dichiarano ai motori di ricerca le versioni in ogni lingua.
+const alternateLinks = (route, base) =>
+  isBlogList(route)
+    ? blogLists()
+        .map(
+          ({ lang, path }) =>
+            '<link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(base + path) + '" />',
+        )
+        .join('')
+    : '';
 
 function replaceRequired(source, pattern, replacement, label) {
   if (!pattern.test(source)) throw new Error('Shell senza ' + label);
@@ -78,6 +91,7 @@ export function renderArticleShell(
 // finale, diverso da canonical e sitemap. percorso.html conserva gli URL del sito.
 export async function flattenPages(outputDirectory, routes, siteUrl = SITE_URL) {
   // I percorsi più profondi per primi, così le cartelle svuotate si possono rimuovere.
+  const base = normalizeSiteUrl(siteUrl);
   const nested = routes
     .filter((route) => route !== '/')
     .sort((a, b) => b.split('/').length - a.split('/').length);
@@ -89,7 +103,7 @@ export async function flattenPages(outputDirectory, routes, siteUrl = SITE_URL) 
     const html = replaceRequired(
       await readFile(page, 'utf8'),
       CANONICAL,
-      () => canonicalLink(normalizeSiteUrl(siteUrl) + route),
+      () => canonicalLink(base + canonicalPath(route)) + alternateLinks(route, base),
       'link canonical',
     );
     await writeFile(page, html);
@@ -146,8 +160,14 @@ export async function prerenderArticles(
   if (!Array.isArray(posts)) throw new Error('Indice blog non valido per il prerendering');
 
   const blogDirectory = path.join(outputDirectory, 'blog');
-  const generated = new Set();
+  const generated = new Set([path.basename(listPath('blog')) + '.html']);
+  let articles = 0;
   for (const post of posts) {
+    // La pagina di un articolo programmato resta un avviso, senza titolo né riassunto.
+    if (!isPostVisible(post)) {
+      generated.add(post.slug + '.html');
+      continue;
+    }
     const language = post.language ?? 'it_IT';
     const catalog = catalogs[language] ?? catalogs.it_IT;
     const websiteDescription =
@@ -161,13 +181,14 @@ export async function prerenderArticles(
     });
     await writeFile(page, html);
     generated.add(post.slug + '.html');
+    articles++;
   }
 
   for (const entry of await readdir(blogDirectory, { withFileTypes: true })) {
     if (entry.isFile() && entry.name.endsWith('.html') && !generated.has(entry.name))
       await unlink(path.join(blogDirectory, entry.name));
   }
-  return posts.length;
+  return articles;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -22,7 +22,16 @@
     <loc>https://psykeverse.pages.dev/github</loc>
   </url>
   <url>
+    <loc>https://psykeverse.pages.dev/github/list</loc>
+  </url>
+  <url>
     <loc>https://psykeverse.pages.dev/blog</loc>
+  </url>
+  <url>
+    <loc>https://psykeverse.pages.dev/blog/list/it</loc>
+  </url>
+  <url>
+    <loc>https://psykeverse.pages.dev/blog/list/en</loc>
   </url>
   <url>
     <loc>https://psykeverse.pages.dev/hobby</loc>

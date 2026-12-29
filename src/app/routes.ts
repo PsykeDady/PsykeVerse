@@ -1,6 +1,17 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, CanMatchFn, Router, Routes } from '@angular/router';
+import { listLanguage, listPath } from './data/list-paths';
 import { getSection } from './data/sections';
 import { editorRoutes } from './editor/editor.routes';
+
+// I vecchi link ?mode=list portano alla pagina propria della lista.
+const redirectList = (id: string): CanActivateFn => (route) => {
+  if (route.queryParamMap.get('mode') !== 'list') return true;
+  return inject(Router).createUrlTree([listPath(id)]);
+};
+
+// Una lingua sconosciuta mostra la pagina "non trovata".
+const knownLanguage: CanMatchFn = (_, segments) => !!listLanguage(segments.at(-1)?.path);
 
 export const routes: Routes = [
   {
@@ -14,16 +25,34 @@ export const routes: Routes = [
   },
   {
     path: 'github',
+    canActivate: [redirectList('github')],
     data: { titleKey: getSection('github').titleKey },
     loadComponent: () => import('./pages/projects.component').then((m) => m.ProjectsComponent),
   },
   {
+    path: 'github/list',
+    data: { titleKey: getSection('github').titleKey, mode: 'list' },
+    loadComponent: () => import('./pages/projects.component').then((m) => m.ProjectsComponent),
+  },
+  {
     path: 'blog',
+    canActivate: [redirectList('blog')],
     data: { titleKey: getSection('blog').titleKey },
     loadComponent: () => import('./pages/blog.component').then((m) => m.BlogComponent),
   },
   // Vuoto nel sito pubblicato; deve precedere blog/:slug.
   ...editorRoutes,
+  {
+    path: 'blog/list',
+    data: { titleKey: getSection('blog').titleKey, mode: 'list' },
+    loadComponent: () => import('./pages/blog.component').then((m) => m.BlogComponent),
+  },
+  {
+    path: 'blog/list/:lang',
+    canMatch: [knownLanguage],
+    data: { titleKey: getSection('blog').titleKey, mode: 'list' },
+    loadComponent: () => import('./pages/blog.component').then((m) => m.BlogComponent),
+  },
   {
     path: 'blog/:slug',
     data: { titleKey: getSection('blog').titleKey },
