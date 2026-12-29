@@ -3,6 +3,7 @@
 /* La lista usa le schede del blog: qui ci sono solo i segni di bozza e cestino. */
 :host {
   --editor-trash: light-dark(#c62828, #ff6b6b);
+  --editor-scheduled: light-dark(#1565c0, #64b5f6);
 }
 
 .blog-illustration {
@@ -25,6 +26,10 @@
   color: var(--editor-trash);
 }
 
+.editor-mark.ti-clock {
+  color: var(--editor-scheduled);
+}
+
 .editor-badge-draft {
   border-color: var(--yellow);
   background: color-mix(in srgb, var(--yellow) 20%, var(--inset));
@@ -33,6 +38,11 @@
 .editor-badge-trash {
   border-color: var(--editor-trash);
   background: color-mix(in srgb, var(--editor-trash) 20%, var(--inset));
+}
+
+.editor-badge-scheduled {
+  border-color: var(--editor-scheduled);
+  background: color-mix(in srgb, var(--editor-scheduled) 20%, var(--inset));
 }
 
 .editor-file {

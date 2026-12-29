@@ -78,6 +78,8 @@
                 [class.ti-pencil]="mark === 'draft'"
                 [class.ti-trash]="mark === 'trash'"
               ></i>
+            } @else if (isScheduled(article)) {
+              <i class="ti ti-clock editor-mark"></i>
             }
             <span>
               @for (line of coverLines(article); track $index) {
@@ -112,6 +114,8 @@
                   <span class="blog-badge" [class]="'editor-badge-' + mark">
                     {{ (mark === 'draft' ? 'editor.badge.draft' : 'editor.badge.trash') | t }}
                   </span>
+                } @else if (isScheduled(article)) {
+                  <span class="blog-badge editor-badge-scheduled">{{ 'editor.badge.scheduled' | t }}</span>
                 } @else {
                   @if (isNew(article)) {
                     <span class="blog-badge blog-badge-new">{{ 'blog.badge.new' | t }}</span>

@@ -11,7 +11,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { fetchJson, type Post } from '../data/content.service';
-import { availablePosts, isNewPost } from '../data/publication';
+import { availablePosts, isNewPost, isPostVisible } from '../data/publication';
 import { I18nService } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { collectArticleHeadings, type ArticleHeading } from '../pages/article-outline';
@@ -83,6 +83,11 @@ export class EditorComponent {
   markOf(post: EditorPost): 'draft' | 'trash' | null {
     if (post.state === 'trash') return 'trash';
     return post.state === 'published' ? null : 'draft';
+  }
+
+  // Pubblicato ma con data futura: i lettori non lo vedono ancora.
+  isScheduled(post: EditorPost) {
+    return post.state === 'published' && !isPostVisible(post);
   }
 
   isNew(post: EditorPost) {
