@@ -73,6 +73,8 @@ console.log(messaggio);
 
 Gli HTML block seguono le regole Markdown: dentro un blocco HTML usa HTML; separa con righe vuote il Markdown circostante. I sorgenti `.html` legacy supportano gli stessi metadati e passano anch’essi da Markdown; per nuovi articoli usa `.md`. Per la colorazione usa blocchi fenced nei file Markdown. Angular sanitizza l'HTML visualizzato: niente script, event handler o stili inline arbitrari. Immagini in `public/media/blog/`, riferite come `media/blog/nome.webp`; i file accanto al Markdown non vengono copiati automaticamente.
 
-`npm start` osserva ricorsivamente i sorgenti pubblicabili e rigenera al salvataggio, anche se aggiungi o sposti articoli. Errori temporanei nei metadati vengono segnalati nel terminale senza interrompere il watcher; al salvataggio corretto la generazione riprende. Dopo aver aggiornato il comando start, riavvia una volta il dev server.
+Mentre scrivi, con `npm start` apri `/blog/editor`: mostra anche bozze, non pubblicati, programmati e cestino. Questa pagina esiste solo in locale.
+
+`npm start` osserva ricorsivamente i sorgenti, comprese bozze e cestino, e rigenera al salvataggio, anche se aggiungi o sposti articoli. Errori temporanei nei metadati vengono segnalati nel terminale senza interrompere il watcher; al salvataggio corretto la generazione riprende. Dopo aver aggiornato il comando start, riavvia una volta il dev server.
 
 `npm run content` rigenera manualmente HTML e indice tecnico; mai scrivere gli articoli in `public/blog/content/` o `public/blog/index.json`. Per cambiarne l'aspetto modifica `src/blog.css` usando i token dei temi.

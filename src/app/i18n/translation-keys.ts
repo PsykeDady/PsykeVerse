@@ -219,6 +219,15 @@ export const TRANSLATION_KEYS = [
   "reader.bionic",
   "reader.upcase",
   "reader.neutralize",
-  "reader.themes"
+  "reader.themes",
+  "editor.title",
+  "editor.eyebrow",
+  "editor.description",
+  "editor.loadError",
+  "editor.metadataError",
+  "editor.missing",
+  "editor.all",
+  "editor.badge.draft",
+  "editor.badge.trash"
 ] as const;
 export type TranslationKey = typeof TRANSLATION_KEYS[number];

@@ -928,3 +928,43 @@ test('cucina: Random mantiene titolo, sottotesto e formula apribile', async ({ p
   await expect(surprise.locator('.katex')).toBeVisible();
   await expect(surprise.locator('annotation')).toHaveText('P < F');
 });
+
+test('editor locale: stati, bozza incompleta e apertura per file', async ({ page }) => {
+  const post = (file: string, state: string, extra = {}) => ({
+    slug: 'prova',
+    title: 'Titolo ' + state,
+    summary: 'Appunto',
+    date: '2026-01-01T10:00:00Z',
+    language: 'it_IT',
+    wordCount: 1,
+    readingMinutes: 1,
+    file,
+    state,
+    html: '<h2>Capitolo</h2><p>Testo ' + state + '</p>',
+    ...extra,
+  });
+  await page.route('**/blog-editor/articles.json', (route) =>
+    route.fulfill({
+      json: [
+        post('articles/uno.md', 'published'),
+        post('articles/futuro.md', 'published', { date: '2099-01-01T10:00:00Z' }),
+        post('articles/due.md', 'unpublished'),
+        post('draft/uno.md', 'draft', { date: '', error: 'summary obbligatorio' }),
+        post('trash/uno.md', 'trash'),
+      ],
+    }),
+  );
+  await page.goto('/blog/editor');
+  await expect(page.locator('.blog-card')).toHaveCount(5);
+  await expect(page.locator('.ti-pencil')).toHaveCount(2);
+  await expect(page.locator('.ti-trash')).toHaveCount(1);
+  await expect(page.locator('.editor-badge-draft')).toHaveCount(2);
+  await expect(page.locator('.editor-badge-trash')).toHaveCount(1);
+  await expect(page.locator('.blog-badge-latest')).toHaveCount(1);
+  await expect(page.locator('.editor-error')).toContainText('summary obbligatorio');
+
+  await page.locator('.blog-card', { has: page.locator('.ti-trash') }).click();
+  await expect(page.locator('.prose')).toContainText('Testo trash');
+  await page.reload();
+  await expect(page.locator('h1')).toHaveText('Titolo trash');
+});

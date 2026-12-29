@@ -15,6 +15,7 @@ import {
 } from '../src/app/data/structured-data.ts';
 import { readFile, writeFile } from 'node:fs/promises';
 import { buildBlog } from './blog.mjs';
+import { buildEditor } from './editor.mjs';
 import { buildRobots, buildSitemap } from './seo.mjs';
 import { fileURLToPath } from 'node:url';
 const [it, en] = await Promise.all(
@@ -31,6 +32,17 @@ await writeFile(
     JSON.stringify(Object.keys(it), null, 2) +
     ' as const;\nexport type TranslationKey = typeof TRANSLATION_KEYS[number];\n',
 );
+
+// Solo npm start: prima del blog, così un articolo incompleto si vede comunque nell'editor.
+if (process.argv.includes('--editor')) {
+  const all = await buildEditor(
+    fileURLToPath(new URL('../content/blog/', import.meta.url)),
+    fileURLToPath(new URL('../.blog-editor/', import.meta.url)),
+  );
+  for (const { file, error } of all) if (error) console.warn('Editor: ' + file + ': ' + error);
+  console.log('Editor: ' + all.length + ' articoli in /blog/editor');
+}
+
 const posts = await buildBlog(
   fileURLToPath(new URL('../content/blog/articles/', import.meta.url)),
   fileURLToPath(new URL('../public/blog/', import.meta.url)),

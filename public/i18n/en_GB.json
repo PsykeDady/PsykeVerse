@@ -218,5 +218,14 @@
   "reader.bionic": "Bionic Reading",
   "reader.upcase": "Upcase Reading",
   "reader.neutralize": "Neutralize formatting",
-  "reader.themes": "Themes"
+  "reader.themes": "Themes",
+  "editor.title": "Editor",
+  "editor.eyebrow": "LOCAL ONLY",
+  "editor.description": "Every article: published, unpublished, drafts and trash.",
+  "editor.loadError": "The article list is unavailable. Check the npm start terminal.",
+  "editor.metadataError": "Metadata to fix:",
+  "editor.missing": "Article not found: the file may have been moved.",
+  "editor.all": "All articles",
+  "editor.badge.draft": "Draft",
+  "editor.badge.trash": "Trash"
 }

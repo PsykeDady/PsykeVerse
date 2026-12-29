@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { getSection } from './data/sections';
+import { editorRoutes } from './editor/editor.routes';
+
 export const routes: Routes = [
   {
     path: '',
@@ -20,6 +22,8 @@ export const routes: Routes = [
     data: { titleKey: getSection('blog').titleKey },
     loadComponent: () => import('./pages/blog.component').then((m) => m.BlogComponent),
   },
+  // Vuoto nel sito pubblicato; deve precedere blog/:slug.
+  ...editorRoutes,
   {
     path: 'blog/:slug',
     data: { titleKey: getSection('blog').titleKey },

@@ -49,6 +49,23 @@
               }
             },
             "development": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/editor/editor.routes.ts",
+                  "with": "src/app/editor/editor.routes.dev.ts"
+                }
+              ],
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public"
+                },
+                {
+                  "glob": "articles.json",
+                  "input": ".blog-editor",
+                  "output": "blog-editor"
+                }
+              ],
               "optimization": false,
               "sourceMap": true
             }

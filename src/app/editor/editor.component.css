@@ -1,0 +1,52 @@
+/* Editor locale: questi stili fanno parte soltanto di npm start. */
+
+/* La lista usa le schede del blog: qui ci sono solo i segni di bozza e cestino. */
+:host {
+  --editor-trash: light-dark(#c62828, #ff6b6b);
+}
+
+.blog-illustration {
+  position: relative;
+}
+
+.editor-mark {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.editor-mark.ti-pencil {
+  color: var(--yellow);
+}
+
+.editor-mark.ti-trash {
+  color: var(--editor-trash);
+}
+
+.editor-badge-draft {
+  border-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 20%, var(--inset));
+}
+
+.editor-badge-trash {
+  border-color: var(--editor-trash);
+  background: color-mix(in srgb, var(--editor-trash) 20%, var(--inset));
+}
+
+.editor-file {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+
+.editor-error {
+  padding: .5rem .75rem;
+  border-left: 3px solid var(--orange);
+  background: var(--inset);
+  color: var(--text);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}

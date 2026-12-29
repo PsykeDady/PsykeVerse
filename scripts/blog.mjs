@@ -19,6 +19,9 @@ const markdown = new Marked({
   },
 });
 
+// Markdown è sempre il motore principale, anche per sorgenti HTML legacy.
+export const renderMarkdown = (body) => markdown.parse(body);
+
 // Conta il testo renderizzato: markup, URL e metadati non sono parole.
 export function readingStats(html) {
   const text = html
@@ -73,6 +76,8 @@ export function parseArticle(raw, file) {
   const slug = meta.slug ?? (name === 'index' ? path.basename(path.dirname(file)) : name);
   if (typeof slug !== 'string' || !/^[a-z0-9-]+$/.test(slug))
     throw new Error(file + ': slug non valido');
+  // In locale /blog/editor è la pagina di lavoro: un articolo omonimo sarebbe irraggiungibile.
+  if (slug === 'editor') throw new Error(file + ': slug editor riservato');
   const language =
     meta.language ??
     file.split(path.sep).find((part) => ['it_IT', 'en_GB'].includes(part)) ??
@@ -138,8 +143,7 @@ export async function buildBlog(source, destination) {
     slugs.add(article.slug);
     if (!article.published) continue;
     const { published, body, ...meta } = article;
-    // Markdown è sempre il motore principale, anche per sorgenti HTML legacy.
-    const html = await markdown.parse(body);
+    const html = renderMarkdown(body);
     posts.push({ ...meta, ...readingStats(html), html });
   }
   posts.sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.slug.localeCompare(b.slug));

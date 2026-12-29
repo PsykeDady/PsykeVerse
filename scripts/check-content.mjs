@@ -66,6 +66,8 @@ for (const icon of [
   'chevron-left',
   'chevron-right',
   'menu-2',
+  'pencil',
+  'trash',
 ])
   iconNames.add(icon);
 const iconCss = await read('node_modules/@tabler/icons-webfont/dist/tabler-icons.css');

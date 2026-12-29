@@ -116,6 +116,20 @@ export async function checkSitemapPages(outputDirectory, siteUrl = SITE_URL) {
   }
 }
 
+// L'editor locale e i testi non pubblicati non devono mai arrivare nel sito.
+export async function checkNoEditor(outputDirectory) {
+  const files = await readdir(outputDirectory, { recursive: true });
+  for (const file of files) {
+    const name = file.split(path.sep).join('/');
+    const found =
+      /(^|\/)\.?blog-editor(\/|$)/.test(name) ||
+      /^blog\/editor(\.html|\/|$)/.test(name) ||
+      (name.endsWith('.js') &&
+        /blog-editor|blog\/editor/.test(await readFile(path.join(outputDirectory, file), 'utf8')));
+    if (found) throw new Error('Editor locale presente nella build: ' + name);
+  }
+}
+
 export async function prerenderArticles(
   outputDirectory = fileURLToPath(new URL('../dist/psykeverse/browser/', import.meta.url)),
   siteUrl = SITE_URL,
@@ -163,5 +177,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const pages = await flattenPages(output, Object.keys(routes));
   const articles = await prerenderArticles(output);
   await checkSitemapPages(output);
+  await checkNoEditor(output);
   console.log('Prerendering: ' + pages + ' pagine, di cui ' + articles + ' articoli con JSON-LD');
 }

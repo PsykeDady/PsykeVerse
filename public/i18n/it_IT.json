@@ -218,5 +218,14 @@
   "reader.bionic": "Lettura con grassetto (Bionic Reading)",
   "reader.upcase": "Maiuscole Iniziali",
   "reader.neutralize": "Neutralizza formattazione",
-  "reader.themes": "Temi"
+  "reader.themes": "Temi",
+  "editor.title": "Editor",
+  "editor.eyebrow": "SOLO IN LOCALE",
+  "editor.description": "Tutti gli articoli: pubblicati, da pubblicare, bozze e cestino.",
+  "editor.loadError": "L’elenco degli articoli non è disponibile. Controlla il terminale di npm start.",
+  "editor.metadataError": "Metadati da sistemare:",
+  "editor.missing": "Articolo non trovato: forse il file è stato spostato.",
+  "editor.all": "Tutti gli articoli",
+  "editor.badge.draft": "Draft",
+  "editor.badge.trash": "Trash"
 }

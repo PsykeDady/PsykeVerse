@@ -375,3 +375,19 @@ sitemap.xml committata cita 2026-12-23-lato-umano-ganondorf, ma il sorgente non 
 
 ## 2026-12-28 — scroll orizzontale NHexCafe su schermi stretti
 Causa: .entries era grid senza colonne esplicite, quindi un pre lungo allargava la colonna e tutte le schede (637px oltre lo schermo a 390px). Correzione in src/styles.css: grid-template-columns minmax(0, 1fr); il testo va a capo, il codice lungo scorre solo nel proprio blocco. Misurato in Chromium su dati reali a 320/390/600/1280px e nelle altre raccolte: overflow zero.
+
+## 2026-12-29 — ripresa memoria
+Riletto MEMORY.md, contesto acquisito; nessuna modifica applicativa. HEAD 9b7ed1e: l'utente ha committato prerendering SSR e correzione dello scroll, poi ha tolto da public/sitemap.xml l'articolo senza sorgente (la nota del 2026-12-28 sulla sitemap è superata). Nessun lavoro in corso.
+
+## 2026-12-29 — editor locale /blog/editor (completato)
+Richiesta: rotta visibile SOLO con npm start, mai con npm run build (comando della Action), con pubblicati, non pubblicati, draft e cestino. Scartato un comando separato npm run drafts. L'utente vuole ragionare in seguito su altre possibilità.
+- src/app/editor/editor.routes.ts è VUOTO di default; solo la configurazione development di angular.json lo sostituisce con editor.routes.dev.ts (fileReplacements) e aggiunge l'asset .blog-editor/articles.json. routes.ts inserisce editorRoutes prima di blog/:slug.
+- scripts/editor.mjs buildEditor: legge articles/, draft/, trash/ e scrive .blog-editor/articles.json (HTML incluso, ignorato da Git). NON spostarlo in public/, che viene copiata nel sito. Metadati incompleti: testo mostrato con errore, niente blocco. Chiamato da build-content.mjs solo con --editor, passato da dev.mjs; watcher ora su tutto content/blog/.
+- EditorComponent: stesso layout della lista del blog (vedi aggiornamento sotto), articolo aperto con ?file=percorso (gli slug possono ripetersi fra cartelle), riusa indice e modalità lettura. CSS nel componente, fuori dal sito.
+- Protezioni: checkNoEditor in prerender.mjs fa fallire la build se trova l'editor nell'output; slug "editor" riservato in parseArticle. Nel sito restano solo le etichette editor.* dei cataloghi i18n.
+PASS: 39/39 Node, check, build (18 pagine; nessuna traccia di route, componente o bozze in dist), nuovo e2e 2/2 desktop/mobile, prova reale in Chromium con file nuovo e modifica aggiornati da soli, nessuno scroll orizzontale a 360px. Suite e2e completa non eseguita.
+Difetto PREESISTENTE non corretto: a 1280-1300px l'indice laterale copre il breadcrumb, anche negli articoli normali; a 1440px no.
+
+### Aggiornamento: stessa lista del blog
+Richiesta utente: layout identico alla lista articoli, matita gialla/etichetta Draft sulle bozze, cestino rosso/etichetta Trash sugli eliminati, ordine unico per data; icone solo dal pacchetto Tabler (ti-pencil, ti-trash), mai disegnate. Tolti gruppi e percorso del file; riusa .blog-card, il CSS del componente contiene solo segni ed etichette. Come nel blog filtra per lingua. published:false fuori da draft/ è trattato come bozza; i programmati non hanno segno, si vede la data futura; senza data in cima. Rosso definito nel componente con light-dark(), i temi non hanno un token rosso.
+PASS: schede larghe e alte come nel blog a 360 e 1300px, chiaro e scuro; build, 39/39 Node, check (34 icone), e2e editor 2/2. Attenzione: se un altro npm start occupa la 4200, i controlli lanciati subito possono leggere chiavi di traduzione non ancora rigenerate.

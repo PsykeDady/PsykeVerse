@@ -8,4 +8,5 @@ test-results/
 out-tsc/
 PROMPTS.md
 public/blog/
+.blog-editor/
 .deepagents/

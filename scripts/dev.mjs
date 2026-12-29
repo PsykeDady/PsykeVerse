@@ -11,7 +11,7 @@ function generate() {
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.execPath,
-      ['--experimental-strip-types', 'scripts/build-content.mjs'],
+      ['--experimental-strip-types', 'scripts/build-content.mjs', '--editor'],
       { cwd: root, stdio: 'inherit' },
     );
     generator = child;
@@ -36,12 +36,12 @@ process.once('SIGTERM', stop);
 try {
   await generate();
   if (!stopping) {
-    watcher = watchContent(new URL('../content/blog/articles/', import.meta.url), generate, {
+    watcher = watchContent(new URL('../content/blog/', import.meta.url), generate, {
       onError: (error) => console.error('Blog:', error.message),
     });
     await watcher.ready;
     console.log(
-      'Blog: modifica i file Markdown in content/blog/articles/; rigenerazione automatica attiva.',
+      'Blog: modifica i file Markdown in content/blog/; rigenerazione automatica attiva.',
     );
     server = spawn(
       process.execPath,

@@ -1,0 +1,133 @@
+<div class="page blog-page">
+  <div class="blog-topbar">
+    <a class="breadcrumb" [routerLink]="file() ? '/blog/editor' : '/blog'">
+      PsykeVerse / {{ (file() ? 'editor.title' : 'section.blog.title') | t }}
+    </a>
+    @if (post(); as article) {
+      @if (!article.error) {
+        <button type="button" class="reader-open" (click)="reading.set(true)">
+          <i class="ti ti-book" aria-hidden="true"></i>
+          <span>{{ 'blog.readingMode' | t }}</span>
+        </button>
+      }
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="empty-state" role="status">{{ 'blog.loading' | t }}</p>
+  } @else if (error()) {
+    <div class="empty-state" role="alert">
+      <h1>{{ 'editor.title' | t }}</h1>
+      <p>{{ 'editor.loadError' | t }}</p>
+      <button class="primary-button" (click)="load()">{{ 'common.retry' | t }}</button>
+    </div>
+  } @else if (file()) {
+    @if (post(); as article) {
+      <header class="page-heading article-heading">
+        <p class="eyebrow">
+          {{ 'section.blog.title' | t }}
+          @if (article.date) {
+            · <time [attr.datetime]="article.date">{{ i18n.formatDate(article.date, true) }}</time>
+          }
+          @if (markOf(article); as mark) {
+            · {{ (mark === 'draft' ? 'editor.badge.draft' : 'editor.badge.trash') | t }}
+          }
+        </p>
+        <h1>{{ article.title }}</h1>
+        <p>{{ article.summary }}</p>
+        <p class="article-reading-time">
+          <i class="ti ti-coffee" aria-hidden="true"></i>
+          {{ (article.readingMinutes === 1 ? 'blog.readingTimeOne' : 'blog.readingTime') | t: { minutes: article.readingMinutes } }},
+          {{ (article.wordCount === 1 ? 'blog.wordCountOne' : 'blog.wordCount') | t: { count: article.wordCount } }}
+        </p>
+      </header>
+      @if (article.error) {
+        <p class="editor-error">{{ 'editor.metadataError' | t }} {{ article.error }}</p>
+      }
+      <app-blog-outline [headings]="headings()" (selected)="navigateHeading($event)" />
+      <article
+        #articleBody
+        class="prose"
+        [attr.lang]="article.language === 'en_GB' ? 'en-GB' : 'it'"
+        [innerHTML]="article.html"
+      ></article>
+      <a class="text-link blog-all" routerLink="/blog/editor">{{ 'editor.all' | t }}</a>
+      @if (reading()) {
+        <app-reading-mode [article]="article" (closed)="reading.set(false)" />
+      }
+    } @else {
+      <div class="empty-state" role="alert">
+        <h1>{{ 'editor.missing' | t }}</h1>
+        <p class="editor-file">{{ file() }}</p>
+        <a routerLink="/blog/editor">{{ 'editor.all' | t }}</a>
+      </div>
+    }
+  } @else {
+    <header class="page-heading">
+      <p class="eyebrow">{{ 'editor.eyebrow' | t }}</p>
+      <h1>{{ 'editor.title' | t }}<span class="accent">.</span></h1>
+      <p>{{ 'editor.description' | t }}</p>
+    </header>
+    <div class="blog-list">
+      @for (article of posts(); track article.file) {
+        <a class="blog-card" routerLink="/blog/editor" [queryParams]="{ file: article.file }">
+          <div class="blog-illustration" aria-hidden="true">
+            @if (markOf(article); as mark) {
+              <i
+                class="ti editor-mark"
+                [class.ti-pencil]="mark === 'draft'"
+                [class.ti-trash]="mark === 'trash'"
+              ></i>
+            }
+            <span>
+              @for (line of coverLines(article); track $index) {
+                @if ($index) {
+                  <br />
+                  <em>{{ line }}</em>
+                } @else {
+                  {{ line }}
+                }
+              }
+            </span>
+            @if (article.coverCaption) {
+              <small>{{ article.coverCaption }}</small>
+            }
+          </div>
+          <div class="blog-card-body">
+            <span class="eyebrow">
+              @if (article.date) {
+                <time [attr.datetime]="article.date">{{ i18n.formatDate(article.date, true) }}</time>
+                ·
+              }
+              PSYKEDADY</span>
+            <h2>{{ article.title }}</h2>
+            <p>{{ article.summary }}</p>
+            @if (article.error) {
+              <p class="editor-error">{{ 'editor.metadataError' | t }} {{ article.error }}</p>
+            }
+            <div class="blog-card-footer">
+              <span class="text-link">{{ 'blog.read' | t }}</span>
+              <div class="blog-badges">
+                @if (markOf(article); as mark) {
+                  <span class="blog-badge" [class]="'editor-badge-' + mark">
+                    {{ (mark === 'draft' ? 'editor.badge.draft' : 'editor.badge.trash') | t }}
+                  </span>
+                } @else {
+                  @if (isNew(article)) {
+                    <span class="blog-badge blog-badge-new">{{ 'blog.badge.new' | t }}</span>
+                  }
+                  @if (article === latest()) {
+                    <span class="blog-badge blog-badge-latest">{{ 'blog.badge.latest' | t }}</span>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+        </a>
+      } @empty {
+        <p class="empty-state">{{ 'blog.emptyLanguage' | t }}</p>
+      }
+    </div>
+    <p class="data-note">{{ 'blog.note' | t }}</p>
+  }
+</div>

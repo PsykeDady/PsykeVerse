@@ -132,6 +132,12 @@ Qui puoi scrivere in **Markdown**, con *corsivo*, `codice inline` e tag HTML.
 
 `published: false` nasconde l'articolo. `draft/` e `trash/` sono sempre esclusi: per pubblicare sposta il sorgente in `articles/` e imposta `published: true`. Gli articoli con date future vengono inclusi nella build e restano nascosti nell’interfaccia fino all’orario indicato: compaiono anche in una scheda già aperta, senza nuovo deploy. Giorno e ora vengono mostrati in fuso **Europe/Rome**, localizzati IT/EN. Usa sempre il fuso nei metadati (`+01:00` in inverno, `+02:00` in estate, oppure `Z`).
 
+### Editor locale: `/blog/editor`
+
+Con `npm start` la pagina `http://127.0.0.1:4200/blog/editor` ha lo stesso layout della lista del blog, nella lingua scelta e in ordine di data, ma mostra **tutti** gli articoli. Le bozze (`draft/` oppure `published: false`) hanno una matita gialla e l’etichetta **Draft**, quelli in `trash/` un cestino rosso e l’etichetta **Trash**. I programmati si riconoscono dalla data futura. Ogni articolo si apre con lo stesso aspetto del blog e la pagina si aggiorna al salvataggio. Se i metadati sono incompleti il testo si vede comunque, con l’indicazione di cosa manca.
+
+La pagina **non esiste nel sito pubblicato**: solo la configurazione `development` di `angular.json` aggiunge la route e legge `.blog-editor/`, cartella generata, ignorata da Git ed esterna a `public/`. `npm run build` si interrompe se trova tracce dell’editor nell’output. Lo slug `editor` è riservato.
+
 La programmazione usa l’orologio del dispositivo del lettore, con ricontrollo al ritorno sulla scheda. Lista, Random e link diretti rispettano la data; il link diretto mostra un’attesa fino alla pubblicazione. **Gli asset degli articoli futuri sono già pubblici e recuperabili**: è visibilità nell’interfaccia, non protezione dei contenuti. Per escludere davvero un testo dal deploy usa `published: false` o `draft/`.
 
 La lista e Random seguono la lingua selezionata nell’header: **IT e EN sono cataloghi indipendenti**, senza traduzioni obbligatorie o abbinamenti. Usa `language: it_IT` / `language: en_GB` nel front matter, oppure organizza i sorgenti sotto `articles/it_IT/…` e `articles/en_GB/…`. Un campo esplicito prevale sulla cartella; per compatibilità, i vecchi articoli senza campo/cartella restano italiani. Gli slug sono unici fra entrambe le lingue (ad esempio `hello-world` e `hello-world-en`). Il link diretto resta nella lingua originale dell’articolo. Hello world è disponibile anche nella [versione inglese](content/blog/articles/en_GB/2026/hello-world-en/index.md).
@@ -226,6 +232,7 @@ src/
       reading-mode.ts        modalità e selezione casuale
       structured-data.ts     identità autore/sito e JSON-LD Schema.org
     pages/                   home, raccolte, GitHub, blog, 404
+    editor/                  /blog/editor, solo con npm start
 content/blog/                articles/ ricorsivo, draft/, trash/ e guida editoriale
 public/
   i18n/it_IT.json             testi italiani (fonte da modificare)
