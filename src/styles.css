@@ -1285,6 +1285,11 @@ code {
   padding: .6rem;
 }
 
+/* Parole intere nelle celle: su schermi stretti scorre la tabella. */
+.third-party :is(td,th) {
+  overflow-wrap: normal;
+}
+
 .prose pre {
   line-height: 1.7;
 }

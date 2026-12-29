@@ -442,3 +442,8 @@ DECISIONE utente: il meccanismo è voluto e va bene così. Non riproporre build 
 
 ## 2026-12-29 — orologio sui programmati nell'editor (completata)
 In /blog/editor gli articoli published:true con data futura hanno ti-clock blu (colore nel componente), ed etichetta Scheduled in basso come Draft/Trash (editor.badge.scheduled). published:false con data futura resta bozza (matita).
+
+## 2026-12-29 — pagina terze parti e contatto (completata)
+THIRD_PARTY.md unica fonte: scripts/third-party.mjs (da build-content) genera public/legal/third-party.html e licenses.txt (LICENSE di ogni pacchetto in dependencies, testi uguali raggruppati), entrambi ignorati da Git. Route /third-party prerenderizzata, in sitemap e nel footer. La pagina è in italiano anche con UI inglese, come il file.
+Contatto dell'informativa: portfolio (URL da sections.ts).
+DECISIONE utente: Cloudflare Web Analytics resta attivo e dichiarato. NON ricordarglielo più. Punti privacy/licenze/font chiusi.

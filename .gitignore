@@ -8,5 +8,6 @@ test-results/
 out-tsc/
 PROMPTS.md
 public/blog/
+public/legal/
 .blog-editor/
 .deepagents/

@@ -285,6 +285,10 @@ Il sito non richiede backend o variabili segrete. La lettura delle raccolte rich
 
 La pagina `/privacy` è collegata dal footer e dall’avviso in home, che resta visibile in basso senza bloccare la pagina. Lo stato è in `localStorage`, chiave `privacy_informative`: **assente** = l’avviso compare e il valore diventa subito `true`, quindi alla visita successiva non c’è più; **`true`** = nascosto; **`false`** = sempre visibile finché non si preme la X, che imposta sempre `true`. Per provarlo, dalla console: `localStorage.setItem('privacy_informative', 'false')` e ricarica. È un promemoria, non un consenso; testi nelle chiavi `privacy.*` dei due cataloghi, sezioni e link in `src/app/pages/privacy.component.ts`. Il sito non chiede consensi perché non usa cookie né profilazione. **Aggiorna l’informativa se aggiungi o togli un servizio esterno**: spegnendo Cloudflare Web Analytics elimina la sezione `analytics` e la relativa frase in `privacy.summary`.
 
+### Terze parti e licenze
+
+`THIRD_PARTY.md` è l’unica fonte: `scripts/third-party.mjs` lo converte nella pagina `/third-party` e raccoglie in `legal/licenses.txt` le licenze dei pacchetti in `dependencies`. L’output in `public/legal/` è generato e ignorato da Git. Con `npm start` già avviato, dopo una modifica al file esegui `npm run content`.
+
 ### Dati strutturati JSON-LD
 
 L’identità dell’autore (`Person`) e del sito (`WebSite`) è centralizzata in `src/app/data/structured-data.ts`, insieme a `SITE_URL`, agli `@id` stabili (`https://psykeverse.pages.dev/#person` e `https://psykeverse.pages.dev/#website`) e ai builder Schema.org. `scripts/seo.mjs` riusa lo stesso `SITE_URL`, quindi sitemap, canonical e JSON-LD restano coerenti; per un nuovo dominio basta cambiare il valore in `structured-data.ts` e rigenerare con `npm run build`.

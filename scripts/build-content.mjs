@@ -16,6 +16,7 @@ import {
 import { readFile, writeFile } from 'node:fs/promises';
 import { buildBlog } from './blog.mjs';
 import { buildEditor } from './editor.mjs';
+import { buildThirdParty } from './third-party.mjs';
 import { buildRobots, buildSitemap } from './seo.mjs';
 import { fileURLToPath } from 'node:url';
 const [it, en] = await Promise.all(
@@ -48,6 +49,11 @@ const posts = await buildBlog(
   fileURLToPath(new URL('../public/blog/', import.meta.url)),
 );
 console.log('Blog: ' + posts.length + ' articoli pubblicati');
+
+await buildThirdParty(
+  fileURLToPath(new URL('../', import.meta.url)),
+  fileURLToPath(new URL('../public/legal/', import.meta.url)),
+);
 
 // Sitemap e robots seguono lo stesso indice: ogni articolo pubblicato viene aggiunto da solo.
 const hobbyConfig = JSON.parse(

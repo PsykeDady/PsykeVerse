@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { getSection } from '../data/sections';
 import { AUTHOR_IDENTITY } from '../data/structured-data';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import type { TranslationKey } from '../i18n/translations';
@@ -17,7 +18,7 @@ const SECTIONS: PrivacySection[] = [
     titleKey: 'privacy.owner.title',
     textKeys: ['privacy.owner.text'],
     link: {
-      url: 'https://it.linkedin.com/in/davide-galati-15b5a5293',
+      url: getSection('portfolio').url!,
       labelKey: 'privacy.owner.link',
     },
   },

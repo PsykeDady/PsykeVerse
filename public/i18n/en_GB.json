@@ -237,8 +237,8 @@
   "privacy.read": "Read the privacy notice",
   "privacy.intro": "Which data passes through this site, who receives it and why. There is nothing to accept: I use no cookies or profiling tools.",
   "privacy.owner.title": "Who I am",
-  "privacy.owner.text": "The data controller is {name}, author of PsykeVerse. For any question or request about your data you can message me privately.",
-  "privacy.owner.link": "Contact me on LinkedIn",
+  "privacy.owner.text": "The data controller is {name}, author of PsykeVerse. For any question or request about your data you can find my contact details in my portfolio.",
+  "privacy.owner.link": "Go to the portfolio",
   "privacy.storage.title": "Preferences in your browser",
   "privacy.storage.text": "The site stores your language, theme, reading mode settings and the fact that the privacy notice has been shown in your browser (localStorage). They let you find the site as you left it, do not identify you and are not sent to anyone.",
   "privacy.storage.remove": "They stay on your device until you clear the site data in your browser settings.",
@@ -257,5 +257,9 @@
   "privacy.rights.title": "Your rights",
   "privacy.rights.text": "You can request access, rectification, erasure or restriction of your data and object to its processing. You can also lodge a complaint with the Italian Data Protection Authority or the authority of your country.",
   "privacy.rights.link": "Italian Data Protection Authority",
-  "privacy.updated": "Last updated: 29 December 2026."
+  "privacy.updated": "Last updated: 29 December 2026.",
+  "thirdParty.title": "Third parties",
+  "thirdParty.loading": "Loading components and licences…",
+  "thirdParty.error": "The list is unavailable. Check your connection.",
+  "thirdParty.licenses": "Full licence texts"
 }

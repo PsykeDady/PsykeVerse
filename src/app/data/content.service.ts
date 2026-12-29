@@ -101,6 +101,10 @@ export class ContentService {
     return { ...meta, html: await this.asset(`blog/content/${slug}.html`, signal) };
   }
 
+  thirdParty(signal: AbortSignal): Promise<string> {
+    return this.asset('legal/third-party.html', signal);
+  }
+
   async hobbies(signal: AbortSignal): Promise<HobbyCategory[]> {
     return parseHobbies(JSON.parse(await this.asset('data/hobbies.json', signal)));
   }

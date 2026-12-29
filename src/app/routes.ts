@@ -74,6 +74,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/privacy.component').then((m) => m.PrivacyComponent),
   },
   {
+    path: 'third-party',
+    data: { titleKey: 'thirdParty.title' },
+    loadComponent: () =>
+      import('./pages/third-party.component').then((m) => m.ThirdPartyComponent),
+  },
+  {
     path: '**',
     data: { titleKey: 'meta.notFound' },
     loadComponent: () => import('./pages/not-found.component').then((m) => m.NotFoundComponent),

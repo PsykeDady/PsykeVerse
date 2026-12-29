@@ -1046,3 +1046,16 @@ test('avviso privacy: assente, true e false', async ({ page }) => {
   await expect(page.locator('.hero')).toBeVisible();
   await expect(notice).toBeHidden();
 });
+
+test('terze parti: pagina dal footer e licenze scaricabili', async ({ page }) => {
+  await page.goto('/hobby');
+  await page.locator('.site-footer a[href="/third-party"]').click();
+  await expect(page.locator('h1')).toHaveText('Componenti e risorse di terze parti');
+  await expect(page.locator('.third-party table')).toHaveCount(2);
+  const href = await page.getByRole('link', { name: TRANSLATIONS.it['thirdParty.licenses'] }).getAttribute('href');
+  const licenses = await page.request.get('/' + href);
+  expect(await licenses.text()).toContain('MIT License');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+  ).toBeLessThanOrEqual(0);
+});

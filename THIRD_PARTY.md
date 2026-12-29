@@ -54,6 +54,9 @@ Il pacchetto npm `@tabler/icons-webfont` è una dipendenza del progetto. Il CSS 
 | Riduzione/aumento testo nella modalità lettura | `ti ti-minus`, `ti ti-plus` |
 | Pagina precedente/successiva nella modalità lettura | `ti ti-chevron-left`, `ti ti-chevron-right` |
 | Menu Concentrazione Avanzata nella modalità lettura | `ti ti-menu-2` |
+| Tempo di lettura | `ti ti-coffee` |
+| Chiusura dell’avviso privacy | `ti ti-x` |
+| Bozze, cestino e programmati nell’editor locale | `ti ti-pencil`, `ti ti-trash`, `ti ti-clock` |
 
 ## Contenuti e siti collegati
 
@@ -61,4 +64,4 @@ I JSON delle raccolte provengono dai repository [NHexCafe](https://github.com/Ps
 
 L’interfaccia IT/EN usa due cataloghi JSON (`it_IT`, `en_GB`) caricati via fetch e un servizio Angular locale, senza ulteriori dipendenze di traduzione.
 
-Gli heading del blog sono ispirati alla struttura del tema Typora `purple.css` fornito dall’utente in locale. CSS riscritto per PsykeVerse: nessuna distribuzione del tema originale, dei suoi font o della sua palette.
+Gli heading del blog sono ispirati alla struttura del tema Typora `purple.css` usato in locale dall’autore. CSS riscritto per PsykeVerse: nessuna distribuzione del tema originale, dei suoi font o della sua palette.

@@ -185,7 +185,7 @@ test('prerender: pagine per route, metadati articolo, 404 e controllo sitemap', 
     const shell = `<!doctype html><html><head><title>Home · PsykeVerse</title><meta name="description" content="Home" /><link rel="canonical" href="https://psykeverse.pages.dev/" /><script type="application/ld+json" id="structured-data">{}</script></head><body></body></html>`;
     await writeFile(path.join(root, 'index.html'), shell);
     await writeFile(path.join(root, 'index.csr.html'), shell);
-    const routes = ['/', '/blog', '/blog/list', '/blog/list/it', '/blog/list/en', '/privacy', '/blog/hello-world', '/blog/english', '/blog/futuro'];
+    const routes = ['/', '/blog', '/blog/list', '/blog/list/it', '/blog/list/en', '/privacy', '/third-party', '/blog/hello-world', '/blog/english', '/blog/futuro'];
     for (const route of routes.slice(1)) {
       await mkdir(path.join(root, route), { recursive: true });
       await writeFile(path.join(root, route, 'index.html'), shell);
@@ -212,7 +212,7 @@ test('prerender: pagine per route, metadati articolo, 404 e controllo sitemap', 
     );
     await writeFile(path.join(root, 'blog', 'draft.html'), 'bozza');
 
-    assert.equal(await flattenPages(root, routes), 9);
+    assert.equal(await flattenPages(root, routes), 10);
     await access(path.join(root, '404.html'));
     await assert.rejects(access(path.join(root, 'blog', 'english')));
     const blog = await readFile(path.join(root, 'blog.html'), 'utf8');

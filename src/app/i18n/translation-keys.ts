@@ -258,6 +258,10 @@ export const TRANSLATION_KEYS = [
   "privacy.rights.title",
   "privacy.rights.text",
   "privacy.rights.link",
-  "privacy.updated"
+  "privacy.updated",
+  "thirdParty.title",
+  "thirdParty.loading",
+  "thirdParty.error",
+  "thirdParty.licenses"
 ] as const;
 export type TranslationKey = typeof TRANSLATION_KEYS[number];

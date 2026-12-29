@@ -23,6 +23,7 @@ export const serverRoutes: ServerRoute[] = [
   },
   { path: 'hobby', renderMode: RenderMode.Prerender },
   { path: 'privacy', renderMode: RenderMode.Prerender },
+  { path: 'third-party', renderMode: RenderMode.Prerender },
   {
     path: 'raccolte/:id',
     renderMode: RenderMode.Prerender,

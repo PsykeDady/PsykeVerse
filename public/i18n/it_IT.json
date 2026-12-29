@@ -237,8 +237,8 @@
   "privacy.read": "Leggi l’informativa",
   "privacy.intro": "Quali dati passano da questo sito, a chi arrivano e perché. Non c’è nulla da accettare: non uso cookie né strumenti di profilazione.",
   "privacy.owner.title": "Chi sono",
-  "privacy.owner.text": "Il titolare del trattamento è {name}, autore di PsykeVerse. Per qualsiasi domanda o richiesta sui tuoi dati puoi scrivermi in privato.",
-  "privacy.owner.link": "Contattami su LinkedIn",
+  "privacy.owner.text": "Il titolare del trattamento è {name}, autore di PsykeVerse. Per qualsiasi domanda o richiesta sui tuoi dati trovi i miei contatti nel portfolio.",
+  "privacy.owner.link": "Vai al portfolio",
   "privacy.storage.title": "Preferenze nel tuo browser",
   "privacy.storage.text": "Il sito salva nel tuo browser (localStorage) la lingua, il tema, le impostazioni della modalità lettura e il fatto che l’avviso privacy è già stato mostrato. Servono a ritrovare il sito come lo hai lasciato, non ti identificano e non vengono inviate a nessuno.",
   "privacy.storage.remove": "Restano sul dispositivo finché non cancelli i dati del sito dalle impostazioni del browser.",
@@ -257,5 +257,9 @@
   "privacy.rights.title": "I tuoi diritti",
   "privacy.rights.text": "Puoi chiedere accesso, rettifica, cancellazione o limitazione dei tuoi dati e opporti al loro trattamento. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali.",
   "privacy.rights.link": "Garante per la protezione dei dati personali",
-  "privacy.updated": "Ultimo aggiornamento: 29 dicembre 2026."
+  "privacy.updated": "Ultimo aggiornamento: 29 dicembre 2026.",
+  "thirdParty.title": "Terze parti",
+  "thirdParty.loading": "Carico componenti e licenze…",
+  "thirdParty.error": "L’elenco non è disponibile. Controlla la connessione.",
+  "thirdParty.licenses": "Testi completi delle licenze"
 }
