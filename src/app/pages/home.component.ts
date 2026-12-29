@@ -1,7 +1,8 @@
 import { MonogramComponent } from '../brand/monogram.component';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { I18nService } from '../i18n/i18n.service';
-import { Component, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, PLATFORM_ID, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { listPath } from '../data/list-paths';
 import { SECTIONS } from '../data/sections';
@@ -156,6 +157,35 @@ import { SECTIONS } from '../data/sections';
           <span class="comment-delimiter comment-close" aria-hidden="true">*/</span>
         </p>
       </aside>
+      <section class="home-privacy" aria-labelledby="home-privacy-title">
+        <h2 id="home-privacy-title">{{ 'privacy.title' | t }}</h2>
+        <button
+          type="button"
+          class="home-privacy-close"
+          [attr.aria-label]="'privacy.close' | t"
+          (click)="closePrivacy()"
+        >
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+        <p>{{ 'privacy.summary' | t }}</p>
+        <ul>
+          <li><a routerLink="/privacy">{{ 'privacy.read' | t }}</a></li>
+          <li>
+            <a
+              href="https://www.cloudflare.com/privacypolicy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ 'privacy.hosting.link' | t }}<span class="sr-only"> {{ 'common.newTab' | t }}</span></a>
+          </li>
+          <li>
+            <a
+              [href]="'https://eur-lex.europa.eu/eli/reg/2016/679/oj/' + (i18n.language() === 'it_IT' ? 'ita' : 'eng')"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ 'privacy.law.link' | t }}<span class="sr-only"> {{ 'common.newTab' | t }}</span></a>
+          </li>
+        </ul>
+      </section>
     </div>
   `,
 })
@@ -163,4 +193,27 @@ export class HomeComponent {
   readonly i18n = inject(I18nService);
   readonly sections = SECTIONS;
   readonly listPath = listPath;
+
+  constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+
+    // privacy_informative: assente = mostra l'avviso e segna true, così basta una visita;
+    // true = nascosto; false = sempre visibile, finché non si preme la X.
+    const root = document.documentElement;
+    try {
+      const seen = localStorage.getItem('privacy_informative');
+      if (seen === 'true') root.dataset['privacySeen'] = 'true';
+      else delete root.dataset['privacySeen'];
+      if (seen === null) localStorage.setItem('privacy_informative', 'true');
+    } catch {}
+  }
+
+  // styles.css nasconde l'avviso; al caricamento della pagina ci pensa theme-init.js.
+  closePrivacy() {
+    document.documentElement.dataset['privacySeen'] = 'true';
+    try {
+      localStorage.setItem('privacy_informative', 'true');
+    } catch {}
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }
 }

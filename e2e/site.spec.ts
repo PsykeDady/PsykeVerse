@@ -995,3 +995,52 @@ test('editor locale: stati, bozza incompleta e apertura per file', async ({ page
   await page.reload();
   await expect(page.locator('h1')).toHaveText('Titolo trash');
 });
+
+test('informativa privacy raggiungibile da home e footer, senza cookie', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.locator('.home-privacy')).toBeInViewport();
+  await expect(page.locator('.home-privacy a')).toHaveCount(3);
+  await page.locator('.home-privacy a[href="/privacy"]').click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.locator('h1')).toContainText(TRANSLATIONS.it['privacy.title']);
+  await expect(page.locator('.privacy-text section')).toHaveCount(7);
+  await page.goto('/hobby');
+  await page.locator('.site-footer a[href="/privacy"]').click();
+  await expect(page.locator('.privacy-text')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('privacy_informative'))).toBe('true');
+  await page.goto('/');
+  await expect(page.locator('.hero')).toBeVisible();
+  await expect(page.locator('.home-privacy')).toBeHidden();
+  expect(await context.cookies()).toEqual([]);
+});
+
+test('avviso privacy: assente, true e false', async ({ page }) => {
+  const notice = page.locator('.home-privacy');
+  const close = page.getByRole('button', { name: TRANSLATIONS.it['privacy.close'] });
+  const value = () => page.evaluate(() => localStorage.getItem('privacy_informative'));
+
+  // Assente: visibile per questa visita, già segnato per la prossima.
+  await page.goto('/');
+  await expect(notice).toBeVisible();
+  expect(await value()).toBe('true');
+  await page.reload();
+  await expect(page.locator('.hero')).toBeVisible();
+  await expect(notice).toBeHidden();
+
+  // False: resta visibile dopo ricarica e navigazione.
+  await page.evaluate(() => localStorage.setItem('privacy_informative', 'false'));
+  await page.reload();
+  await expect(notice).toBeVisible();
+  await page.locator('.site-footer a[href="/privacy"]').click();
+  await page.locator('.breadcrumb').click();
+  await expect(notice).toBeVisible();
+  expect(await value()).toBe('false');
+
+  // Solo la X lo chiude.
+  await close.click();
+  await expect(notice).toBeHidden();
+  expect(await value()).toBe('true');
+  await page.reload();
+  await expect(page.locator('.hero')).toBeVisible();
+  await expect(notice).toBeHidden();
+});

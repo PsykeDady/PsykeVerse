@@ -19,6 +19,12 @@
     : matchMedia('(prefers-color-scheme: dark)').matches
       ? 'polar-night'
       : 'solarized';
+  // Avviso privacy già visionato: nascosto subito, senza comparire per un istante.
+  try {
+    if (localStorage.getItem('privacy_informative') === 'true')
+      document.documentElement.dataset.privacySeen = 'true';
+  } catch {}
+
   document.documentElement.dataset.theme = id;
   document.documentElement.style.colorScheme = ids.indexOf(id) < 4 ? 'light' : 'dark';
 })();

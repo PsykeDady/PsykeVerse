@@ -37,6 +37,8 @@ export function sitemapEntries({ sections = [], hobbies = [], posts = [] } = {},
     entries.push({ loc: base + '/hobby/' + hobby.id });
   }
 
+  entries.push({ loc: base + '/privacy' });
+
   for (const post of posts) {
     // Gli articoli programmati entrano con la prima build successiva all'uscita.
     if (post.date && !isPostVisible(post)) continue;

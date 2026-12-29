@@ -22,6 +22,7 @@ export const serverRoutes: ServerRoute[] = [
       indexedListPaths('blog').map((path) => ({ lang: path.split('/').at(-1)! })),
   },
   { path: 'hobby', renderMode: RenderMode.Prerender },
+  { path: 'privacy', renderMode: RenderMode.Prerender },
   {
     path: 'raccolte/:id',
     renderMode: RenderMode.Prerender,

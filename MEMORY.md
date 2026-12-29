@@ -412,3 +412,25 @@ PASS: schede larghe e alte come nel blog a 360 e 1300px, chiaro e scuro; build, 
 
 ## 2026-12-29 — merge con le liste statiche (conflitti risolti nei file)
 Pull dell'utente: 47ee57f (editor) contro 5da0c1f e ce1ffb0 del 28 (/blog/list, hreflang), fatti da un'altra copia. Conflitti solo in MEMORY.md, scripts/blog.mjs e src/app/routes.ts: tenuti entrambi i lati (slug riservati sia "editor" sia "list"; editorRoutes prima di blog/list e blog/:slug). git add e commit del merge lasciati all'utente. PASS: build 22 pagine senza tracce dell'editor, 40/40 Node, check.
+
+## 2026-12-29 — verifica privacy, cookie e risorse esterne (solo ricerca)
+Nessuna modifica applicativa. Misurato sul sito online (12 pagine, Chromium) e in dist.
+- Zero cookie; localStorage solo preferenze (tema, lingua, lettore). Font e icone tutti dal progetto; "Inter" è solo un nome in font-family, mai scaricato.
+- Cloudflare Web Analytics ATTIVO online: beacon.min.js e POST a cloudflareinsights.com/cdn-cgi/rum in ogni pagina, anche dall'Italia. Inserito da Cloudflare, NON è nel repository; si gestisce dalla dashboard. Niente cookie né storage.
+- raw.githubusercontent.com riceve l'IP dei visitatori solo nelle raccolte.
+- Manca un'informativa privacy. dist/psykeverse/3rdpartylicenses.txt non viene pubblicato (404 online).
+Consigliato: spegnere Web Analytics, pagina privacy IT/EN, pubblicare le licenze; nessun banner. Per GitHub: dichiararlo oppure copiare i JSON in build (contrario alla scelta precedente di fetch runtime). In attesa della decisione dell'utente.
+
+## 2026-12-29 — informativa privacy (completata)
+Richiesta: informativa in prima pagina, senza registro dei consensi se evitabile. Nessun consenso richiesto, quindi niente banner né registro. Nuova route /privacy (prerenderizzata, in sitemap), riquadro sintetico .home-privacy in fondo alla home e link nel footer. Testi privacy.* nei cataloghi, sezioni in src/app/pages/privacy.component.ts.
+- Contatto PROVVISORIO: profilo LinkedIn già pubblico nei dati strutturati; l'email dell'utente non è stata usata. Chiedere se preferisce altro.
+- Cloudflare Web Analytics risulta ancora attivo ed è dichiarato: se l'utente lo spegne, togliere la sezione analytics e la frase in privacy.summary.
+- Ancora da fare, se richiesto: pubblicare 3rdpartylicenses con Tabler.
+PASS: build, 41/41 Node, check, e2e privacy+editor 4/4, nessun overflow a 360px.
+
+### Aggiornamento: avviso in home con link e memoria
+Su richiesta: nell'avviso link a /privacy, informativa Cloudflare e GDPR su EUR-Lex (italiano o inglese secondo la lingua). Avviso sticky in basso, non bloccante, compatto su mobile. Lasciando la home HomeComponent scrive localStorage privacy_informative=true; html[data-privacy-seen] (messo anche da theme-init.js prima del rendering) lo nasconde. Scelta: chi entra da un'altra pagina non ha visto l'avviso, quindi il valore non viene scritto. È un promemoria, NON un consenso.
+PASS: build 24 pagine, 41/41 Node, check, e2e privacy 2/2 e dashboard 2/2; sulla build statica: valore assente al primo accesso e dopo ricarica, true dopo la navigazione, avviso nascosto al ritorno, nessun errore di idratazione.
+
+### Aggiornamento: X e stati dell'avviso (definitivo)
+Regola scelta dall'utente per localStorage privacy_informative, SUPERA le note sopra su quando viene scritto: assente = l'avviso compare e il valore diventa true al caricamento della home; true = nascosto; false = forzatura, sempre visibile finché non si preme la X; la X (ti-x) scrive sempre true. Scartati pagehide e pulsante di ripristino in /privacy. Logica nel costruttore di HomeComponent; theme-init.js nasconde prima del rendering. Lecito perché l'avviso non raccoglie consensi; link permanente nel footer.

@@ -603,6 +603,64 @@ p {
 
 /* === 08. Nota in stile commento e footer === */
 
+.home-privacy {
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  position: sticky;
+  bottom: 1rem;
+  z-index: 4;
+}
+
+:root[data-privacy-seen] .home-privacy {
+  display: none;
+}
+
+.home-privacy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  margin: .6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-privacy-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.home-privacy-close:hover {
+  color: var(--accent);
+}
+
+.home-privacy h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.1rem;
+}
+
+.home-privacy p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.home-privacy a {
+  color: var(--accent);
+}
+
 .home-note {
   border-top: 1px solid var(--border);
   margin-top: 3rem;
@@ -1358,6 +1416,18 @@ code {
 
   .card-top {
     gap: .3rem;
+  }
+
+  .home-privacy {
+    padding: .75rem 1rem;
+    bottom: .5rem;
+    font-size: .8rem;
+    line-height: 1.45;
+  }
+
+  .home-privacy h2 {
+    margin-bottom: .2rem;
+    font-size: .95rem;
   }
 
   .site-footer {
