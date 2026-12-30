@@ -1006,6 +1006,10 @@ test('informativa privacy raggiungibile da home e footer, senza cookie', async (
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.locator('h1')).toContainText(TRANSLATIONS.it['privacy.title']);
   await expect(page.locator('.privacy-text section')).toHaveCount(7);
+  await expect(page.locator('.privacy-text section').first().locator('a').first()).toHaveAttribute(
+    'href',
+    'mailto:psdady@msn.com',
+  );
   await page.goto('/hobby');
   await page.locator('.site-footer a[href="/privacy"]').click();
   await expect(page.locator('.privacy-text')).toBeVisible();

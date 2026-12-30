@@ -445,5 +445,9 @@ In /blog/editor gli articoli published:true con data futura hanno ti-clock blu (
 
 ## 2026-12-29 — pagina terze parti e contatto (completata)
 THIRD_PARTY.md unica fonte: scripts/third-party.mjs (da build-content) genera public/legal/third-party.html e licenses.txt (LICENSE di ogni pacchetto in dependencies, testi uguali raggruppati), entrambi ignorati da Git. Route /third-party prerenderizzata, in sitemap e nel footer. La pagina è in italiano anche con UI inglese, come il file.
-Contatto dell'informativa: portfolio (URL da sections.ts).
+Contatto dell'informativa: vedi voce 2026-12-30.
 DECISIONE utente: Cloudflare Web Analytics resta attivo e dichiarato. NON ricordarglielo più. Punti privacy/licenze/font chiusi.
+
+## 2026-12-30 — email e riga su IP/Cloudflare nell'informativa (completata)
+In /privacy, sezione "Chi sono": prima psdady@msn.com (CONTACT_EMAIL in privacy.component.ts, resa pubblica su richiesta esplicita dell'utente), poi il portfolio. Nessun'altra email va pubblicata.
+Sezione statistiche: riga sull'IP con link a documentazione ufficiale e informativa Cloudflare. Cloudflare NON dichiara di "anonimizzare" l'IP: dice di non usarlo per seguire/riconoscere i visitatori (web-analytics) e di poter aggregare dati in forma non identificativa (privacy policy, sez. 4). Non scrivere altro senza una fonte. PrivacySection usa ora links[] al posto di link.
